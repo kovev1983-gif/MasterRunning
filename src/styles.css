@@ -424,16 +424,13 @@ button.card:hover:not(:disabled) {
   line-height: 1;
   color: white;
 }
-.logo > svg {
-  width: 31px;
-  height: 31px;
-  padding: 0;
-  background: #103b30;
-  color: #18212c;
-  border-radius: 9px;
+.logo > img {
+  display: block;
+  width: 35px;
+  height: 35px;
 }
 .logo-dot {
-  color: #9bff87;
+  color: #ff8c65;
 }
 .toolbar-date {
   display: flex;
@@ -707,10 +704,9 @@ button.card:hover:not(:disabled) {
     font-size: 20px;
     gap: 6px;
   }
-  .logo > svg {
-    width: 27px;
-    height: 27px;
-    border-radius: 7px;
+  .logo > img {
+    width: 32px;
+    height: 32px;
   }
   .app-toolbar .icon-button,
   .avatar-button {
@@ -798,7 +794,7 @@ button.card:hover:not(:disabled) {
   box-shadow: var(--shadow);
 }
 .auth-card > .logo {
-  background: #171d30;
+  background: #12204c;
   color: white;
   padding: 7px 10px;
   border-radius: 10px;
