@@ -1,3 +1,4 @@
+import { primary, legacy } from './domain-move.mjs';
 import {corosWindow} from './coros.mjs';
 import {receiveSuuntoNotice,suuntoAccountHash} from './suunto.mjs';
 import {storePrivate} from './private-routes.mjs';
@@ -39,7 +40,7 @@ export function makeConnections(db, base, env = process.env, fetcher = fetch) {
     d.setAuthTag(tag);
     return JSON.parse(Buffer.concat([d.update(b), d.final()]).toString());
   }
-  const redirect = (id) => new URL('api/sync/' + id + '/callback', base).href;
+  const redirect = (id, origin = base) => new URL('api/sync/' + id + '/callback', origin).href;
   const hooks=stravaHooks(db,base,key,cfg('strava'),fetcher);
   const network=stravaReachability(fetcher);
   const availability=()=>network.blocked()?'region':ready('strava')?'available':'configuration';
@@ -94,13 +95,19 @@ export function makeConnections(db, base, env = process.env, fetcher = fetch) {
       }),
     );
   }
-  async function start(owner, id, sid) {
+  async function start(owner, id, sid, oldClient = false) {
     requireValue(id!=='strava'||!network.blocked(),'Strava ограничивает доступ из региона сервера',503);
     requireValue(ready(id), 'Облачное подключение пока не настроено', 503);
     const c = cfg(id),
       s = services[id],
       state = token(),
       browser = token();
+    const movedCoros = id === 'coros' && base.origin === primary;
+    const returnUrl = redirect(id, movedCoros && oldClient ? legacy : base);
+    if (movedCoros && !oldClient) {
+      requireValue(env.VIRGIN42_COROS_PRIMARY_CLIENT_ID, 'Подключение COROS временно недоступно', 503);
+      c.id = env.VIRGIN42_COROS_PRIMARY_CLIENT_ID;
+    }
     const first = await one(
       db,
       `INSERT INTO sync_pending(owner_id,provider,state_hash,session_hash,browser_hash,expires_at) VALUES($1,$2,$3,$4,$5,now()+interval '10 minutes')
@@ -110,13 +117,13 @@ export function makeConnections(db, base, env = process.env, fetcher = fetch) {
     );
     requireValue(first, 'Подожди несколько секунд перед повторной попыткой', 429);
     const u = new URL(s.auth);
-    const p = { response_type: 'code', client_id: c.id, redirect_uri: redirect(id), state };
+    const p = { response_type: 'code', client_id: c.id, redirect_uri: returnUrl, state };
     if (id === 'coros') {
       const verifier = token();
       p.code_challenge = createHash('sha256').update(verifier).digest('base64url');
       p.code_challenge_method = 'S256';
       p.resource = s.resource;
-      await db.query('UPDATE sync_pending SET device=$3 WHERE owner_id=$1 AND state_hash=$2', [owner,digest(state),seal(owner,id,{verifier})]);
+      await db.query('UPDATE sync_pending SET device=$3 WHERE owner_id=$1 AND state_hash=$2', [owner,digest(state),seal(owner,id,{verifier, clientId: c.id, returnUrl})]);
     }
     if (s.scope) p.scope = s.scope;
     u.search = new URLSearchParams(p).toString();
@@ -148,14 +155,16 @@ export function makeConnections(db, base, env = process.env, fetcher = fetch) {
         (url.searchParams.get('scope') ?? '').split(',').some(s=>s==='activity:read'||s==='activity:read_all'),
         'Для подключения нужен доступ к просмотру тренировок',
       );
-    const c = cfg(id),
-      creds = cleanTokens(
+    const c = cfg(id);
+    const registration = id === 'coros' ? unseal(pending.owner_id,id,pending.device) : null;
+    if (registration?.clientId) c.id = registration.clientId;
+    const creds = cleanTokens(
         ok(
           await tokenRequest(fetcher, id, c, {
             grant_type: 'authorization_code',
             code,
-            ...(id === 'coros' ? {code_verifier: unseal(pending.owner_id,id,pending.device).verifier} : {}),
-            redirect_uri: redirect(id),
+            ...(id === 'coros' ? {code_verifier: registration.verifier} : {}),
+            redirect_uri: registration?.returnUrl ?? redirect(id, id === 'coros' && base.origin === primary ? legacy : base),
           }),
         ),
         {},id,
@@ -179,6 +188,7 @@ export function makeConnections(db, base, env = process.env, fetcher = fetch) {
         'Подключение отменено',
         409,
       );
+      if (id === 'coros') creds.clientId = c.id;
       await link(tx, pending.owner_id, id, creds);
     });
     return 'connected';
@@ -206,6 +216,8 @@ export function makeConnections(db, base, env = process.env, fetcher = fetch) {
     let readingActivities=false;
     try{const c = cfg(id);
     let creds = unseal(owner, id, l.credentials);
+    // Existing refresh tokens stay bound to the original COROS registration.
+    if (id === 'coros' && creds.clientId) c.id = creds.clientId;
     if (creds.until < Date.now() + 60000) {
       requireValue(creds.refresh, 'Доступ истёк. Переподключи аккаунт', 409);
       creds = cleanTokens(
@@ -218,6 +230,7 @@ export function makeConnections(db, base, env = process.env, fetcher = fetch) {
         creds,
         id,
       );
+      if (id === 'coros') creds.clientId = c.id;
       const updated = await one(
         db,
         'UPDATE sync_links SET credentials=$3 WHERE owner_id=$1 AND provider=$2 AND credentials=$4 RETURNING owner_id',

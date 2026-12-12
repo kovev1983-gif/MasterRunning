@@ -1,4 +1,5 @@
 import './android-compat';
+import { redirectOldBrowser } from './domain-move';
 import React, { useSyncExternalStore } from 'react';
 import { getLanguage, subscribeLanguage, tr } from './domain/i18n';
 import {WinterFavicon} from './WinterBrand';
@@ -37,4 +38,4 @@ function LocalizedApp() {
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')!).render(<LocalizedApp/>);
+if (!redirectOldBrowser()) ReactDOM.createRoot(document.getElementById('root')!).render(<LocalizedApp/>);

@@ -1,5 +1,7 @@
 # MasterRunning
 
+This branch prepares the domain transition. See the [cutover and rollback checklist](docs/domain-transition.md) before building for distribution.
+
 MasterRunning is a bilingual running app for individuals, clubs and teams. Log your runs, plan a group start on the map and compare how two teams are progressing towards the finish. The same interface works in a browser and in the mobile clients.
 
 <p align="center">

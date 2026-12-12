@@ -20,8 +20,8 @@ android {
         minSdk 26
         targetSdk 36
         manifestPlaceholders = [v42Launcher: winter ? '@mipmap/winter_launcher' : '@mipmap/mr_launcher']
-        versionCode 34
-        versionName '0.21.0'
+        versionCode 35
+        versionName '0.22.0'
     }
     buildFeatures { buildConfig true }
     buildTypes {
@@ -39,10 +39,10 @@ android {
             initWith release
             signingConfig signingConfigs.debug
             debuggable false
-            buildConfigField 'String', 'APP_URL', '"https://vergin42.ru/"'
+            buildConfigField 'String', 'APP_URL', '"https://master-running.com/"'
         }
         release {
-            buildConfigField 'String', 'APP_URL', '"https://vergin42.ru/"'
+            buildConfigField 'String', 'APP_URL', '"https://master-running.com/"'
         }
     }
     sourceSets.main.assets.srcDir(layout.buildDirectory.dir('virginWeb'))

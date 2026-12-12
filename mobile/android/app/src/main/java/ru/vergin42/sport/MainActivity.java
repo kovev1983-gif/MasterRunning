@@ -82,12 +82,17 @@ public final class MainActivity extends Activity {
         if(demo) return "https".equals(uri.getScheme()) && "demo.virgin42.invalid".equals(uri.getAuthority());
         return service.getScheme().equals(uri.getScheme()) && service.getAuthority().equals(uri.getAuthority()) && uri.getPath()!=null && uri.getPath().startsWith(service.getPath());
     }
+    private boolean moveCheck(WebResourceRequest request) {
+        return !demo && "master-running.com".equals(service.getAuthority())
+            && request.isForMainFrame() && "GET".equals(request.getMethod())
+            && request.getUrl().toString().matches("https://vergin42\\.ru/api/auth/move/check\\?k=[a-zA-Z0-9_-]{43}");
+    }
     private String invite(Intent i){
         if(i==null||!Intent.ACTION_VIEW.equals(i.getAction())||i.getData()==null)return null;
         Uri u=i.getData();String p=u.getPath();if(p==null)return null;
         if("app".equals(u.getScheme())&&("join".equals(u.getAuthority())||"event".equals(u.getAuthority())||"contest".equals(u.getAuthority())))p="/"+u.getAuthority()+p;
-        else if(!"https".equals(u.getScheme())||!"vergin42.ru".equals(u.getAuthority()))return null;
-        if("https".equals(u.getScheme())&&"vergin42.ru".equals(u.getAuthority())&&"/".equals(p)&&"1".equals(u.getQueryParameter("notices")))return service.toString()+"?notices=1";
+        else if(!"https".equals(u.getScheme())||(!"vergin42.ru".equals(u.getAuthority())&&!"master-running.com".equals(u.getAuthority())))return null;
+        if("https".equals(u.getScheme())&&"/".equals(p)&&"1".equals(u.getQueryParameter("notices")))return service.toString()+"?notices=1";
         if ("https".equals(u.getScheme()) && "/app/open".equals(p)) {
             return "health-connect".equals(u.getQueryParameter("connections"))
                 ? service.toString()+"?connections=health-connect" : service.toString();
@@ -127,7 +132,7 @@ public final class MainActivity extends Activity {
         settings.setJavaScriptEnabled(true);settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);settings.setAllowContentAccess(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        settings.setUserAgentString(settings.getUserAgentString()+" Virgin42/"+BuildConfig.VERSION_NAME+" (+https://vergin42.ru/)");
+        settings.setUserAgentString(settings.getUserAgentString()+" Virgin42/"+BuildConfig.VERSION_NAME+" (+https://master-running.com/)");
         settings.setGeolocationEnabled(true);
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(web,false);
@@ -184,12 +189,13 @@ public final class MainActivity extends Activity {
                 if(trustedPage(view)&&r.isForMainFrame()&&(connect||outside||raceSite)){
                     try{startActivity(new Intent(Intent.ACTION_VIEW,u));}catch(android.content.ActivityNotFoundException ignored){}
                     return true;
-                }return !allowed(u);
+                }return !allowed(u) && !moveCheck(r);
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest r){
                 Uri uri=r.getUrl();
                 if(!demo && !r.isForMainFrame() && "https".equals(uri.getScheme()) && "tile.openstreetmap.org".equals(uri.getAuthority()) && uri.getPath()!=null && uri.getPath().matches("/[0-9]{1,2}/[0-9]+/[0-9]+\\.png"))return null;
                 if(!demo&&!r.isForMainFrame()&&"https".equals(uri.getScheme())&&"gibs.earthdata.nasa.gov".equals(uri.getAuthority())&&uri.getPath()!=null&&uri.getPath().matches("/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/[0-8]/[0-9]+/[0-9]+\\.jpeg"))return null;
+                if(moveCheck(r))return null;
                 if(!allowed(uri))return unavailable();
                 if(!"demo.virgin42.invalid".equals(uri.getAuthority()))return null;
                 String p=uri.getPath();

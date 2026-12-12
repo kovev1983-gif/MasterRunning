@@ -1,6 +1,6 @@
 {
-  "version": "0.21.0",
-  "build": 34,
-  "notesEn": "Look for the M and a running shoe. Race calendar and Group challenges now have separate tabs. Update without uninstalling to keep your account.",
-  "notes": "Узнай приложение по букве M и кроссовку. Внизу теперь две вкладки — «Календарь забегов» и «Конкурсы групп». Установи обновление поверх текущей версии, чтобы сохранить вход."
+  "version": "0.22.0",
+  "build": 35,
+  "notesEn": "Move to master-running.com. Update in place to keep your active session and local drafts on supported devices.",
+  "notes": "Переход на master-running.com. Обнови приложение поверх предыдущей версии, чтобы перенести действующий сеанс и локальные черновики на поддерживаемых устройствах."
 }

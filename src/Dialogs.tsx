@@ -2053,7 +2053,7 @@ function About() {
       <p className="muted small">
         {tr('Действующие правила начисления опыта доступны в профиле. Максимум — 99 уровней. Достигнутый уровень при удалении записи сохраняется.')}
       </p>
-      <p className="muted small">{tr('Адрес приложения — vergin42.ru.')}</p>
+      <p className="muted small">{tr('Адрес приложения — master-running.com.')}</p>
     </div>
   );
 }

@@ -253,7 +253,7 @@ export function Profile() {
           <p className="muted small note">
             {account
               ? account.snapshot.viewer.login + ' · ' + account.snapshot.viewer.email
-              : tr('Макет · vergin42.ru')}
+              : tr('Макет · master-running.com')}
           </p>
         </div>
       </div>

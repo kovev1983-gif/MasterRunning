@@ -11,7 +11,7 @@ export const inviteLabel = {get join() { return tr('Приглашение в г
 export function AppDownload({invite=null,compact=false}:{invite?:InviteLink|null;compact?:boolean}) {
   const [download,D]=useState(false),[copied,C]=useState(false),[manual,M]=useState(false);
   if(insideAndroid() || /Virgin42-iOS\//.test(navigator.userAgent))return null;
-  const isAndroid=androidPhone(),link=invite?'https://vergin42.ru'+invitePath(invite):installHome;
+  const isAndroid=androidPhone(),link=invite?'https://master-running.com'+invitePath(invite):installHome;
   async function copy(){try{await navigator.clipboard.writeText(link);C(true);}catch{M(true);}}
   return <section className={'install-box'+(compact?' install-compact':'')} aria-label={tr('Приложение для Android')}>
     {!compact&&<div className="install-kicker"><Smartphone size={17} aria-hidden="true"/><strong>{invite?inviteLabel[invite.kind]:tr('Приложение MasterRunning')}</strong></div>}
@@ -31,5 +31,5 @@ export function ResumeInvite(){
  if(readInvitation(new URL(location.href)))return null;
  if(i)return <aside className="install-resume"><a className="install-secondary" href={invitePath(i)}>{inviteLabel[i.kind]}{tr(' · продолжить')}</a><button className="text-button" type="button" onClick={()=>{forgetInvite();S(null)}}>{tr('Убрать')}</button></aside>;
  if(!insideAndroid())return null;
- return <div className="install-resume"><button className="text-button" type="button" aria-expanded={paste} onClick={()=>P(!paste)}>{tr('Есть ссылка-приглашение?')}</button>{paste&&<form onSubmit={e=>{e.preventDefault();const v=pasteInvitation(text);if(!v){E(tr('Вставь ссылку на группу, забег или соревнование с vergin42.ru'));return}location.assign(invitePath(v))}}><label className="field"><span>{tr('Ссылка MasterRunning')}</span><input value={text} onChange={e=>{T(e.target.value);E('')}} type="url" required/></label><button type="submit" className="button button-secondary">{tr('Открыть приглашение')}</button>{error&&<small role="alert">{error}</small>}</form>}</div>;
+ return <div className="install-resume"><button className="text-button" type="button" aria-expanded={paste} onClick={()=>P(!paste)}>{tr('Есть ссылка-приглашение?')}</button>{paste&&<form onSubmit={e=>{e.preventDefault();const v=pasteInvitation(text);if(!v){E(tr('Вставь ссылку на группу, забег или соревнование с master-running.com'));return}location.assign(invitePath(v))}}><label className="field"><span>{tr('Ссылка MasterRunning')}</span><input value={text} onChange={e=>{T(e.target.value);E('')}} type="url" required/></label><button type="submit" className="button button-secondary">{tr('Открыть приглашение')}</button>{error&&<small role="alert">{error}</small>}</form>}</div>;
 }

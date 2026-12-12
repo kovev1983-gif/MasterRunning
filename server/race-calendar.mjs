@@ -53,7 +53,7 @@ export function candidates(id,html,kind='race',domestic=false){const doc=parseHT
  if(id==='racelist'&&(!/^(Бег|Трейл)$/i.test(sportName)||!region))continue;
  const distances=[...a.querySelectorAll(id==='begy'?'.ecard__d':'.card-dist>span:not(.card-dist__more)')].flatMap(n=>{const s=normalize(n.textContent);return dms(/^\d+(?:[.,]\d+)?$/.test(s)?s+' км':s)});
  out.push({url,kind,domestic,city,region,sport:sportName,status:text(a,'.ecard__meta,.erow__status'),distances});}return out}
-const headers={'User-Agent':'Virgin42Calendar/0.12 (+https://vergin42.ru/sources.html)','Accept':'text/html','Accept-Language':'ru'};
+const headers={'User-Agent':'Virgin42Calendar/0.12 (+https://master-running.com/sources.html)','Accept':'text/html','Accept-Language':'ru'};
 async function page(url,fetcher){const r=await fetcher(url,{headers,redirect:'error',signal:AbortSignal.timeout(13000)});if(!r.ok){const error=Error('HTTP '+r.status);error.status=r.status;throw error};if(Number(r.headers.get('content-length')??0)>5000000)throw Error('Слишком большой ответ');const chunks=[];let bytes=0;for await(const c of r.body){bytes+=c.length;if(bytes>5000000)throw Error('Слишком большой ответ');chunks.push(c)}return Buffer.concat(chunks).toString('utf8')}
 export async function gather(id,fetcher=fetch,today=todayInMoscow()){
  if(id==='europeasia')return gatherEurope(providers[id].origin,u=>page(u,fetcher),today,catalogKit());

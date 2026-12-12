@@ -14,6 +14,7 @@ import {eventTracks} from './event-tracks.mjs';
 import {contestPhoto} from './sport-art.mjs';
 import {contestStarts,finalizeCompetitions} from './competitions.mjs';
 import {contestAnalytics,contestContributions,followLead,contestLeadAlerts} from './contest-board.mjs';
+import { domainMove, primary, legacy, movePage } from './domain-move.mjs';
 import {todayInMoscow as contestDay} from '../src/domain/analytics.ts';
 import {enrollAndroid,androidPulse} from './android-alerts.mjs';
 import {eventAlerts} from './event-alerts.mjs';
@@ -84,6 +85,7 @@ export function makeServer({
   db,
   dist,
   publicUrl,
+  moveUntil = Date.parse(process.env.VIRGIN42_DOMAIN_MOVE_UNTIL ?? ''),
   deliverMail = null,
   rateLimit = 40,
   jwtSecret,
@@ -94,6 +96,8 @@ export function makeServer({
   ai = coach(db),
 }) {
   const base = new URL(publicUrl);
+  const moving = base.href === primary + '/' && Number.isFinite(moveUntil);
+  const move = domainMove(db);
   requireValue(
     ['http:', 'https:'].includes(base.protocol) &&
       !base.username &&
@@ -128,6 +132,8 @@ export function makeServer({
       res.setHeader('X-Content-Type-Options', 'nosniff');
       res.setHeader('Referrer-Policy', 'no-referrer');
       const url = new URL(req.url, base);
+      const onOld = moving && Date.now() < moveUntil && req.headers.host === 'vergin42.ru';
+      const onNew = moving && req.headers.host === 'master-running.com';
       requireValue(url.pathname.startsWith(base.pathname), 'Страница не найдена', 404);
       const path = url.pathname.slice(base.pathname.length),
         get = req.method === 'GET',
@@ -148,7 +154,7 @@ export function makeServer({
         }
         if (post)
           requireValue(
-            (!req.headers.origin || req.headers.origin === base.origin) &&
+            (!req.headers.origin || req.headers.origin === (onOld ? legacy : base.origin)) &&
               req.headers['sec-fetch-site'] !== 'cross-site',
             'Недопустимый источник запроса',
             403,
@@ -161,6 +167,32 @@ export function makeServer({
         const access = (req.headers.cookie ?? '').match(
           /(?:^|;\s*)virgin42_access=([A-Za-z0-9_.-]+)(?:;|$)/,
         )?.[1];
+        if (route.startsWith('auth/move/')) {
+          requireValue(Date.now() < moveUntil, 'Страница не найдена', 404);
+          const k = url.searchParams.get('k');
+          if (post && route === 'auth/move/start' && onNew) {
+            requireValue(req.headers.origin === primary, 'Недопустимый источник запроса', 403);
+            await jsonBody(req, 256);
+            const handoff = await move.start(secret);
+            if (handoff) res.setHeader('Set-Cookie', handoff.cookie);
+            return json(res, 200, {hop: handoff?.hop ?? null});
+          }
+          requireValue(get && ((onOld && route === 'auth/move/check') ||
+            (onNew && route === 'auth/move/finish')), 'Страница не найдена', 404);
+          const target = primary + '/?mrReturn=1';
+          if (onOld) {
+            const transfer = await move.check(k, secret);
+            if (transfer) return movePage(res, transfer, primary + '/api/auth/move/finish?k=' + transfer.ticket);
+          } else {
+            const proof = req.headers.cookie?.match(/(?:^|;\s*)__Host-mr_move=([A-Za-z0-9_-]{43})(?:;|$)/)?.[1];
+            const result = await move.finish(k, proof, secret);
+            if (result) res.setHeader('Set-Cookie', [move.clear,
+              refreshCookie(result.secret, Math.min(sessionSeconds, result.remaining))]);
+            if (result) return movePage(res, result, target);
+          }
+          res.writeHead(303, {'Cache-Control': 'no-store', Location: target});
+          return res.end();
+        }
         if (get && route === 'health') return json(res, 200, { service: 'Virgin42', ok: true });
         if (get && route === 'release') return json(res, 200, release);
         const syncRoute =
@@ -292,6 +324,7 @@ export function makeServer({
             owner,
             id,
             action === 'automatic' ? input.enabled : action==='pull'?input:claims.sid,
+            onOld,
           );
           if (result.browser) {
             res.setHeader(
@@ -349,6 +382,8 @@ export function makeServer({
           '<head>',
           '<head><base href="' + base.pathname + '"><meta name="virgin42-api" content="api/">',
         );
+        if ((onNew || onOld) && Date.now() < moveUntil)
+          data = data.replace('<head>', '<head><meta name="mr-domain-move" content="1">');
         if(!/Virgin42\//.test(req.headers['user-agent']??'')&&!/^(?:map|stickers)\/?$/.test(path)&&!url.searchParams.has('demo')){
           const en = url.searchParams.get('lang') === 'en';
           data=data.replace('<div id="root"></div>','<div id="root"><main class="auth-page"><section class="auth-card"><strong>MasterRunning</strong><a class="button button-primary" href="/download/Virgin42.apk" download="MasterRunning.apk">' + (en ? 'Download for Android' : 'Скачать для Android') + '</a><noscript>' + (en ? 'Enable JavaScript to sign in.' : 'Для входа через браузер включи JavaScript.') + '</noscript></section></main></div>');
@@ -411,7 +446,7 @@ export function makeServer({
   http.requestTimeout = 20000;
   let syncing = false,gathering=false;
   let checkingStrava=false;
-  const probeStrava=base.protocol==='https:'&&base.hostname==='vergin42.ru'&&syncEnv===process.env;
+  const probeStrava=base.protocol==='https:'&&[primary,legacy].includes(base.origin)&&syncEnv===process.env;
   if(probeStrava)void sync.network.check();
   const timer = setInterval(async () => {
     if(!checkingStrava){checkingStrava=true;void (async()=>{if(probeStrava)await sync.network.check();if(!sync.network.blocked())await sync.hooks.ensure()})().catch(()=>console.error('Virgin42 Strava subscription check unavailable')).finally(()=>{checkingStrava=false})}

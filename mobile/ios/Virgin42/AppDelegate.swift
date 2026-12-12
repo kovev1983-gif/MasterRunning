@@ -62,7 +62,7 @@ final class RunningController: UIViewController, WKNavigationDelegate {
     #if DEBUG && targetEnvironment(simulator)
     private let service = URL(string: "http://localhost:4187/")!
     #else
-    private let service = URL(string: "https://vergin42.ru/")!
+    private let service = URL(string: "https://master-running.com/")!
     #endif
     lazy var health = AppleHealth(service: service)
     private let demoURL = URL(string: "virgin42-demo://app/")!
@@ -174,6 +174,11 @@ final class RunningController: UIViewController, WKNavigationDelegate {
         let root = demo ? demoURL : service
         let base = root.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
         if !demo, action.navigationType == .linkActivated, action.sourceFrame.securityOrigin.host == root.host, let link=action.request.url, link.scheme == "https", let h=link.host, (["yandex.ru","2gis.ru","www.openstreetmap.org","runc.run","goldenringrun.ru","www.strava.com"].contains(h) || h.hasSuffix(".runc.run") || h.hasSuffix(".coros.com") || (h==root.host && URLComponents(url:link,resolvingAgainstBaseURL:false)?.queryItems?.contains(where:{$0.name=="externalSync" && $0.value=="1"})==true)) { UIApplication.shared.open(link);decisionHandler(.cancel);return }
+        if !demo, root.host == "master-running.com", action.targetFrame?.isMainFrame == true,
+           action.request.httpMethod == "GET", let link = action.request.url,
+           link.absoluteString.range(of: #"^https://vergin42\.ru/api/auth/move/check\?k=[a-zA-Z0-9_-]{43}$"#, options: .regularExpression) != nil {
+            decisionHandler(.allow); return
+        }
         guard let url = action.request.url, url.scheme == root.scheme,
               url.host == root.host, url.port == root.port,
               base.isEmpty || url.path == "/" + base || url.path.hasPrefix("/" + base + "/")
