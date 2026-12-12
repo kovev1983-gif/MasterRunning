@@ -1,3 +1,4 @@
+import { resumeSession } from './domain-move';
 import { LocaleSelect } from './LocaleSelect';
 import { tr, language } from './domain/i18n.ts';
 import {AppDownload,InstallPage,ResumeInvite,insideAndroid,inviteLabel} from './InstallApp';
@@ -41,6 +42,11 @@ function Connected() {
     try {
       const result = await api<AccountSnapshot | null>('auth/session');
       if (step === sequence.current) {
+        if (await resumeSession(!!result)) {
+          ++sequence.current;
+          return;
+        }
+        if (step !== sequence.current) return;
         setSnapshot(result ? forViewer(result) : null);
         setOffline(false);
       }
