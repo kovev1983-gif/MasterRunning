@@ -9,9 +9,29 @@ const native = /Virgin42(?:-iOS)?\//.test(navigator.userAgent);
 const url = new URL(location.href);
 
 // Old installed clients still require the original host to fetch their signed update.
-export function redirectOldBrowser() {
+// An ISP can cache the previous parking address for a day. Never forward an
+// invitation, reset link or live view until this browser can reach our TLS host.
+function canReachNewSite() {
+  return new Promise<boolean>((resolve) => {
+    const probe = new Image();
+    const timer = window.setTimeout(() => resolve(false), 3500);
+    probe.referrerPolicy = 'no-referrer';
+    probe.onload = () => {
+      window.clearTimeout(timer);
+      resolve(probe.naturalWidth === 192 && probe.naturalHeight === 192);
+    };
+    probe.onerror = () => {
+      window.clearTimeout(timer);
+      resolve(false);
+    };
+    probe.src = newOrigin + '/v42-winter.png?check=' + Date.now();
+  });
+}
+
+export async function redirectOldBrowser() {
   if (!active || location.origin !== oldOrigin || native || url.searchParams.has('demo'))
     return false;
+  if (!(await canReachNewSite())) return false;
   url.host = 'master-running.com';
   try {
     const lang = localStorage.getItem('masterrunning.language');

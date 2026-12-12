@@ -392,7 +392,7 @@ export function makeServer({
         res.setHeader('Cache-Control', 'no-store');
         res.setHeader(
           'Content-Security-Policy',
-          "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://gibs.earthdata.nasa.gov; worker-src 'self'; connect-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'",
+          "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://master-running.com/v42-winter.png https://tile.openstreetmap.org https://gibs.earthdata.nasa.gov; worker-src 'self'; connect-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'",
         );
       } else {
         const mapSource=path==='build-start-addresses.py'||path==='build-start-reverse.py';

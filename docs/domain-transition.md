@@ -1,6 +1,6 @@
 # Moving MasterRunning to master-running.com
 
-This branch prepares an in-place change of origin. Publishing the branch does not change DNS, activate a service or distribute a client. Keep the current production release available while preparing both hosts.
+MasterRunning uses a single database while changing the public origin. The release requires separate DNS, HTTPS, server and client deployment steps. Keep the current production release available while preparing both hosts.
 
 ## Before activation
 
@@ -13,7 +13,7 @@ This branch prepares an in-place change of origin. Publishing the branch does no
 
 Set `VIRGIN42_PUBLIC_URL` to `https://master-running.com/` and `VIRGIN42_DOMAIN_MOVE_UNTIL` to an explicit future UTC timestamp in ISO 8601 format within the period of ownership of both hosts. Omitting the cutoff disables the handoff. Keep secrets and production configuration outside this repository.
 
-- Old web links preserve their path, query and fragment. Legacy installed apps retain access to their existing API and update endpoints while the transition is enabled.
+- Old web links preserve their path, query and fragment. The old site checks the new HTTPS icon (192 × 192) without a referrer before redirecting. If the probe fails or times out, users can still work on the old site while DNS caches refresh. Legacy installed apps retain access to their existing API and update endpoints while the transition is enabled.
 - A same-browser handoff lasts at most 90 seconds. It requires an active old session and a fresh, secure, HTTP-only proof cookie on the target. No extra account or session is created. Signing out revokes the shared session. A different browser or an expired session requires regular sign-in.
 - The browser can carry selected preferences, an invitation, the current runner's training drafts and a pending route. It uses a one-use encrypted fragment. The source stays untouched. Existing target values win. Storage restrictions, unavailable Web Crypto or a payload over 1 MB can prevent the local copy. Finish and save an active run before updating. Demo data, cached sticker packs and device permissions stay local to their origin.
 - Test registration, login, logout, a private invitation, password reset, a saved route and a watch sync. Check an in-place update on a real phone. Re-enable browser notifications on the new origin when prompted. Compare database contents again, accounting for intervening user activity.

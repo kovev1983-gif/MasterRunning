@@ -38,4 +38,6 @@ function LocalizedApp() {
   );
 }
 
-if (!redirectOldBrowser()) ReactDOM.createRoot(document.getElementById('root')!).render(<LocalizedApp/>);
+void redirectOldBrowser().then((redirected) => {
+  if (!redirected) ReactDOM.createRoot(document.getElementById('root')!).render(<LocalizedApp/>);
+});
