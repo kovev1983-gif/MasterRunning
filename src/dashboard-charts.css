@@ -1,0 +1,89 @@
+/* Keep the plot and its day labels together. The chart width follows its card on rotation and resize. */
+.home-page{padding:8px max(clamp(8px,1.35vw,22px),env(safe-area-inset-right)) 20px max(clamp(8px,1.35vw,22px),env(safe-area-inset-left))}
+.home-page>.overview-title{position:absolute;width:1px;height:1px;min-height:0;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.overview-grid>.participation-deck,.overview-grid>.home-race-spotlight{grid-column:1/-1;align-self:start;padding:7px clamp(9px,1.15vw,18px) 6px;border-radius:17px}
+.overview-grid{row-gap:10px}
+.distance-content{display:grid;height:auto;grid-template-areas:"heading" "graph" "stats";grid-template-columns:minmax(0,1fr);justify-content:stretch;align-content:start;gap:3px;padding:0}
+.distance-content>.board-top{grid-area:heading}.distance-content>.distance-period-browser{grid-area:graph}
+.distance-content>.board-stats{grid-area:stats}
+.board-controls,.chart-switch,.distance-period-bar,.spot-heading,.spot-actions,.spot-ident>span,.race-view-tools{display:flex;align-items:center}
+.board-controls{gap:clamp(5px,1vw,12px);min-width:0}
+.chart-switch{position:relative;isolation:isolate;flex-shrink:0;gap:0}
+.chart-switch::before{content:"";position:absolute;inset:5px 0;border-radius:11px;background:#141e62;border:1px solid #aebffd80;z-index:-1}
+.chart-switch-option{display:grid;place-items:center;min-height:42px;width:39px;background:transparent;color:#d9e8ff;padding:0 2px}
+.chart-switch-option>span{display:grid;place-items:center;width:100%;height:28px;border-radius:8px}
+.chart-switch-option[aria-pressed=true]>span{background:#c9ebff;color:#152957}
+.chart-switch-option:hover>span{box-shadow:inset 0 0 0 1px #e7f2ff8f}
+.chart-switch-option:focus-visible{outline:2px solid #eef6ad;outline-offset:-1px;border-radius:10px}
+.distance-period-bar{justify-content:space-between;gap:5px 9px;min-height:35px;flex-wrap:wrap}
+.distance-period-bar .board-result{display:flex;align-items:center;gap:5px 11px;flex:0 1 auto;min-width:0;flex-wrap:wrap;container-type:normal}
+.distance-period-bar .distance-main{flex-wrap:nowrap;gap:4px;line-height:1}.distance-period-bar .distance-main strong{font-size:clamp(25px,3.8vw,40px);margin:0}
+.distance-period-bar .distance-main>span{font-size:clamp(13px,1.6vw,18px)}
+.distance-period-bar .distance-comparison{margin:0;gap:4px;font-size:10px}.distance-period-bar .distance-comparison small{font-size:10px}
+.distance-period-bar .distance-period-nav{margin:0 0 0 auto;min-height:30px;justify-content:flex-end;gap:3px}
+.distance-period-nav>div{font-size:clamp(11px,1.1vw,14px)}
+.distance-period-nav .distance-period-reset{min-width:28px;min-height:30px}
+.personal-chart{min-width:0;margin:0;padding:1px 0}
+.personal-plot{align-items:stretch;gap:4px;grid-template-columns:max-content minmax(0,1fr)}
+.personal-graph{min-width:0}
+.personal-axis{min-width:11px;padding:5px 0;margin-bottom:16px}
+.daily-bars .personal-axis{padding-top:12px}
+.metric-plot{position:relative;width:100%;min-width:0;height:clamp(112px,16svh,168px);touch-action:pan-y pinch-zoom;border-radius:5px}
+.metric-plot svg{display:block;pointer-events:none}
+.metric-plot.interactive{cursor:crosshair}.metric-plot:focus-visible{outline:2px solid #c0e8ff;outline-offset:1px}
+.personal-ticks{position:relative;height:16px;margin:0 5px;color:#dce7ff;font-size:.66rem;line-height:14px}
+.personal-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ticks-lines span:first-child{transform:none}.ticks-lines span:last-child{transform:translateX(-100%)}
+.personal-ticks .tick-today{font-weight:750;color:#e1ff9d}.personal-ticks .tick-future{color:#afbedc}
+.personal-chart figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:9px;color:#d8e6ff;font-size:.7rem;line-height:1.35}
+.personal-chart figcaption b{color:#f4f8ff;text-align:right;font-size:.74rem;line-height:1.35;font-variant-numeric:tabular-nums}
+.distance-content>.board-stats{margin:1px 0 0;padding-top:6px}
+.distance-content>.board-stats dt{font-size:.71rem}.distance-content>.board-stats dd{margin-top:0;font-size:clamp(16px,1.6vw,21px)}
+.distance-content>.board-stats dd small{font-size:.7rem}
+.participation-deck{gap:5px}.participation-deck .deck-nav{padding-top:3px}
+.home-race-spotlight{grid-template-columns:minmax(0,1fr);justify-content:stretch;justify-items:stretch;gap:3px}
+.spot-heading{justify-content:space-between;gap:8px;min-width:0}
+.spot-ident{min-width:0}.spot-ident>span{font-size:.7rem;color:#d3dfff;gap:5px;font-weight:600}
+.spot-ident h2{margin:1px 0 0;color:#fff;font-size:clamp(16px,2.1vw,24px);line-height:1.16;overflow-wrap:anywhere}
+.spot-open{max-width:100%;display:inline-flex;align-items:center;gap:4px;font:inherit;color:inherit;text-align:left;background:transparent;padding:2px 0}
+.spot-open svg{color:#c3dcff;flex:none}.spot-open:focus-visible{outline:2px solid #e4f6b6;border-radius:4px}
+.spot-actions{gap:5px;flex-shrink:0}.spot-actions small{background:#ffffff10;border:1px solid #c8d6ff4d;border-radius:20px;padding:2px 7px;color:#e5edff;font-size:.68rem}
+.spot-actions button{width:37px;min-height:40px;display:grid;place-items:center;background:transparent;color:#fff}
+.spot-actions button svg{box-sizing:content-box;padding:6px;background:#ffffff20;border-radius:50%}
+.home-race-spotlight .spot-options{top:48px}
+.race-cumulative figcaption{min-height:35px;margin:0;gap:4px}
+.race-view-tools{gap:4px;flex-shrink:0}
+.race-view-tools input{max-width:122px;min-width:0;background:#23316c;color:#f5f8ff;color-scheme:dark;font:inherit;border:1px solid #b6c8ff6b;border-radius:9px;padding:3px}
+.race-cumulative .metric-plot{height:clamp(125px,18.5svh,196px)}
+.race-cumulative .cum-axis{min-width:12px;padding:5px 0}
+.race-cumulative .cum-dates{margin:0 5px 4px 19px}
+.race-cumulative .cum-legend{margin-top:4px}
+.home-race-spotlight .team-drivers{margin-top:7px;padding-top:7px}
+.home-race-spotlight footer button{min-height:30px}
+@media(min-width:950px){
+  .overview-grid>.participation-deck,.overview-grid>.home-race-spotlight{--chart-side:clamp(205px,19%,282px);--chart-gap:clamp(15px,1.8vw,28px);padding-top:6px}
+  .distance-content{grid-template-columns:minmax(0,1fr) var(--chart-side);grid-template-areas:"heading heading" "graph stats";column-gap:var(--chart-gap);row-gap:0}
+  .distance-content>.board-stats{display:flex;flex-direction:column;justify-content:space-evenly;align-self:stretch;border:0;border-left:1px solid #cbd9ff4f;padding:0 0 0 16px;margin:4px 0;gap:5px}
+  .distance-content>.board-stats>div{border:0;padding:0;display:flex;align-items:baseline;justify-content:space-between;gap:5px}
+  .distance-content>.board-stats dd{text-align:right}
+  .home-race-spotlight .race-analytics{display:grid;grid-template-columns:minmax(0,1fr) var(--chart-side);gap:var(--chart-gap);align-items:start}
+  .home-race-spotlight .team-drivers{align-self:stretch;margin:7px 0 0;padding:0 0 0 16px;border:0;border-left:1px solid #cbd9ff4f}
+  .home-race-spotlight .team-drivers>header{flex-wrap:wrap;row-gap:2px}
+  .home-race-spotlight .team-drivers ol{max-height:250px}
+  .home-race-spotlight .cum-legend button{flex:0 1 auto;min-width:135px}
+  .home-race-spotlight .cum-legend button>b{margin-left:8px}
+}
+@media(max-width:680px),(hover:none) and (pointer:coarse){
+  .chart-switch-option{min-height:44px;width:42px}
+  .distance-period-bar .distance-period-nav{min-height:28px}
+  .participation-deck .deck-nav{min-height:29px}
+}
+@media(max-width:365px){
+  .board-top h2>svg{display:none}.board-controls{gap:3px}
+  .board-top .segmented button{padding-inline:7px}.distance-content .board-top{gap:4px}
+  .distance-period-bar .distance-comparison small{max-width:11ch}
+  .race-cumulative figcaption{flex-wrap:wrap}.race-view-tools{margin-left:auto}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .metric-plot{height:100px}.race-cumulative .metric-plot{height:110px}
+}

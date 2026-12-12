@@ -1,0 +1,4 @@
+// $1 is the viewer. Reuse the same audience for a card, its host and its online room.
+export const eventVisibility = `(e.invited_runner IS NULL OR e.author_id=$1 OR e.invited_runner=$1) AND (e.audience='all' OR (e.audience IS NULL AND (g.private IS NOT TRUE OR mine.user_id IS NOT NULL)) OR e.author_id=$1 OR EXISTS(SELECT 1 FROM event_scoring_groups sg JOIN memberships tm ON tm.group_id=sg.group_id AND tm.user_id=$1 WHERE sg.event_id=e.id AND sg.accepted_at IS NOT NULL) OR EXISTS(SELECT 1 FROM memberships own WHERE own.group_id=g.id AND own.user_id=$1))`;
+export const registrationOpen = `e.finished_at IS NULL AND (e.online_minutes IS NULL OR now() < ((e.day+e.start_clock::time) AT TIME ZONE 'Europe/Moscow') + make_interval(mins=>e.online_minutes))`;
+export const eventJoins = `FROM run_events e JOIN accounts host ON host.id=e.author_id LEFT JOIN event_members mine ON mine.event_id=e.id AND mine.user_id=$1 LEFT JOIN running_groups g ON g.id=e.group_id`;

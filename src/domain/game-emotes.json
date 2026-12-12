@@ -1,0 +1,80 @@
+[
+  {
+    "id": "minecraft",
+    "name": "Minecraft",
+    "items": [
+      {
+        "id": "creeper",
+        "label": "Крипер"
+      },
+      {
+        "id": "diamond",
+        "label": "Алмаз"
+      },
+      {
+        "id": "grass",
+        "label": "Блок травы"
+      },
+      {
+        "id": "pig",
+        "label": "Поросёнок"
+      },
+      {
+        "id": "apple",
+        "label": "Золотое яблоко"
+      }
+    ]
+  },
+  {
+    "id": "fallout",
+    "name": "Fallout",
+    "items": [
+      {
+        "id": "pip",
+        "label": "Пип-бой"
+      },
+      {
+        "id": "cap",
+        "label": "Крышка"
+      },
+      {
+        "id": "cola",
+        "label": "Ядер-кола"
+      },
+      {
+        "id": "vault",
+        "label": "Дверь убежища"
+      },
+      {
+        "id": "armor",
+        "label": "Силовая броня"
+      }
+    ]
+  },
+  {
+    "id": "sonic",
+    "name": "Sonic",
+    "items": [
+      {
+        "id": "sonic",
+        "label": "Соник"
+      },
+      {
+        "id": "ring",
+        "label": "Золотое кольцо"
+      },
+      {
+        "id": "shoe",
+        "label": "Кроссовок Соника"
+      },
+      {
+        "id": "spring",
+        "label": "Пружина"
+      },
+      {
+        "id": "emerald",
+        "label": "Изумруд Хаоса"
+      }
+    ]
+  }
+]

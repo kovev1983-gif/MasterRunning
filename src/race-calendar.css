@@ -1,0 +1,19 @@
+.race-calendar,.calendar-facets,.month-picker,.calendar-sort,.month-heading{min-width:0}
+.race-calendar{grid-template-columns:minmax(0,1fr)}
+.calendar-facets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:8px}
+.calendar-facets label,.race-filters label{display:grid;gap:3px;min-width:0;font-size:.8rem;font-weight:650;color:var(--muted)}
+.calendar-facets select,.race-filters select,.calendar-sort select{display:block;max-width:100%;width:100%;padding:9px 27px 9px 11px;min-height:42px;border:1px solid var(--line);border-radius:13px;background-color:var(--surface);color:var(--text);text-overflow:ellipsis;font-size:.875rem;font-weight:650}
+.month-picker{border-radius:18px;background:var(--surface);border:1px solid var(--line);padding:8px 10px 10px}
+.month-heading,.month-heading>span,.month-heading>div,.calendar-sort{display:flex;align-items:center}
+.month-heading,.calendar-sort{justify-content:space-between;gap:8px}
+.month-heading>span{gap:6px;color:var(--muted);font-weight:650}
+.month-heading button{display:grid;place-items:center;width:36px;height:36px;margin-left:3px;border-radius:12px;color:var(--accent);background:var(--accent-soft)}
+.months-strip{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;scroll-padding:3px;padding:4px 3px 7px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.month-tile{flex:0 0 92px;min-height:85px;display:grid;align-content:center;justify-items:start;padding:8px 10px;gap:1px;border-radius:15px;border:1px solid var(--line);background:var(--bg);color:var(--text);scroll-snap-align:start;text-align:left;line-height:1.3;touch-action:pan-x pan-y}
+.month-tile strong{font-size:.92rem}.month-tile small,.month-tile span{font-size:.73rem;color:var(--muted)}
+.month-tile[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.month-tile[aria-pressed="true"] :is(small,span){color:inherit}
+.calendar-sort{color:var(--muted);font-weight:650}.calendar-sort select{min-height:38px;background-color:var(--accent-soft);color:var(--text);width:auto}
+.race-organizer,.card-sources summary{color:var(--muted)}.card-sources{font-size:.79rem}.card-sources summary{cursor:pointer}.card-sources a{display:inline-block;padding:5px 12px 2px 0;color:var(--accent)}
+.calendar-sort .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:420px){.calendar-facets{grid-template-columns:repeat(2,minmax(0,1fr))}.calendar-facets label:only-child,.calendar-facets label:nth-last-child(3){grid-column:1/-1}.month-tile{flex-basis:86px}.month-picker{padding-inline:7px}}

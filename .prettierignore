@@ -1,0 +1,11 @@
+node_modules
+dist
+artifacts
+.playwright-mcp
+package-lock.json
+docs/technical-spec-v4.md
+
+.data
+.cache
+mobile/android/.gradle
+mobile/android/app/build

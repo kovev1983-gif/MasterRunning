@@ -1,0 +1,26 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {randomUUID as uid} from 'node:crypto';import {EventEmitter} from 'node:events';
+import {openDatabase} from './database.mjs';import {applyChange} from './workspace.mjs';import {coach} from './coach.mjs';import {readCoachGroup} from './coach-group.mjs';import {addDays,todayInMoscow} from '../src/domain/analytics.ts';
+test('selected group supplies official standings, event authorship, scoped sources and no private data to either model',async t=>{
+ const db=await openDatabase();t.after(()=>db.close());const a=uid(),b=uid(),x=uid(),g=uid(),h=uid(),today=todayInMoscow(),act=(u,c)=>applyChange(db,u,uid(),c);
+ for(const [id,n] of [[a,'Лена'],[b,'Кирилл'],[x,'Чужой']])await db.query('INSERT INTO accounts(id,login,login_key,email,email_key,password_hash,name) VALUES($1,$1,$1,$2,$2,$3,$4)',[id,id+'@private.invalid','hash-stays-private',n]);
+ await act(a,{type:'group.create',id:g,name:'Бег по реке',description:'Спортивный клуб'});await act(b,{type:'group.join.open',id:g});await act(x,{type:'group.create',id:h,name:'Закрытый чужой клуб',private:true,description:''});
+ const event=(u,args)=>act(u,{type:'event.create',id:uid(),title:'Утренний мост',date:addDays(today,1),time:'11:05',location:'Старт у моста',distanceM:5250,description:'Сбор у входа',geo:{lat:55,lon:37},...args});await event(b,{groupId:g,audience:'group'});await event(b,{invitee:a,title:'Личная встреча'});await event(x,{groupId:h,audience:'group',title:'Закрытый променад'});await event(b,{audience:'all',title:'Общий воскресный старт'});
+ const attr=uid(),east=uid(),west=uid(),competition=uid();
+ await act(a,{type:'attribute.save',id:attr,groupId:g,name:'Сторона',archived:false,options:[{id:east,label:'Восток',archived:false},{id:west,label:'Запад',archived:false}]});await act(a,{type:'attribute.choose',id:attr,valueId:east});await act(b,{type:'attribute.choose',id:attr,valueId:west});
+ await act(a,{type:'competition.create',id:competition,groupId:g,title:'Восток — Запад',start:today,end:addDays(today,4),metric:'distance',aggregation:'sum',attributeId:attr,selectedIds:null});
+ const run=async(u,m,scope)=>{const id=uid();await act(u,{type:'training.save',id,date:today,distanceM:m,durationSec:1890,note:'Личная заметка',mapAudience:scope});return id};
+ await run(a,6250,'group');await run(b,2500,'group');await run(b,1100,'private');
+ const sid=await run(b,1700,'group');await db.query("UPDATE trainings SET import_vendor='strava',import_start=1770000000,import_distance_m=distance_m WHERE id=$1",[sid]);
+ await db.query("INSERT INTO messages(id,group_id,topic,author_id,body) VALUES($1,$2,'general',$3,$4),($5,$6,'general',$7,$8)",[uid(),g,b,'Встреча в субботу. Почта test@example.invalid',uid(),h,x,'Скрытое обсуждение']);
+ const selected=await readCoachGroup(db,a,g,'Забеги и кто организовал, челлендж Восток — Запад, цели, задания, тренировки, рейтинг группы, сегменты, чаты и справочники');
+ const start=selected.starts.items.find(s=>s.name==='Утренний мост');assert.equal(start.organizer,'Кирилл');assert.ok(start.createdMoscow);assert.equal(start.km,5.25);assert.equal(start.time,'11:05');assert.equal(selected.starts.total,2);
+ const board=selected.contests.items.find(c=>c.title==='Восток — Запад');assert.deepEqual(board.leaders,['Восток']);assert.deepEqual(board.standings.map(r=>[r.place,r.name,r.score]),[[1,'Восток',6.25],[2,'Запад',5.3]]);
+ assert.equal(selected.sharedActivities.km,8.75);assert.equal(selected.sharedActivities.runs,2);assert.equal(selected.roster.total,2);assert.ok(selected.publicDiscussion.items.some(r=>r.text.includes('Встреча')));assert.deepEqual(selected.directories.items[0].options,['Восток','Запад']);
+ for(const needle of ['Чужой','Закрытый променад','Личная встреча','Скрытое обсуждение','hash-stays-private','Личная заметка','private.invalid','example.invalid','inviteCode',sid,x])assert.ok(!JSON.stringify(selected).includes(needle),needle);
+ const calls=[],svc=coach(db,{VIRGIN42_DEEPSEEK_KEY:'local-only'},async(_,r)=>{calls.push(JSON.parse(r.body));return new Response('data: '+JSON.stringify({choices:[{delta:{content:'Ответ на тестовый вопрос'}}],usage:{prompt_tokens:110,completion_tokens:5}})+'\n\ndata: [DONE]\n\n')});
+ const sink=()=>Object.assign(new EventEmitter(),{destroyed:false,writableEnded:false,writeHead(){},write(){},end(){this.writableEnded=true}});
+ for(const mode of ['flash','pro'])await svc.stream(a,{groupId:g,mode,message:'Кто побеждает в соревновании Восток — Запад и кто организовал ближайший забег?'},sink());
+ assert.deepEqual(calls.map(c=>c.model),['deepseek-flash','deepseek-v4-pro']);for(const req of calls){assert.equal(req.messages[0].role,'system');assert.ok(req.messages[1].content.includes('Утренний мост'));assert.ok(req.messages[1].content.includes('Восток — Запад'));assert.ok(!req.messages[1].content.includes('Личная встреча'))}
+ assert.equal((await db.query('SELECT count(*)::int n FROM coach_messages')).rows[0].n,0);
+ await assert.rejects(svc.stream(a,{groupId:h,message:'Покажи забеги'},sink()),{status:403});await db.query('DELETE FROM memberships WHERE group_id=$1 AND user_id=$2',[g,b]);await assert.rejects(svc.stream(b,{groupId:g,mode:'pro',message:'А сейчас?'},sink()),{status:403});assert.equal(calls.length,2);
+});

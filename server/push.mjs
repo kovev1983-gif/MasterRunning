@@ -1,0 +1,15 @@
+import * as webpush from 'web-push';
+import {requireValue,digest} from './validation.mjs';
+const one=async(db,q,p)=>(await db.query(q,p)).rows[0];
+const hosts=['fcm.googleapis.com','updates.push.services.mozilla.com','push.apple.com','notify.windows.com'];
+export function newPush(db,send=webpush.sendNotification.bind(webpush)){
+ let config;
+ async function keys(){if(config)return config;let r=await one(db,'SELECT public_key,private_key FROM push_config WHERE singleton');if(!r){const k=webpush.generateVAPIDKeys();await db.query('INSERT INTO push_config(singleton,public_key,private_key) VALUES(true,$1,$2) ON CONFLICT DO NOTHING',[k.publicKey,k.privateKey]);r=await one(db,'SELECT public_key,private_key FROM push_config WHERE singleton')}config=r;return r;}
+ async function subscribe(owner,c){let u;try{u=new URL(c.endpoint)}catch{}requireValue(u&&u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&!u.hash&&c.endpoint.length<2500&&hosts.some(h=>u.hostname===h||u.hostname.endsWith('.'+h)),'Неизвестный адрес службы уведомлений');const id=digest(c.endpoint);
+ if(c.remove===true){await db.query('DELETE FROM push_devices WHERE id=$1 AND owner_id=$2',[id,owner]);return {ok:true}}
+ requireValue(typeof c.keys?.auth==='string'&&/^[a-zA-Z0-9_-]{22}={0,2}$/.test(c.keys.auth)&&typeof c.keys.p256dh==='string'&&/^[a-zA-Z0-9_-]{87}={0,2}$/.test(c.keys.p256dh),'Проверь разрешение браузера');
+ await keys();await db.transaction(async tx=>{await tx.query('DELETE FROM push_devices WHERE id=$1 AND owner_id<>$2',[id,owner]);await tx.query('INSERT INTO push_devices(id,owner_id,endpoint,auth,p256dh) VALUES($1,$2,$3,$4,$5) ON CONFLICT(id) DO UPDATE SET auth=excluded.auth,p256dh=excluded.p256dh',[id,owner,c.endpoint,c.keys.auth,c.keys.p256dh]);});return {ok:true}}
+ async function tick(){const jobs=(await db.query(`UPDATE push_delivery q SET attempts=q.attempts+1,next_at=now()+interval '5 minutes' FROM (SELECT notice_id,device_id FROM push_delivery WHERE sent_at IS NULL AND attempts<4 AND next_at<=now() ORDER BY notice_id LIMIT 10 FOR UPDATE SKIP LOCKED) j WHERE q.notice_id=j.notice_id AND q.device_id=j.device_id RETURNING q.notice_id,q.device_id`)).rows;
+ for(const j of jobs){const a=[j.notice_id,j.device_id],row=await one(db,'SELECT n.title,n.body,n.event_id,p.endpoint,p.auth,p.p256dh FROM notices n JOIN push_devices p ON p.owner_id=n.owner_id WHERE n.id=$1 AND p.id=$2',a);if(!row)continue;try{const k=await keys();await send({endpoint:row.endpoint,keys:{auth:row.auth,p256dh:row.p256dh}},JSON.stringify({title:row.title,body:row.body.slice(0,150),event:row.event_id}),{TTL:21600,timeout:8000,vapidDetails:{subject:'https://vergin42.ru/',publicKey:k.public_key,privateKey:k.private_key}});await db.query('UPDATE push_delivery SET sent_at=now() WHERE notice_id=$1 AND device_id=$2',a)}catch(e){if(e.statusCode===404||e.statusCode===410)await db.query('DELETE FROM push_devices WHERE id=$1',[j.device_id]);}}}
+ return {publicKey:async()=>({key:(await keys()).public_key}),subscribe,tick}
+}

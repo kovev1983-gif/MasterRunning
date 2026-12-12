@@ -1,0 +1,25 @@
+.toolbar-chat[aria-current="page"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+@media(max-width:520px){.fixed-brand-bar .fixed-settings span{display:none}.app-shell>.fixed-brand-bar{grid-template-columns:42px minmax(0,1fr) max-content}.fixed-brand-bar .monthly-km{justify-self:center;max-width:100%}}
+@media(max-width:350px){.app-shell>.fixed-brand-bar{gap:2px;padding-inline:4px}.fixed-brand-bar .monthly-km strong{font-size:15px}.fixed-brand-bar .monthly-km small{font-size:10px}}
+.coach-answer{color:var(--text);white-space:normal;line-height:1.55;min-width:0}
+.coach-answer>:first-child{margin-top:.3em}.coach-answer>:last-child{margin-bottom:0}
+.coach-answer :is(h2,h3,h4,h5,h6){margin:1em 0 .4em;line-height:1.23;color:var(--text)}.coach-answer h2{font-size:1.28rem}.coach-answer h3{font-size:1.12rem}
+.coach-answer p,.coach-answer :is(ul,ol){margin:.5em 0}.coach-answer :is(ul,ol){padding-inline-start:1.5em}.coach-answer li+li{margin-top:.22em}
+.coach-answer blockquote{margin:.65em 0;padding:.3em .85em;border-inline-start:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--soft)}
+.coach-answer a{color:var(--accent);text-decoration:underline}.coach-answer code{background:var(--soft);border-radius:5px;padding:.1em .3em;font-size:.88em}
+.coach-answer pre,.coach-table{max-width:100%;overflow:auto}.coach-answer pre{border-radius:12px;padding:12px;background:var(--soft);white-space:pre}.coach-answer pre code{padding:0}
+.coach-table table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.94em}.coach-table :is(th,td){text-align:start;border:1px solid var(--line);padding:.38em .7em}.coach-table th{background:var(--soft)}.coach-answer hr{border:0;border-top:1px solid var(--line)}
+.coach-page :is(.coach-message,.form-stack,[role=log]){min-width:0}
+.map-club-rail{display:flex;align-items:center;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;min-width:0;flex:1}
+.map-club-rail button{flex:none;scroll-snap-align:start;min-height:40px;padding:3px 12px;color:var(--text);background:var(--soft);border:1px solid var(--line);border-radius:11px;font-weight:650;white-space:nowrap;max-width:205px;text-overflow:ellipsis;overflow:hidden}
+.map-club-rail button[aria-pressed=true]{background:var(--accent);border-color:transparent;color:var(--on-accent)}
+.atlas-time-filter,.atlas-members,.map-start-sheet{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:14px;box-shadow:0 2px 12px #152a3229}
+.atlas-time-filter{position:absolute;z-index:790;bottom:86px;left:max(8px,env(safe-area-inset-left));display:flex;align-items:center;padding:2px;max-width:calc(100% - 72px)}
+.atlas-time-filter select{width:auto!important;min-width:0!important;min-height:38px!important;padding-block:4px!important}.atlas-time-filter .atlas-date button{min-width:32px;min-height:38px}.atlas-time-filter .atlas-date-label{min-width:0!important}
+.atlas-summary-row{display:flex;gap:5px}.atlas-summary-row .atlas-summary{flex:1;min-width:0}.atlas-members{display:flex;align-items:center;justify-content:center;gap:.3em;padding:0 10px;font-weight:700;min-height:44px}
+.atlas-start-action.atlas-square{height:48px;display:flex;flex-direction:column;justify-content:center;gap:1px;color:var(--on-accent);background:var(--accent)}.atlas-start-action span{font-size:10px;font-weight:700}
+.map-start-flag{border:2px solid white;color:white;text-align:center;line-height:28px;font-size:21px;font-weight:bold;border-radius:12px 12px 12px 2px;background:#2759a7;box-shadow:0 2px 5px #142b4d60}
+.map-start-sheet{position:absolute;z-index:825;bottom:22px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 16px));max-height:62%;overflow:auto;display:grid;gap:7px;padding:10px}
+.map-start-sheet header,.map-start-sheet header strong,.start-address>div{display:flex;align-items:center;gap:6px}.map-start-sheet header{justify-content:space-between}.map-start-sheet header .atlas-square{height:34px;width:34px}.map-start-sheet small{color:var(--muted)}
+.start-credit{color:var(--muted);font-size:10px}.start-credit a{color:inherit}.start-address{display:grid;gap:4px;min-width:0}.start-address input{flex:1;min-width:0!important;width:0}.start-address ul{padding:0;margin:0;list-style:none;max-height:150px;overflow-y:auto}.start-address li button{display:block;width:100%;text-align:left;background:var(--soft);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px;margin:2px 0}
+.map-roster .atlas-run>span:nth-child(2){min-width:0;flex:1}.map-roster .atlas-run .avatar{flex:none}

@@ -1,0 +1,68 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+// A seasonal build preserves the existing launcher component and all shortcuts.
+def editionDay = System.getenv('SOURCE_DATE_EPOCH') ? java.time.Instant.ofEpochSecond(System.getenv('SOURCE_DATE_EPOCH').toLong()).atZone(java.time.ZoneId.of('Europe/Moscow')).toLocalDate() : java.time.LocalDate.now(java.time.ZoneId.of('Europe/Moscow'))
+def winter = editionDay.monthValue == 12 || (editionDay.monthValue == 1 && editionDay.dayOfMonth <= 8)
+android {
+    namespace 'ru.vergin42.sport'
+    compileSdk 36
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+    buildToolsVersion '36.0.0'
+    defaultConfig {
+        applicationId 'ru.vergin42.sport'
+        minSdk 26
+        targetSdk 36
+        manifestPlaceholders = [v42Launcher: winter ? '@mipmap/winter_launcher' : '@mipmap/mr_launcher']
+        versionCode 33
+        versionName '0.20.0'
+    }
+    buildFeatures { buildConfig true }
+    buildTypes {
+        debug {
+            buildConfigField 'String', 'APP_URL', '"http://127.0.0.1:4187/"'
+        }
+        preview {
+            initWith release
+            applicationIdSuffix '.preview'
+            signingConfig signingConfigs.debug
+            debuggable false
+            buildConfigField 'String', 'APP_URL', '"https://demo.virgin42.invalid/"'
+        }
+        publicTest {
+            initWith release
+            signingConfig signingConfigs.debug
+            debuggable false
+            buildConfigField 'String', 'APP_URL', '"https://vergin42.ru/"'
+        }
+        release {
+            buildConfigField 'String', 'APP_URL', '"https://vergin42.ru/"'
+        }
+    }
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('virginWeb'))
+}
+tasks.register('syncVirginWeb', Sync) {
+    from(rootProject.file('../../dist')) { exclude 'stickers/**', 'maps/*.pmtiles' }
+    from(rootProject.file('../../public/stickers/v1')) { include 'winter-*.webp'; into 'stickers/v1' }
+    into(layout.buildDirectory.dir('virginWeb'))
+}
+tasks.named('preBuild') { dependsOn('syncVirginWeb') }
+tasks.register('verifyWebBundle') {
+    doLast { if (!rootProject.file('../../dist/index.html').isFile()) throw new GradleException('Сначала выполните npm run build в корне проекта') }
+}
+tasks.named('preBuild') { dependsOn('verifyWebBundle') }
+
+dependencies {
+    implementation 'androidx.health.connect:connect-client:1.1.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+}
+
+// The same Garmin Maven Central artifact may be preloaded for offline builds.
+def cachedCiq=rootProject.file('../../.cache/ciq/companion.aar')
+dependencies { if(cachedCiq.isFile()) { if(java.security.MessageDigest.getInstance('SHA-256').digest(cachedCiq.bytes).encodeHex().toString()!='ee55475341ea6a998294dfe2607fb461bda20d2f0ff8ab19c914de59c868c156') throw new GradleException('Garmin SDK checksum mismatch'); implementation files(cachedCiq) } else { implementation 'com.garmin.connectiq:ciq-companion-app-sdk:2.4.0@aar' } }

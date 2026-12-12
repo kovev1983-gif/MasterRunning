@@ -1,0 +1,6 @@
+{
+  "version": "0.20.0",
+  "build": 33,
+  "notesEn": "Look for the runner under MR. Switch between English and Russian, check group activity and compare projected finishes in Group challenges.",
+  "notes": "У MasterRunning новый значок — MR и бегун. Добавили выбор языка, активность группы и прогнозы финиша в разделе «Соревнования» → «Конкурсы групп»."
+}

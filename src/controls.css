@@ -1,0 +1,46 @@
+/* Shared control surfaces follow the overview card and the user's accent. */
+:root{--control-radius:14px;--control-h:44px}
+.app-shell,.auth-page,.art-gallery,.atlas-guest{--control-bg:color-mix(in srgb,var(--surface) 91%,var(--accent));--control-line:color-mix(in srgb,var(--line) 75%,var(--accent));--control-wash:color-mix(in srgb,var(--surface) 86%,var(--accent));--control-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%2345557f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.app-shell.dark{--control-bg:color-mix(in srgb,var(--surface) 92%,var(--accent));--control-line:color-mix(in srgb,var(--line) 78%,var(--accent));--control-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%23d8e3ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:is(.app-shell,.auth-page,.atlas-guest,.art-gallery,.gallery-filters,.theme-emotes) select:not([multiple]):not([size]){
+ appearance:none;-webkit-appearance:none;border:1px solid var(--control-line,var(--line));border-radius:var(--control-radius);padding:8px 35px 8px 13px;min-height:var(--control-h);max-width:100%;font:inherit;font-weight:560;background-color:var(--control-bg,var(--surface));color:var(--text);background-image:var(--control-arrow,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%2345557f' stroke-width='2'/%3E%3C/svg%3E"));background-repeat:no-repeat;background-size:17px;background-position:right 11px center
+}
+:is(.app-shell,.auth-page) :is(input:not([type]),input:is([type=text],[type=search],[type=number],[type=password],[type=email],[type=url],[type=date],[type=time],[type=datetime-local]),textarea){border:1px solid var(--control-line,var(--line));border-radius:var(--control-radius);background-color:var(--control-bg,var(--surface));color:var(--text);min-height:var(--control-h);padding:9px 12px;max-width:100%}
+:is(.app-shell,.auth-page) input::placeholder,:is(.app-shell,.auth-page) textarea::placeholder{color:var(--muted);opacity:1}
+.app-shell fieldset{min-inline-size:0;border:1px solid var(--line);border-radius:16px;padding:10px 12px}.app-shell legend{padding-inline:5px;font-weight:650}
+:is(.app-shell,.auth-page,.atlas-guest) :is(select,input,textarea):focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 72%,var(--surface));outline-offset:2px}
+.app-shell :is(.button,.icon-button:not(.avatar-button)){border-radius:13px}.app-shell .button-secondary{color:var(--text)}
+.role-tile,.group-org{max-width:660px;border:1px solid var(--control-line);border-radius:20px;padding:14px;background:linear-gradient(140deg,var(--control-bg),var(--surface) 72%);color:var(--text);box-shadow:var(--shadow)}
+.role-tile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center}.role-person,.role-action,.role-picker button,.group-org header{display:flex;align-items:center;gap:9px}
+.role-person{text-align:start;min-width:0;min-height:46px;border-radius:12px;padding:3px;color:var(--text)}.role-person>span:not(.avatar){display:grid;min-width:0;flex:1}.role-person strong,.role-picker span{overflow-wrap:anywhere}.role-person small,.org-branch small{color:var(--muted);font-size:12px}
+.role-action{min-height:42px;padding:8px 12px;border-radius:13px;background:var(--accent-soft);color:var(--accent);font-weight:650}
+.role-action.remove{background:var(--soft);color:var(--text)}.role-picker{grid-column:1/-1;border-block-start:1px solid var(--line);padding-top:8px}.role-picker>div{max-height:230px;overflow:auto}.role-picker button{width:100%;padding:7px 9px;min-height:44px;border-radius:11px;text-align:start}.role-picker button[aria-pressed=true],.role-picker button:hover{background:var(--accent-soft);color:var(--accent)}.role-picker button>span:not(.avatar){flex:1}
+.group-org{display:grid;gap:7px;margin-block:12px}.group-org p{margin:0}.group-org .form-stack{gap:8px}.org-branch{border-inline-start:3px solid var(--control-line);padding-inline-start:10px;display:grid;gap:4px}.group-org .text-button{justify-self:start}
+.geo-full-dialog{max-height:none;max-width:none;padding:0;margin:0;border:0;overflow:hidden}.geo-full-dialog::backdrop{background:var(--bg)}
+@media(max-width:420px){.role-tile{padding:10px;gap:5px}.role-action{padding:8px;font-size:12px}.role-action svg{display:none}}
+@media(forced-colors:active){select:not([multiple]){appearance:auto!important;background-image:none!important}.role-action,.atlas-square{border:1px solid ButtonText}}
+
+.home-runs-tools,.home-run-pager,.home-run-switch,.home-run-tile,.home-run-numbers small{display:flex;align-items:center}
+.home-runs-tools{justify-content:space-between;gap:8px;margin-bottom:9px}.home-run-switch{gap:2px;padding:3px;border-radius:14px;background:var(--soft)}.home-run-switch button{min-height:36px;padding:5px 15px;border-radius:11px;font-weight:650;color:var(--muted)}.home-run-switch button[aria-pressed=true]{background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
+.home-run-feed{--event-row:60px;display:grid;gap:6px;grid-auto-rows:var(--event-row);max-height:calc(var(--event-row) * 5 + 24px);overflow:auto;scroll-snap-type:y proximity;touch-action:pan-y;scrollbar-width:thin}
+.home-run-tile{min-width:0;gap:9px;text-align:start;background:linear-gradient(105deg,var(--control-bg),var(--surface) 75%);color:var(--text);border:1px solid var(--line);border-radius:15px;padding:6px 11px;scroll-snap-align:start}
+.home-run-date,.home-run-name,.home-run-numbers{display:grid;min-width:0}.home-run-date{min-width:41px;text-align:center;background:var(--accent-soft);color:var(--accent);border-radius:10px;line-height:1.07;padding:4px}.home-run-date b{font-size:16px}.home-run-date small{font-size:10px}.home-run-name{flex:1;gap:2px}.home-run-name strong,.home-run-name small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.home-run-name small,.home-run-numbers small,.home-run-pager small{color:var(--muted);font-size:11px}.home-run-numbers{justify-items:end;white-space:nowrap}.home-run-numbers small{gap:4px}.home-run-tile>svg{color:var(--muted)}
+.home-run-empty,.home-run-pager{gap:9px;padding:8px}.home-run-empty{display:flex;align-items:center;color:var(--muted);background:var(--soft);border-radius:13px}.home-run-pager{justify-content:flex-end}.home-run-pager button{display:grid;place-items:center;width:32px;height:32px;color:var(--text);background:var(--soft);border-radius:10px}
+@media(max-height:680px){.home-run-feed{--event-row:52px}}
+
+/* Older Android WebViews accept color-mix() in variables, then drop the
+   entire border and fill when they resolve it on a form control. */
+@supports not (color: color-mix(in srgb, black, white)) {
+  .app-shell, .auth-page, .art-gallery, .atlas-guest {
+    --control-bg: var(--soft);
+    --control-line: #afbdd7;
+    --control-wash: var(--accent-soft);
+  }
+  .app-shell.dark {
+    --control-bg: var(--soft);
+    --control-line: #586a88;
+  }
+  :is(.app-shell, .auth-page, .atlas-guest) :is(select, input, textarea):focus-visible {
+    outline: 3px solid var(--accent);
+  }
+}

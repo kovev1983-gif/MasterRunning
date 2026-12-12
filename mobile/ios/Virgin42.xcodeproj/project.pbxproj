@@ -1,0 +1,32 @@
+// !$*UTF8*$!
+{archiveVersion=1;classes={};objectVersion=56;objects={
+  000000000000000000000001={isa=PBXProject; attributes={LastSwiftUpdateCheck=1600;LastUpgradeCheck=1600;TargetAttributes={000000000000000000000004={SystemCapabilities={com.apple.HealthKit={enabled=1;};};};};}; buildConfigurationList=000000000000000000000014; compatibilityVersion="Xcode 14.0"; developmentRegion=ru; knownRegions=(ru,en,Base,); mainGroup=000000000000000000000002; productRefGroup=000000000000000000000003; projectDirPath=""; projectRoot=""; targets=(000000000000000000000004,);};
+  000000000000000000000002={isa=PBXGroup; children=(000000000000000000000005,000000000000000000000003,);sourceTree="<group>";};
+  000000000000000000000003={isa=PBXGroup;children=(000000000000000000000006,);name=Products;sourceTree="<group>";};
+  000000000000000000000004={isa=PBXNativeTarget;buildConfigurationList=000000000000000000000015;buildPhases=(00000000000000000000000A,00000000000000000000000B,00000000000000000000000C,);buildRules=();dependencies=();name=Virgin42;productName=Virgin42;productReference=000000000000000000000006;productType="com.apple.product-type.application";};
+  000000000000000000000005={isa=PBXGroup;children=(000000000000000000000007,000000000000000000000008,000000000000000000000009,00000000000000000000001A,00000000000000000000001B,00000000000000000000001D,0000000000000000000000A0,);path=Virgin42;sourceTree="<group>";};
+  000000000000000000000006={isa=PBXFileReference;explicitFileType=wrapper.application;includeInIndex=0;path=Virgin42.app;sourceTree=BUILT_PRODUCTS_DIR;};
+  000000000000000000000007={isa=PBXFileReference;lastKnownFileType=sourcecode.swift;path=AppDelegate.swift;sourceTree="<group>";};
+  000000000000000000000008={isa=PBXFileReference;lastKnownFileType=text.plist.xml;path=Info.plist;sourceTree="<group>";};
+  000000000000000000000009={isa=PBXFileReference;lastKnownFileType=folder.assetcatalog;path=Assets.xcassets;sourceTree="<group>";};
+  00000000000000000000000A={isa=PBXSourcesBuildPhase;buildActionMask=2147483647;files=(00000000000000000000000D,00000000000000000000001C,);runOnlyForDeploymentPostprocessing=0;};
+  00000000000000000000000B={isa=PBXResourcesBuildPhase;buildActionMask=2147483647;files=(00000000000000000000000E,00000000000000000000001E,0000000000000000000000A3,);runOnlyForDeploymentPostprocessing=0;};
+  00000000000000000000000C={isa=PBXShellScriptBuildPhase;alwaysOutOfDate=1;buildActionMask=2147483647;files=();inputPaths=();outputPaths=();name="Bundle approved interface";runOnlyForDeploymentPostprocessing=0;shellPath=/bin/sh;shellScript="set -eu\nweb=\"$SRCROOT/../../dist\"\ntest -f \"$web/index.html\" || { echo \"Run npm run build at the project root\" >&2; exit 1; }\n/usr/bin/ditto \"$web\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Web\"\n";};
+  0000000000000000000000A0={isa=PBXVariantGroup;children=(0000000000000000000000A1,0000000000000000000000A2,);name=InfoPlist.strings;sourceTree="<group>";};
+  0000000000000000000000A1={isa=PBXFileReference;lastKnownFileType=text.plist.strings;name=en;path=en.lproj/InfoPlist.strings;sourceTree="<group>";};
+  0000000000000000000000A2={isa=PBXFileReference;lastKnownFileType=text.plist.strings;name=ru;path=ru.lproj/InfoPlist.strings;sourceTree="<group>";};
+  0000000000000000000000A3={isa=PBXBuildFile;fileRef=0000000000000000000000A0;};
+  00000000000000000000000D={isa=PBXBuildFile;fileRef=000000000000000000000007;};
+  00000000000000000000000E={isa=PBXBuildFile;fileRef=000000000000000000000009;};
+  00000000000000000000001A={isa=PBXFileReference;lastKnownFileType=sourcecode.swift;path=AppleHealth.swift;sourceTree="<group>";};
+  00000000000000000000001B={isa=PBXFileReference;lastKnownFileType=text.plist.entitlements;path=Virgin42.entitlements;sourceTree="<group>";};
+  00000000000000000000001C={isa=PBXBuildFile;fileRef=00000000000000000000001A;};
+  00000000000000000000001D={isa=PBXFileReference;lastKnownFileType=text.xml;path=PrivacyInfo.xcprivacy;sourceTree="<group>";};
+  00000000000000000000001E={isa=PBXBuildFile;fileRef=00000000000000000000001D;};
+  000000000000000000000014={isa=XCConfigurationList;buildConfigurations=(000000000000000000000016,000000000000000000000017,);defaultConfigurationIsVisible=0;defaultConfigurationName=Release;};
+  000000000000000000000015={isa=XCConfigurationList;buildConfigurations=(000000000000000000000018,000000000000000000000019,);defaultConfigurationIsVisible=0;defaultConfigurationName=Release;};
+  000000000000000000000016={isa=XCBuildConfiguration;buildSettings={SDKROOT=iphoneos;IPHONEOS_DEPLOYMENT_TARGET=16.4;SWIFT_VERSION=5.0;CLANG_ENABLE_MODULES=YES;};name=Debug;};
+  000000000000000000000017={isa=XCBuildConfiguration;buildSettings={SDKROOT=iphoneos;IPHONEOS_DEPLOYMENT_TARGET=16.4;SWIFT_VERSION=5.0;CLANG_ENABLE_MODULES=YES;};name=Release;};
+  000000000000000000000018={isa=XCBuildConfiguration;buildSettings={ASSETCATALOG_COMPILER_APPICON_NAME=AppIcon;CODE_SIGN_STYLE=Automatic;CODE_SIGN_ENTITLEMENTS=Virgin42/Virgin42.entitlements;CURRENT_PROJECT_VERSION=33;ENABLE_USER_SCRIPT_SANDBOXING=NO;GENERATE_INFOPLIST_FILE=NO;INFOPLIST_FILE=Virgin42/Info.plist;MARKETING_VERSION=0.20.0;PRODUCT_BUNDLE_IDENTIFIER=ru.vergin42.sport;PRODUCT_NAME=Virgin42;TARGETED_DEVICE_FAMILY="1,2";SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG;};name=Debug;};
+  000000000000000000000019={isa=XCBuildConfiguration;buildSettings={ASSETCATALOG_COMPILER_APPICON_NAME=AppIcon;CODE_SIGN_STYLE=Automatic;CODE_SIGN_ENTITLEMENTS=Virgin42/Virgin42.entitlements;CURRENT_PROJECT_VERSION=33;ENABLE_USER_SCRIPT_SANDBOXING=NO;GENERATE_INFOPLIST_FILE=NO;INFOPLIST_FILE=Virgin42/Info.plist;MARKETING_VERSION=0.20.0;PRODUCT_BUNDLE_IDENTIFIER=ru.vergin42.sport;PRODUCT_NAME=Virgin42;TARGETED_DEVICE_FAMILY="1,2";};name=Release;};
+};rootObject=000000000000000000000001;}

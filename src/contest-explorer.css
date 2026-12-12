@@ -1,0 +1,196 @@
+.challenge-explorer, .challenge-report {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0,1fr);
+  gap: 12px;
+}
+.challenge-explorer { margin: 10px 0 0; }
+.challenge-picker, .challenge-strip, .challenge-step, .challenge-strip button {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 9px;
+}
+.challenge-strip {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  padding: 3px 2px 6px;
+}
+.challenge-strip button {
+  flex: none;
+  width: clamp(195px, 22vw, 274px);
+  text-align: left;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 16px;
+  scroll-snap-align: center;
+  height: 81px;
+}
+.challenge-strip button:only-child { width: 100%; }
+.challenge-strip button[aria-pressed=true] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--accent);
+}
+.challenge-strip button:hover { border-color: var(--accent); }
+.challenge-strip .contest-badge { width: 34px; height: 34px; flex: none; font-size: 21px; }
+.challenge-strip button>span:last-child { flex: 1; display: grid; gap: 1px; min-width: 0; }
+.challenge-strip small, .challenge-strip strong {
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  color: var(--muted);
+}
+.challenge-strip strong { font-size: 15px; color: inherit; line-height: 1.2; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.challenge-strip small svg { margin-right: 4px; }
+.challenge-step {
+  justify-content: center;
+  flex: none;
+  border-radius: 13px;
+  width: 39px;
+  height: 44px;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.challenge-chart, .forecast-drivers {
+  background: linear-gradient(125deg,#17265d 0%,#2b3fa4 60%,#354bc0 100%);
+  border-radius: 19px;
+  color: #fff;
+  min-width: 0;
+  padding: 16px clamp(12px,2vw,25px);
+  font-variant-numeric: tabular-nums;
+}
+.challenge-chart header, .forecast-chart-tools, .project-caption,
+.outcome-heading,.challenge-outcome footer,.forecast-ranking header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.challenge-chart h2 { font-size: clamp(18px, 2vw, 25px); letter-spacing: -.4px; margin: 2px 0; color: white; overflow-wrap: anywhere; line-height: 1.2; }
+.challenge-chart small,.forecast-chart-tools,.project-caption span { font-size: 13px; color: #d6e4ff; }
+.challenge-chart header>div { min-width: 0; }
+.challenge-details,.forecast-placeholder button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #e0e9ff1f;
+  border: 1px solid #d6e2ff55;
+  border-radius: 13px;
+  min-height: 40px;
+  padding: 6px 12px;
+  font-weight: 600;
+  font-size: 14px;
+  color: white;
+  line-height: 1.2;
+}
+.challenge-details { flex-shrink: 0; }
+.challenge-details svg { flex: none; }
+.forecast-placeholder { padding: 24px 0; text-align: center; }
+.forecast-chart-tools { margin-top: 9px; flex-wrap: wrap; }
+.forecast-chart-tools>span { margin-right: auto; }
+.forecast-chart-tools input { border-radius: 9px; padding: 4px; color: white; border: 1px solid #ffffff50; background: #223073; color-scheme: dark; }
+.project-grid {
+  margin: 9px 0;
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  gap: 3px 6px;
+  align-items: stretch;
+}
+.project-scale,.project-dates { display: flex; justify-content: space-between; color:#d9e6ff; font-size: 12px; line-height: 1; }
+.project-scale { flex-direction: column; text-align: right; }
+.project-dates { grid-column: 2; }
+.challenge-chart .metric-plot { height: clamp(188px,32svh,355px); }
+.project-caption { flex-wrap: wrap; margin: 12px 0 7px; }
+.project-caption span, .project-legend button, .outcome-heading span { display: inline-flex; align-items: center; gap: 6px; }
+.project-caption i { border-top: 2px dashed currentColor; width: 22px; }
+.project-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.project-legend button {
+  border-radius: 13px;
+  padding: 8px 12px;
+  min-height: 42px;
+  font-size: 14px;
+  color: white;
+  text-align: left;
+  flex: 1 1 175px;
+  border: 1px solid #d2ddff44;
+  background: #06195633;
+  line-height: 1.2;
+}
+.project-legend button[aria-pressed=true] { border-color: #dbedff; background: #e7f1ff21; }
+.project-legend button span { min-width: 0; overflow-wrap:anywhere; }
+.project-legend i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.project-legend b { margin-left: auto; white-space: nowrap; }
+.challenge-outcome,.forecast-ranking { padding: 16px clamp(12px,2vw,22px); min-width: 0; }
+.outcome-heading>div { display: grid; min-width: 0; }
+.outcome-heading>div:last-child { text-align: right; flex: none; max-width: 48%; }
+.outcome-heading span,.outcome-heading b { color: var(--muted); font-size: 13px; font-weight: 500; }
+.outcome-heading strong { line-height: 1.25; font-size: clamp(17px,2vw,23px); overflow-wrap: anywhere; }
+.outcome-heading svg,.outcome-heading>div:last-child strong,.challenge-outcome summary { color: var(--accent); }
+.outcome-track { border-radius: 5px; height: 6px; background: var(--soft); margin: 12px 0 9px; }
+.outcome-track span { display: block; height: 100%; border-radius: 5px; background: var(--accent); }
+.challenge-outcome footer { color: var(--muted); font-size: 13px; flex-wrap: wrap; }
+.challenge-outcome summary { cursor: pointer; font-weight: 600; }
+.challenge-outcome details[open] { flex-basis: 100%; }
+.challenge-outcome details p { max-width: 80ch; margin: 6px 0 0; }
+.forecast-ranking header { flex-wrap: wrap; gap: 4px; margin-bottom: 9px; }
+.forecast-ranking h3 { margin: 0; font-size: 18px; }
+.forecast-ranking header small, .forecast-labels { color: var(--muted); font-size: 13px; }
+.forecast-table {
+  --cols: minmax(0,1.6fr) minmax(0,1fr);
+  font-variant-numeric: tabular-nums;
+}
+.forecast-table[data-project=true] { --cols: minmax(0,1.6fr) repeat(3, minmax(0,1fr)); }
+.forecast-table[data-project=true][data-pace=true] { --cols: minmax(0,1.6fr) repeat(2, minmax(0,1fr)); }
+.forecast-table>button,.forecast-labels {
+  display: grid;
+  align-items: center;
+  grid-template-columns: var(--cols);
+  text-align: right;
+  padding: 8px;
+  width: 100%;
+  gap: 8px;
+  line-height: 1.25;
+}
+.forecast-table button { min-height: 50px; border-radius: 12px; font-size: 15px; }
+.forecast-table button + button { border-top: 1px solid var(--line); }
+.forecast-table>button:hover { background: var(--soft); }
+.forecast-table>button[aria-pressed=true] { background: var(--accent-soft); }
+.forecast-table>button span:first-child,.forecast-labels span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+}
+.forecast-table>button span,.forecast-table>button strong { min-width:0; overflow-wrap: anywhere; }
+.forecast-table>button b { font-weight: 600; color: var(--muted); }
+.forecast-table>button small { display: block; }
+.forecast-table>button small,.forecast-table>button strong { color: var(--accent); }
+.forecast-drivers .team-drivers { margin: 0; border: 0; padding: 0; }
+@media (max-width:760px) {
+  .challenge-step { display: none; }
+  .challenge-explorer,.challenge-report { gap: 9px; }
+  .challenge-strip { gap: 7px; }
+  .challenge-strip button { width: min(215px,70vw); min-width: 0; height: 84px; }
+  .challenge-chart, .forecast-drivers, .challenge-outcome, .forecast-ranking { padding: 12px; border-radius: 16px; }
+  .challenge-details { max-width: 117px; padding: 5px 7px; font-size: 12px; }
+  .project-caption, .project-legend, .project-caption span { gap: 5px; }
+  .project-scale, .project-dates { font-size: 10px; }
+  .project-legend button { font-size: 12px; padding: 7px; flex-basis: 135px; }
+  .challenge-chart small,.project-caption span,.forecast-labels,.forecast-ranking header small,.challenge-outcome footer { font-size: 11px; }
+  .challenge-outcome footer { gap: 4px; }
+  .forecast-table>button, .forecast-labels { padding: 6px 3px; gap: 4px; }
+  .forecast-table button { font-size: 12px; }
+  .forecast-table>button span:first-child { gap: 4px; }
+  .forecast-table>button b { font-size: 11px; }
+  .challenge-chart .metric-plot { height: clamp(165px,26svh,232px); }
+}

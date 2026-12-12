@@ -1,0 +1,16 @@
+import {requireValue,recordId,string} from './validation.mjs';
+import {requireAdmin} from './competitions.mjs';
+const one=async(tx,q,p)=>(await tx.query(q,p)).rows[0];
+export async function directoryFor(tx,owner){
+ return (await tx.query(`SELECT d.id,d.company_id AS "companyId",d.group_id AS "groupId",d.company,d.division,d.state,d.version,d.archived FROM org_directory d WHERE (d.state='global' AND NOT d.archived) OR d.group_id IN(SELECT group_id FROM memberships WHERE user_id=$1) OR EXISTS(SELECT 1 FROM accounts WHERE id=$1 AND is_app_admin) ORDER BY lower(d.company),lower(d.division)`,[owner])).rows;
+}
+export async function directoryChange(tx,owner,c){
+ const id=recordId(c.id),admin=!!(await one(tx,'SELECT is_app_admin FROM accounts WHERE id=$1',[owner])).is_app_admin;
+ const existing=await one(tx,'SELECT group_id,state,version,company,division,archived FROM org_directory WHERE id=$1 FOR UPDATE',[id]);
+ if(c.type==='directory.archive'){requireValue(existing&&existing.version===c.version,'Запись уже изменилась',409);if(!admin){requireValue(existing.group_id&&existing.state!=='global','Нет прав',403);await requireAdmin(tx,owner,existing.group_id)}await tx.query('UPDATE org_directory SET archived=$2,version=version+1 WHERE id=$1',[id,c.archived===true]);await tx.query('INSERT INTO directory_audit(entry_id,actor_id,state) VALUES($1,$2,$3)',[id,owner,c.archived?'archived':'restored']);return}
+ if(c.type==='directory.review'){requireValue(admin,'Только администратор приложения',403);requireValue(existing?.state==='pending','Заявка недоступна',409);let state=c.approve===true?'global':'rejected';if(c.approve===true){const match=await one(tx,"SELECT id FROM org_directory WHERE id<>$1 AND group_id IS NULL AND lower(company)=lower($2) AND lower(division)=lower($3) FOR UPDATE",[id,existing.company,existing.division]);if(match){await tx.query('UPDATE org_directory SET archived=true,merged_into=$2,version=version+1 WHERE id=$1',[id,match.id]);state='merged'}else await tx.query("UPDATE org_directory SET group_id=NULL,state='global',version=version+1 WHERE id=$1",[id])}else await tx.query('UPDATE org_directory SET state=$2,version=version+1 WHERE id=$1',[id,state]);await tx.query('INSERT INTO directory_audit(entry_id,actor_id,state) VALUES($1,$2,$3)',[id,owner,state]);return}
+ const gid=c.groupId?recordId(c.groupId):null;if(gid)await requireAdmin(tx,owner,gid);else requireValue(admin,'Укажи свою группу',403);
+ requireValue(!existing||(existing.group_id===gid&&existing.version===c.version&&(admin||existing.state!=='global')),'Запись уже изменилась',409);
+ const company=string(c.company,80,'Укажи компанию').replace(/\s+/g,' '),division=string(c.division,80,'Сократи название подразделения',true).replace(/\s+/g,' '),state=!gid?'global':c.submit?'pending':'local';
+ await tx.query('INSERT INTO org_directory(id,group_id,company,division,state,actor_id) VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(id) DO UPDATE SET company=excluded.company,division=excluded.division,state=excluded.state,actor_id=excluded.actor_id,version=org_directory.version+1',[id,gid,company,division,state,owner]);await tx.query('INSERT INTO directory_audit(entry_id,actor_id,state) VALUES($1,$2,$3)',[id,owner,state]);
+}

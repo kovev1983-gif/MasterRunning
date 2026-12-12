@@ -1,0 +1,48 @@
+{
+  "name": "masterrunning",
+  "description": "A bilingual running app for personal training, group runs, team challenges and finish forecasts.",
+  "private": true,
+  "version": "0.20.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5177 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4177 --strictPort",
+    "test": "node --experimental-strip-types --test --test-concurrency=3 \"src/domain/*.test.ts\" \"server/*.test.mjs\"",
+    "start": "node --experimental-strip-types server/index.mjs"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "@mapbox/point-geometry": "1.1.0",
+    "@photostructure/tz-lookup": "11.8.0",
+    "@protomaps/basemaps": "5.7.2",
+    "fit-file-parser": "6.2.10",
+    "jose": "6.3.0",
+    "leaflet": "1.9.4",
+    "linkedom": "0.18.12",
+    "lucide-react": "1.88.0",
+    "maplibre-gl": "6.21.0",
+    "nodemailer": "10.6.3",
+    "pg": "8.23.1",
+    "pmtiles": "4.5.0",
+    "protomaps-leaflet": "5.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "web-push": "4.0.0"
+  },
+  "devDependencies": {
+    "@garmin/fitsdk": "21.223.0",
+    "@types/leaflet": "1.9.21",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.10.2",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}

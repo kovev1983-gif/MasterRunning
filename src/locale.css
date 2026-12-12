@@ -1,0 +1,50 @@
+.locale-select {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+}
+.locale-select > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.locale-select svg { color: var(--accent); }
+.locale-options {
+  display: inline-flex;
+  gap: 3px;
+  border-radius: 14px;
+  padding: 3px;
+  background: var(--soft);
+}
+.locale-options button {
+  min-height: 38px;
+  padding-inline: 12px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.locale-options button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.locale-options button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.profile-columns .locale-select {
+  padding: 9px 12px;
+  margin: 0 0 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 16px;
+}
+@media (max-width: 380px) {
+  .locale-options button { padding-inline: 9px; }
+  .locale-select { font-size: 13px; }
+}
+@media (max-width: 540px) {
+  :lang(en) .fixed-settings span { display: none; }
+}

@@ -1,0 +1,2 @@
+"NSHealthShareUsageDescription" = "MasterRunning reads running workouts, distances and available routes. Time and distance count towards rankings. Routes start out private.";
+"NSLocationWhenInUseUsageDescription" = "Show your position and record your route while the run map is open.";
