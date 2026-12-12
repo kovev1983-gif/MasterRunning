@@ -1,3 +1,5 @@
+<img src="public/favicon.svg" alt="MasterRunning" width="96" height="96">
+
 # MasterRunning
 
 This branch prepares the domain transition. See the [cutover and rollback checklist](docs/domain-transition.md) before building for distribution.
@@ -80,6 +82,10 @@ The scripts download regional extracts into `.cache/map-start-sources` and creat
 | iOS | Build the web app, then open `mobile/ios/Virgin42.xcodeproj` on macOS. Configure your signing team, identifier and HealthKit capability in Xcode before testing on a device. |
 
 Android builds use JDK 21, Gradle 8.11.1, Android SDK 36 and Build Tools 36.0.0. The production Android identifier, URL paths and environment variable names retain their Virgin42 identifiers for compatibility. The source bundle contains no production signing keys.
+
+## App icon
+
+The approved Master International [MasterRunning vector](public/favicon.svg) is the source for all sizes. The web interface uses it directly. Keep the regular and winter icons in sync. Use the same contours for the Android adaptive foreground, the opaque iOS app icon and the watch icon. Android notifications use the shoe silhouette.
 
 ## Development
 

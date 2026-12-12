@@ -19,7 +19,7 @@ class RunView extends UI.View {
  var session=null; var clock=null; var start=0; var metres=0; var seconds=0; var track=[]; var records=[]; var selected=-1; var ticks=0; var stride=1; var status="";
  function initialize(){View.initialize();var old=App.Storage.getValue("runs"); if(old!=null){records=old;} }
  function onUpdate(dc){dc.setColor(G.COLOR_WHITE,G.COLOR_BLACK);dc.clear();var w=dc.getWidth()/2,h=dc.getHeight()/2;
- dc.setColor(0x9BFF87,G.COLOR_TRANSPARENT);dc.drawText(w,h-65,G.FONT_SMALL,"running",G.TEXT_JUSTIFY_CENTER);
+ dc.setColor(0xFF8C65,G.COLOR_TRANSPARENT);dc.drawText(w,h-65,G.FONT_SMALL,"running",G.TEXT_JUSTIFY_CENTER);
  var m=metres;var sec=seconds;if(session==null&&selected>=0){m=records[selected]["metres"];sec=records[selected]["seconds"];}
  dc.setColor(G.COLOR_WHITE,G.COLOR_TRANSPARENT);dc.drawText(w,h-27,G.FONT_MEDIUM,(m/1000.0).format("%.2f")+" km",G.TEXT_JUSTIFY_CENTER);
  var line=session!=null?"STOP / SAVE":(selected>=0?"SEND  "+(selected+1)+"/"+records.size():"START");

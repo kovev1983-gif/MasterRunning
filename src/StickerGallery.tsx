@@ -25,7 +25,7 @@ export default function StickerGallery() {
       <div className="gallery-inner">
         <header>
           <a href="./" className="gallery-brand">
-            <img src="./favicon.svg" alt="" width="34" height="34"/> MasterRunning
+            <img src="favicon.svg" alt="" width="34" height="34"/> MasterRunning
           </a>
           <a className="gallery-home" href="./">
             {tr('В приложение ')}<ArrowRight size={15} />
