@@ -31,7 +31,10 @@ import java.util.Collections;
 
 public final class MainActivity extends Activity {
     private static final String DEMO = "https://demo.virgin42.invalid/";
-    private final Uri service = Uri.parse(BuildConfig.APP_URL);
+    private volatile Uri service = Uri.parse(BuildConfig.APP_URL);
+    // Keep the verified legacy origin usable for one propagation window only.
+    // This does not relax TLS validation. Each new activity tries the canonical origin first.
+    private static final long DNS_FALLBACK_END = 1797724800000L; // 2026-12-20T00:00Z
     private LinearLayout root;
     private WebView web;
     private static final boolean PREVIEW = "preview".equals(BuildConfig.BUILD_TYPE);
@@ -151,10 +154,13 @@ public final class MainActivity extends Activity {
                 return workouts.pick(MainActivity.this, view, callback,imageOnly);
             }
         });
+        String target=invite(getIntent());
+        String startup=demo?DEMO:target==null?service.toString():target;
         web.setWebViewClient(new WebViewClient(){
+            private boolean committed;
             @Override public void onPageCommitVisible(WebView view, String url) {
                 // Don't wait for all map, image or font requests to finish.
-                if (trustedPage(view)) healthVisible();
+                if (trustedPage(view)) { committed = true; healthVisible(); }
             }
             @Override public void onPageFinished(WebView view, String url) {
                 if (trustedPage(view)){workouts.signal(view);track.attach(view,service);view.evaluateJavascript("window.virgin42NativeVoice=true;window.masterRunningLanguage=true;document.documentElement.lang",this::syncLanguage);healthVisible(); }
@@ -208,20 +214,33 @@ public final class MainActivity extends Activity {
                 }catch(IOException e){return unavailable();}
             }
             @Override public void onReceivedError(WebView view,WebResourceRequest request,WebResourceError error){
-                if(request.isForMainFrame() && view==web && !demo)view.post(()->{if(view==web)connectionScreen();});
+                if (!request.isForMainFrame() || view != web || demo) return;
+                int code = error.getErrorCode();
+                boolean networkError = code == ERROR_HOST_LOOKUP || code == ERROR_CONNECT
+                    || code == ERROR_TIMEOUT || code == ERROR_FAILED_SSL_HANDSHAKE || code == ERROR_IO;
+                boolean useLegacy = networkError && !committed && startup.equals(request.getUrl().toString())
+                    && "https://master-running.com/".equals(service.toString())
+                    && System.currentTimeMillis() < DNS_FALLBACK_END;
+                view.post(() -> {
+                    if (view != web) return;
+                    if (useLegacy) {
+                        service = Uri.parse("https://vergin42.ru/");
+                        load(false);
+                    } else connectionScreen();
+                });
             }
             @Override public void onReceivedHttpError(WebView view,WebResourceRequest request,WebResourceResponse response){
                 if(request.isForMainFrame() && response.getStatusCode()>=400 && view==web && !demo)view.post(()->{if(view==web)connectionScreen();});
             }
         });
-        String target=invite(getIntent());web.loadUrl(demo?DEMO:target==null?service.toString():target);
+        web.loadUrl(startup);
     }
     private WebResourceResponse unavailable(){return new WebResourceResponse("text/plain","UTF-8",404,"Not Found",Collections.emptyMap(),new ByteArrayInputStream(new byte[0]));}
     private void connectionScreen(){
         clear();LinearLayout panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);panel.setGravity(Gravity.CENTER);panel.setPadding(28,24,28,24);panel.setBackgroundColor(Color.WHITE);root.addView(panel,new LinearLayout.LayoutParams(-1,-1));
         TextView title=new TextView(this);title.setText(MasterLanguage.text("Сервер MasterRunning недоступен", "MasterRunning server unavailable"));title.setTextSize(21);title.setTextColor(Color.rgb(23,29,48));panel.addView(title);
         if(BuildConfig.DEBUG){TextView hint=new TextView(this);hint.setText(MasterLanguage.text("Тестовая сборка подключается к серверу на компьютере через USB или эмулятор.", "The test build connects to a server on your computer via USB or an emulator."));hint.setGravity(Gravity.CENTER);panel.addView(hint);}
-        panel.addView(action(MasterLanguage.text("Повторить подключение", "Retry connection"),()->load(false)));
+        panel.addView(action(MasterLanguage.text("Повторить подключение", "Retry connection"),()->{service=Uri.parse(BuildConfig.APP_URL);load(false);}));
         panel.addView(action(MasterLanguage.text("Открыть демонстрацию", "Open demo"),()->load(true)));
     }
     @Override public void onBackPressed(){
