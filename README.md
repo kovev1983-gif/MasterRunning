@@ -8,6 +8,8 @@ MasterRunning is a bilingual running app for individuals, clubs and teams. Log y
   <img src="docs/images/profile.png" width="30%" alt="Runner profile with the Russian and English language switch">
 </p>
 
+Open **Race calendar** for upcoming public races. Use **Group challenges** for competitions between runners, teams or groups. The calendar icon in the top bar opens your own training schedule.
+
 ## Try a team challenge
 
 Run the demo with **Node.js 22.18 or newer** and npm. The project has been tested with Node.js 24.
@@ -19,7 +21,7 @@ npm run dev
 
 Open the [English demo](http://127.0.0.1:5177/?demo=1&lang=en) or the [Russian demo](http://127.0.0.1:5177/?demo=1&lang=ru). The demo uses sample runners in browser storage. It requires no account, provider credentials or database.
 
-1. Open **Competitions → Group challenges** and select **East vs West**. Swipe across the challenge tiles or use the arrow keys to switch.
+1. Open **Group challenges** and select **East vs West**. Swipe across the challenge tiles or use the arrow keys to switch.
 2. Select a date on the chart to see the scores. The solid lines show recorded results. The dashed lines extend to the projected finish.
 3. Select a team in the standings to see how its members contributed. The details button opens the rules and entry options.
 

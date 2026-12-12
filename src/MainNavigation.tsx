@@ -1,12 +1,14 @@
 import { tr } from './domain/i18n.ts';
 import {useEffect,useRef} from 'react';
-import {Flag,Footprints,Home,Map,Sparkles,Target,Trophy,UserRound,Users} from 'lucide-react';
+import {CalendarDays,Flag,Footprints,Home,Map,Sparkles,Target,Trophy,UserRound,Users} from 'lucide-react';
 import type {Page} from './domain/types';
 
 export const sections=[
-  {id:'home',get title() { return tr('Главная'); },Icon:Home},{id:'trainings',get title() { return tr('Тренировки'); },Icon:Footprints},
+  {id:'home',get title() { return tr('Главная'); },Icon:Home},
   {id:'groups',get title() { return tr('Группы'); },Icon:Users},{id:'map',get title() { return tr('Карта'); },Icon:Map},
-  {id:'competitions',get title() { return tr('Соревнования'); },Icon:Trophy},{id:'events',get title() { return tr('Забеги'); },Icon:Flag},
+  {id:'races',get title() { return tr('Календарь забегов'); },Icon:CalendarDays},
+  {id:'competitions',get title() { return tr('Конкурсы групп'); },Icon:Trophy},
+  {id:'trainings',get title() { return tr('Тренировки'); },Icon:Footprints},{id:'events',get title() { return tr('Забеги'); },Icon:Flag},
   {id:'goals',get title() { return tr('Цели'); },Icon:Target},{id:'assistant',get title() { return tr('Ассистент'); },Icon:Sparkles},
   {id:'profile',get title() { return tr('Профиль'); },Icon:UserRound}
 ] as const;
@@ -21,7 +23,7 @@ export function MainNavigation({page,onNavigate}:{page:Page;onNavigate?:(page:Pa
     const bar=nav.current,item=bar?.querySelector<HTMLElement>('[aria-current="page"]');
     if(!bar||!item||bar.scrollWidth<=bar.clientWidth)return;
     const a=item.getBoundingClientRect(),b=bar.getBoundingClientRect();
-    if(a.left<b.left||a.right>b.right)bar.scrollTo({left:bar.scrollLeft+a.left-b.left-(bar.clientWidth-a.width)/2,behavior:'instant'});
+    if(page==='races'||page==='competitions'||a.left<b.left||a.right>b.right)bar.scrollTo({left:bar.scrollLeft+a.left-b.left-(bar.clientWidth-a.width)/2,behavior:'instant'});
   },[page]);
   return <nav className="bottom-nav" ref={nav} aria-label={tr('Основная навигация')}>{sections.map(({id,title,Icon})=>{
     const active=page===id||((page==='progress'||page==='calendar')&&id==='trainings');

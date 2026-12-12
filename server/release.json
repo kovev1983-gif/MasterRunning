@@ -1,6 +1,6 @@
 {
-  "version": "0.20.0",
-  "build": 33,
-  "notesEn": "Look for the runner under MR. Switch between English and Russian, check group activity and compare projected finishes in Group challenges.",
-  "notes": "У MasterRunning новый значок — MR и бегун. Добавили выбор языка, активность группы и прогнозы финиша в разделе «Соревнования» → «Конкурсы групп»."
+  "version": "0.21.0",
+  "build": 34,
+  "notesEn": "Look for the M and a running shoe. Race calendar and Group challenges now have separate tabs. Update without uninstalling to keep your account.",
+  "notes": "Узнай приложение по букве M и кроссовку. Внизу теперь две вкладки — «Календарь забегов» и «Конкурсы групп». Установи обновление поверх текущей версии, чтобы сохранить вход."
 }

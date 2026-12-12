@@ -583,7 +583,7 @@ export function Competitions() {
     <div className="page">
       <div className="page-title">
         <div>
-          <h1>{tr('Соревнования')}</h1>
+          <h1>{tr('Конкурсы групп')}</h1>
         </div>
         {canCreate && (
           <IconButton

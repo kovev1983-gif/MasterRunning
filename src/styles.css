@@ -818,3 +818,15 @@ button.card:hover:not(:disabled) {
   padding: 0;
   min-width: 0;
 }
+
+/* Keep the two race destinations adjacent and fully legible on narrow screens. */
+@media (max-width: 1200px) {
+  .bottom-nav > :is(button,a) { flex-direction: column; gap: 3px; padding: 4px 6px; font-size: 11px; }
+  .bottom-nav [data-page="races"] span,
+  .bottom-nav [data-page="competitions"] span { max-width: 72px; white-space: normal; line-height: 1.13; text-align: center; text-wrap: balance; }
+}
+@media (max-width: 600px) {
+  .bottom-nav { gap: 1px; padding-inline: 4px; scroll-padding-inline: 4px; }
+  .bottom-nav > :is(button,a) { padding-inline: 3px; min-width: 60px; flex: 1 0 calc((100% - 4px) / 5); }
+  .bottom-nav > :is(button,a) span { max-width: 100%; line-height: 1.13; text-align: center; }
+}

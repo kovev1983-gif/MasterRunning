@@ -10,6 +10,7 @@ export type Page =
   | 'calendar'
   | 'goals'
   | 'groups'
+  | 'races'
   | 'competitions'
   | 'events'
   | 'map'

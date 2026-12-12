@@ -1,4 +1,4 @@
 <resources>
-    <string name="launcher_title">MR Run</string>
-    <string name="preview_title">MR Demo</string>
+    <string name="launcher_title">Running</string>
+    <string name="preview_title">Demo</string>
 </resources>

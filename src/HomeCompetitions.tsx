@@ -15,7 +15,7 @@ export function HomeCompetitions(){
   const [filter,setFilter]=useState<'mine'|'all'|null>(null),mine=current.filter(({c})=>enrolled(c)),mode=filter??(mine.length?'mine':'all');
   const feed=useRef<HTMLDivElement>(null);
   const list=(mode==='mine'?mine:current).slice().sort((a,b)=>Number(b.phase==='active')-Number(a.phase==='active')||(a.phase==='active'?a.c.end:a.c.start).localeCompare(b.phase==='active'?b.c.end:b.c.start)||a.c.title.localeCompare(b.c.title,'ru'));
-  return <section className="overview-contest home-contests"><SectionTitle action={tr('Каталог')} onAction={()=>navigate('competitions')}>{tr('Соревнования')}</SectionTitle>
+  return <section className="overview-contest home-contests"><SectionTitle action={tr('Каталог')} onAction={()=>navigate('competitions')}>{tr('Конкурсы групп')}</SectionTitle>
     <div className="home-contest-tools"><div role="group" aria-label={tr('Какие соревнования показать')} className="home-run-switch">{(['mine','all'] as const).map(k=><button key={k} type="button" aria-pressed={k===mode} onClick={()=>{setFilter(k);if(feed.current)feed.current.scrollTop=0}}>{k==='mine'?tr('Мои'):tr('Все')}</button>)}</div><small aria-live="polite">{list.length}{tr(' в списке')}</small></div>
     {list.length?<div className="home-contest-feed" ref={feed} role="region" tabIndex={0} aria-label={tr('Список соревнований')}>{list.map(({c,phase})=>{
       const row=c.standings?.find(r=>r.memberIds.includes(SELF_ID)),shared=c.challengeMode==='shared';

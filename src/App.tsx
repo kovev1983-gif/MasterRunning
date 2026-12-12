@@ -66,10 +66,8 @@ export default function App({ account }: { account?: AccountConnection }) {
   const [now, setNow] = useState(() => new Date());
   const today = todayInMoscow(now);
   const [demoState, setState] = useState(() => account?.snapshot.state ?? readStore(today));
-  const standalone = !document.querySelector('meta[name="virgin42-api"]');
   const state = useMemo(() => account?.snapshot.state ?? localizeDemo(demoState,today),
     [account?.snapshot.state,demoState,language,today]);
-  const [showCalendar,setShowCalendar]=useState(!standalone);
   const [contestView,setContestView] = useState<import('./domain/contest-lifecycle').ContestView>({scope:'intra',status:'active'});
   const [paceEventId,setPaceEventId]=useState<string|null>(null);
   const [page, setPage] = useState<Page>(()=>initialSection(new URL(location.href)));
@@ -115,10 +113,17 @@ export default function App({ account }: { account?: AccountConnection }) {
     return () => window.removeEventListener('virgin42-shared-fit', showShared);
   }, [viewerId, open]);
   const close = useCallback(() => setModal(null), []);
-  const navigate = useCallback((value: Page) => {if(value==='competitions')setShowCalendar(false);
-    const u=new URL(location.href);if(value==='calendar'||u.searchParams.get('view')==='calendar'){
-      if(u.searchParams.get('view')!==value){u.pathname=new URL(document.baseURI).pathname;u.searchParams.delete('day');u.searchParams.set('view',value);history.pushState(null,'',u)}
-    }setPage(value)}, []);
+  const navigate = useCallback((value: Page) => {
+    const url = new URL(location.href);
+    const previous = url.searchParams.get('view');
+    if (previous !== value && (previous || ['calendar', 'races', 'competitions'].includes(value))) {
+      url.pathname = new URL(document.baseURI).pathname;
+      url.searchParams.delete('day');
+      url.searchParams.set('view', value);
+      history.pushState(null, '', url);
+    }
+    setPage(value);
+  }, []);
   useEffect(()=>{const back=()=>setPage(initialSection(new URL(location.href)));window.addEventListener('popstate',back);return()=>window.removeEventListener('popstate',back)},[]);
   useEffect(() => {
     const timer = window.setTimeout(() => setNow(new Date()), 60000 - (Date.now() % 60000));
@@ -170,7 +175,11 @@ export default function App({ account }: { account?: AccountConnection }) {
     progress:<Suspense fallback={<p>{tr('Открываем прогресс…')}</p>}><Progress/></Suspense>,
     goals: <Goals />,
     groups: <Groups />,
-    competitions: <div className="competition-hub"><div className="hub-picks segmented" role="group" aria-label={tr('Раздел соревнований')}><button aria-pressed={showCalendar} className={showCalendar?'selected':''} onClick={()=>setShowCalendar(true)}>{tr('Календарь стартов')}</button><button aria-pressed={!showCalendar} className={!showCalendar?'selected':''} onClick={()=>setShowCalendar(false)}>{tr('Конкурсы групп')}</button></div>{showCalendar?<div className="page"><div className="page-title"><h1>{tr('Соревнования')}</h1></div><RaceCalendar/></div>:<Competitions/>}</div>,
+    races: <div className="page">
+      <div className="page-title"><h1>{tr('Календарь забегов')}</h1></div>
+      <RaceCalendar />
+    </div>,
+    competitions: <Competitions />,
     events: account?<RunList/>:<Events/>,
     map: account ? (
       <Suspense
@@ -294,7 +303,7 @@ export default function App({ account }: { account?: AccountConnection }) {
         <main className="app-scroll" ref={mainRef} id="app-main" tabIndex={-1}>
           <ScreenBoundary key={page}>{screens[page]}</ScreenBoundary>
         </main>
-        <MainNavigation page={page} onNavigate={v=>{navigate(v);if(v==='competitions')setShowCalendar(!standalone)}}/>
+        <MainNavigation page={page} onNavigate={navigate} />
         {modal && (
           <Dialogs
             key={`${modal.type}-${modal.id ?? ''}-${modal.recipientId ?? ''}`}
