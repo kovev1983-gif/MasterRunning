@@ -25,10 +25,6 @@ export const providers = {
   ],
 } as const;
 export type Provider = keyof typeof providers;
-export function initialProvider(): Provider {
-  const id = new URL(location.href).searchParams.get('connections') ?? '';
-  return Object.hasOwn(providers, id) ? (id as Provider) : 'coros';
-}
 type Status = {
   ready: boolean;
   connected: boolean;

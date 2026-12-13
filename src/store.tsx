@@ -45,7 +45,7 @@ export interface AppContextValue {
   setContestView: Dispatch<SetStateAction<import('./domain/contest-lifecycle').ContestView>>;
   page: Page;
   paceEventId:string|null; setPaceEventId:(id:string|null)=>void;
-  navigate: (page: Page) => void;
+  navigate: (page: Page, intent?: 'pick-start') => void;
   open: (modal: ModalState) => void;
   close: () => void;
   showImpact:(items:import('./domain/types').RunImpact[])=>void;

@@ -1,5 +1,6 @@
 import { LocaleSelect } from './LocaleSelect';
-import { tr } from './domain/i18n.ts';
+import { RunHighlights } from './RunHighlights';
+import { language, tr } from './domain/i18n.ts';
 import { useState } from 'react';
 import { ArrowDownToLine, ArrowUpRight, Check, Copy, Smartphone } from 'lucide-react';
 import {Logo} from './components';
@@ -24,6 +25,17 @@ export function AppDownload({invite=null,compact=false}:{invite?:InviteLink|null
 }
 export function InstallPage(){
   const invite=readInvitation(new URL(location.href));
+  if (!invite) return <main className="auth-page welcome-page">
+    <div className="welcome-layout">
+      <header className="welcome-header"><Logo/><LocaleSelect/></header>
+      <RunHighlights/>
+      <div className="auth-card install-page">
+        <h1>{tr('MasterRunning для Android')}</h1>
+        <AppDownload compact/>
+        <a className="install-secondary" href={'/?lang=' + language}>{tr('Продолжить в браузере')}</a>
+      </div>
+    </div>
+  </main>;
   return <main className="auth-page"><div className="auth-card install-page"><Logo/><LocaleSelect/><h1>{tr('MasterRunning для Android')}</h1><AppDownload invite={invite}/><a className="install-secondary" href={invite?invitePath(invite):'/'}>{tr('Продолжить в браузере')}</a></div></main>;
 }
 export function ResumeInvite(){

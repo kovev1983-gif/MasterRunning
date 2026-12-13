@@ -25,6 +25,7 @@ import './map-run-update.css';
 import './locale.css';
 import './group-activity.css';
 import './contest-explorer.css';
+import './run-highlights.css';
 const BeaconViewer=React.lazy(()=>import('./BeaconViewer'));
 const Stickers=React.lazy(()=>import('./StickerGallery'));
 
