@@ -12,6 +12,7 @@ import {
   ChevronRight,
   Download,
   Gift,
+  Share2,
   Leaf,
   MessageCircle,
   Palette,
@@ -27,7 +28,7 @@ import { useState } from 'react';
 import { Avatar, IconButton, ProgressRing, SectionTitle, Segmented } from '../components';
 import { createSeed } from '../data/seed';
 import { durationLabel, levelInfo, numberRu, SELF_ID, totals } from '../domain/analytics';
-import { DRAFT_KEY, useApp } from '../store';
+import { copyText, DRAFT_KEY, useApp } from '../store';
 import { checkRelease } from '../ReleasePrompt';
 import { PhoneShortcut } from '../PhoneHealth';
 
@@ -38,6 +39,20 @@ export function Profile() {
   const level = state.users.find(u=>u.id===SELF_ID)?.level??levelInfo(state.earnedRunIds.length);
   const data = totals(state.trainings.filter((t) => t.userId === SELF_ID));
   const gifts = state.messages.filter((m) => m.gift?.recipientId === SELF_ID);
+  async function shareApp() {
+    // Only the public home page may be shared, even when a private invitation is open.
+    const url = language === 'en' ? 'https://master-running.com/?lang=en' : 'https://master-running.com/';
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'MasterRunning', text: tr('Давай бегать вместе! Выберем старт на карте и устроим командный забег.'), url });
+        return;
+      } catch (error) {
+        if ((error as Error).name === 'AbortError') return;
+      }
+    }
+    if (await copyText(url)) notify(tr('Ссылка скопирована'));
+    else window.prompt(tr('Скопируй ссылку на приложение'), url);
+  }
   function download() {
     const url = URL.createObjectURL(
       new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }),
@@ -211,6 +226,11 @@ export function Profile() {
               <ShieldCheck size={19} />
               <span>{account ? tr('О MasterRunning') : tr('О макете MasterRunning')}</span>
               <ChevronRight size={16} />
+            </button>
+            <button type="button" onClick={() => void shareApp()}>
+              <Share2 size={19} aria-hidden="true" />
+              <span>{tr('Поделиться приложением')}</span>
+              <ChevronRight size={16} aria-hidden="true" />
             </button>
             {account&&<Directory/>}{account?.snapshot.viewer.admin&&<AttributeModeration/>}
             {account ? (
