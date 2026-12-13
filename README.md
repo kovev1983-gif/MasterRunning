@@ -1,105 +1,246 @@
-<img src="public/favicon.svg" alt="MasterRunning" width="96" height="96">
-
-# MasterRunning
-
-This branch prepares the domain transition. See the [cutover and rollback checklist](docs/domain-transition.md) before building for distribution.
-
-MasterRunning is a bilingual running app for individuals, clubs and teams. Log your runs, plan a group start on the map and compare how two teams are progressing towards the finish. The same interface works in a browser and in the mobile clients.
-
 <p align="center">
-  <img src="docs/images/dashboard.png" width="30%" alt="Personal weekly distance and cumulative team scores">
-  <img src="docs/images/forecast.png" width="30%" alt="East vs West with observed results and a dashed projection to the finish">
-  <img src="docs/images/profile.png" width="30%" alt="Runner profile with the Russian and English language switch">
+  <a href="https://master-running.com/?lang=en"><img src="public/favicon.svg" width="88" height="88" alt="MasterRunning"></a>
 </p>
 
-Open **Race calendar** for upcoming public races. Use **Group challenges** for competitions between runners, teams or groups. The calendar icon in the top bar opens your own training schedule.
+<h1 align="center">MasterRunning</h1>
 
-## Try a team challenge
+<p align="center">
+  <strong>A running log, a place to meet your club, and a scoreboard for team challenges.</strong>
+</p>
 
-Run the demo with **Node.js 22.18 or newer** and npm. The project has been tested with Node.js 24.
+<p align="center">
+  <a href="https://github.com/kovev1983-gif/MasterRunning/releases/latest"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/kovev1983-gif/MasterRunning?style=flat-square&amp;logo=github&amp;label=release&amp;color=3349ce"></a>
+  <a href="#github-activity"><img alt="GitHub repository views in the last 14 days, with the snapshot date" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkovev1983-gif%2FMasterRunning%2Fcodex%2Ftraffic%2Fviews.json&amp;style=flat-square&amp;cacheSeconds=3600"></a>
+  <a href="https://github.com/kovev1983-gif/MasterRunning/releases"><img alt="Total MasterRunning APK downloads on GitHub" src="https://img.shields.io/github/downloads/kovev1983-gif/MasterRunning/MasterRunning.apk?style=flat-square&amp;logo=android&amp;logoColor=white&amp;label=APK%20downloads&amp;color=087762&amp;displayAssetName=false"></a>
+  <a href="#get-started"><img alt="Available in English and Russian" src="https://img.shields.io/badge/languages-EN%20%7C%20RU-225D9B?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="https://master-running.com/?lang=en"><strong>Open MasterRunning</strong></a> ·
+  <a href="https://master-running.com/?demo=1&amp;lang=en&amp;view=competitions"><strong>Try East vs West</strong></a> ·
+  <a href="https://github.com/kovev1983-gif/MasterRunning/releases/latest/download/MasterRunning.apk"><strong>Download for Android</strong></a>
+</p>
+
+How far did you run this week? Who’s joining Sunday’s long run? Can your team catch the leaders before the end of the month?
+
+MasterRunning helps individual runners, clubs and workplace teams answer those questions. Log a workout once, see it on your calendar and follow its contribution to eligible challenges. A club can split into teams by region or department, invite another club to compete, or work together towards one distance goal.
+
+<p align="center">
+  <img src="docs/images/dashboard.png" width="31%" alt="Home shows 47.8 km across five runs this week and the progress of two clubs">
+  <img src="docs/images/calendar.png" width="31%" alt="My calendar shows completed and planned distances, competitions and group runs">
+  <img src="docs/images/forecast.png" width="31%" alt="East vs West with solid lines for recorded kilometres and dashed lines to the projected finish">
+</p>
+
+**Jump to** &nbsp; [First run](#log-your-first-run) · [Group runs](#organize-a-group-run) · [Team challenges](#set-up-east-vs-west) · [Forecasts](#read-the-standings) · [Watches](#connect-a-watch-or-import-a-file) · [Local setup](#run-locally)
+
+## Get started
+
+| I want to… | Where to start |
+| --- | --- |
+| Look around first | [Open the English demo](https://master-running.com/?demo=1&lang=en&view=home). It runs with sample data in your browser. No account required. |
+| Save my own workouts | [Open the web app](https://master-running.com/?lang=en) on a phone or computer. Select **Sign up** and create an account, or sign in with your existing one. |
+| Install on Android | Download [MasterRunning.apk](https://github.com/kovev1983-gif/MasterRunning/releases/latest/download/MasterRunning.apk) and open the file on your phone. The [release notes](https://github.com/kovev1983-gif/MasterRunning/releases/latest) include the build number and SHA-256 checksum. |
+| Use an iPhone | Open [MasterRunning in Safari](https://master-running.com/?lang=en). Native Apple Health access requires a signed iOS build with HealthKit enabled. |
+
+**Already using Virgin42?** Your account and history are available at [master-running.com](https://master-running.com/?lang=en). Save any active run before updating. Install the Android update over your existing app. If prompted, sign in with your original account. Older invitation links remain usable during the [domain transition](docs/domain-transition.md).
+
+**Language and navigation.** Choose **English** or **Русский** on the sign-in page or in **Profile → Language**. The choice stays on that device. On a phone, swipe the bottom navigation to reveal more sections. The top bar has shortcuts for adding a workout, opening the group chat, viewing your calendar and changing settings.
+
+## Log your first run
+
+1. Tap **+** in the top bar to open **New run**. Choose the workout date.
+2. Select **5 km** or scroll the distance wheels. Enter `27:30` in **Time** or use the hours, minutes and seconds wheels.
+3. Choose who can see the run on the map, add an optional note and tap **Save run**.
+4. Open **Workouts**. A 5 km run in 27 minutes 30 seconds gives an average pace of **5:30/km**. Open the entry to review or edit it.
+
+<details>
+<summary><strong>See the language switch, distance wheels and saved 5K</strong></summary>
+
+<p align="center">
+  <img src="docs/images/profile.png" width="31%" alt="Profile with the English language button selected">
+  <img src="docs/images/new-workout.png" width="31%" alt="Distance set to 5 km and the time wheels set to 27 minutes 30 seconds">
+  <img src="docs/images/workouts.png" width="31%" alt="Saved 5 km workout at 5 minutes 30 seconds per kilometre">
+</p>
+
+</details>
+
+On **Home**, switch between **Week** and **Month**. The bar icon shows each day separately. The line icon shows the running total. Open **Workouts → My progress** for personal bests, training load and plans. Under **Goals**, set a monthly distance or a weekly run count.
+
+### Which calendar do I need?
+
+| Screen | Use it for |
+| --- | --- |
+| [My calendar](https://master-running.com/?demo=1&lang=en&view=calendar) | Tap the calendar icon in the top bar. Swipe between months, select a day and choose **Plan**. Filter personal runs, competitions and group runs. |
+| [Runs](https://master-running.com/?demo=1&lang=en&view=events) | Find a club meetup, check its pace and join. Organizers can also schedule a virtual start. |
+| [Race calendar](https://master-running.com/?lang=en&view=races) | Browse regional or international events. Filter by month, location, organizer and distance. Check the organizer’s page for the current fee and registration. |
+| [Group challenges](https://master-running.com/?demo=1&lang=en&view=competitions) | Compare teams, review the rules and see who is driving the result. |
+
+Choosing **I’m going** adds a race to your personal calendar. Complete any required registration and payment on the organizer’s site.
+
+## Organize a group run
+
+1. In **Groups**, join a club or select **Create group**. Use **Invite** to share its link.
+2. Open **Map** and choose **Plan a run here**. Tap a meeting point or use **Find address**, then select **Run details**.
+3. Enter a name, date, local start time and distance. A landmark, target pace and short description help people decide whether to join.
+4. Select the group, choose **Group only** or **Everyone**, then tap **Create run**.
+5. Runners can open the start pin or the card under **Runs**, select **Join run** and coordinate in **Groups → Chat**.
+
+<p align="center">
+  <img src="docs/images/group-run.png" width="31%" alt="Upcoming 12 km Sunday long run with a sample route and four runners">
+  <img src="docs/images/run-details.png" width="28%" alt="A 7.5 km group run with organizer, start time, meeting point, pace and description">
+  <img src="docs/images/group-chat.png" width="31%" alt="Club chat with separate topics for general messages, runs and competitions">
+</p>
+
+**Running in different places?** Choose **Runs → + → Virtual race**, set the distance and time window, and share the invitation. Participants can follow the group clock and each runner’s status on the virtual race board.
+
+**Map privacy.** A GPS track can reveal your start point. For each recorded run choose **All MasterRunning users**, **My groups only** or **Only me**. **Profile → Map privacy → Hide all my runs** hides past and future workouts from other people on the map. Planned meetups keep their own visibility settings.
+
+## Set up East vs West
+
+Imagine a club with runners in two regions. Each runner chooses **East** or **West** once in their group profile. The organizer can reuse that choice for future challenges.
+
+### 1. Create the teams
+
+As an owner or group admin, open **Groups → Participants → Group directories → Create directory**. A directory is a named list of choices. Call this one **Regions**, enter **East** and **West**, then **Save**.
+
+### 2. Let each runner pick a side
+
+Ask members to open **Profile → Group profiles**, select the club under **My profile in this group**, then choose **East** or **West** under **Regions**. A runner can have a different selection in another club.
+
+### 3. Publish the challenge
+
+Open **Group challenges → +**. Name it **East vs West**, select the club and set the dates. Choose public access or **Private · join by link**.
+
+- For a distance contest, choose **Individual and team rankings → Km**.
+- Under **Who’s taking part?**, select **Directory · Regions**. Check the roster before the start.
+- Choose **Total** for combined kilometres, **Average per member** to compare teams of different sizes, or **Average per active runner** to compare runners who took part.
+- Select **Publish challenge** or **Save draft**. Members can open **Details & entry** to review the rules and their entry.
+
+<p align="center">
+  <img src="docs/images/new-directory.png" width="31%" alt="Step 1. The organizer creates a Regions directory with East and West options">
+  <img src="docs/images/group-profile.png" width="31%" alt="Step 2. A runner chooses West in the Riverside Runners group profile">
+  <img src="docs/images/team-assignment.png" width="31%" alt="Step 3. The organizer selects Directory · Regions and Total, then publishes the challenge">
+</p>
+
+**Other formats.** For two clubs, select **Between groups**, invite the other club and have its admins confirm their team. For a company league, add a company and at least two departments under **Groups → Participants → Group directory**. Choose **Departments within one company** when setting up the challenge. A **Shared goal** combines everyone’s results. **First to reach the goal** rewards the earliest finish.
+
+## Read the standings
+
+[Open the sample challenge](https://master-running.com/?demo=1&lang=en&view=competitions) and choose **Within a group → East vs West**. Swipe the challenge cards or use the arrows on a larger screen. Select a date on the chart and then a team in **Standings & forecast** to see individual contributions.
+
+![East leads with 250.4 km. Its projected finish is 597.1 km. Max contributed 138.6 km, or 55.4% of East’s recorded distance.](docs/images/standings.png)
+
+In this example, **East leads by 67.3 km** on day 13 of 31. Max has run **138.6 km**, accounting for **55.4%** of East’s distance. Select **West** to compare its runners.
+
+The chart uses solid lines for recorded scores and dashed lines for projections. For distance, the projection assumes the same average daily rate through the finish, including rest days.
+
+```text
+Projected distance = distance so far ÷ elapsed calendar days × total days
+East               = 250.4 km ÷ 13 × 31 ≈ 597.1 km
+West               = 183.1 km ÷ 13 × 31 ≈ 436.6 km
+```
+
+A long run early in a challenge can change the forecast sharply. The official standings use recorded results. Pace stays at its current value, participation tops out at 100%, and a first-to-goal contest compares projected finish dates. See the [forecast calculation](src/domain/contest-forecast.ts).
+
+### How active is the whole club?
+
+![Sunday Striders activity for the week. All five members ran, covering 228.9 km in 25 runs. Alex contributed 20.9% of the group distance.](docs/images/group-activity.png)
+
+On **Home**, the activity dial counts members with a qualifying run in the selected week or month. The **Share** column uses the entire club’s distance, including runners outside the four visible rows. Here, Alex ran 47.8 of 228.9 km, or **20.9%**. Choose **All ranks** for the full list. A dash in the daily chart means the detailed history is unavailable.
+
+## Connect a watch or import a file
+
+Sign in and open **Profile → Watches & apps**. You can also use the watch icon in **Workouts**.
+
+| Source | What to do |
+| --- | --- |
+| COROS | Sync the watch with the COROS app. Select **COROS** in MasterRunning, authorize your own account and choose a date range or import the last seven days. |
+| Android Health Connect | In the installed Android app, choose **Health Connect**. Allow your watch app to write workouts and MasterRunning to read them. Android may ask separately for a route. |
+| Apple Health | In a signed iOS build, choose **Apple Health** and grant the requested permissions. |
+| Workout file | Export a completed **FIT**, **GPX** or **TCX** workout. Choose **From file → Choose FIT, GPX or TCX**, check the preview and tap **Save to log**. |
+
+Other provider connections depend on the device, the provider’s approval and the server configuration. If a connection is unavailable, try a file export. A GPX track without timestamps can be viewed as a route. Recording it as a workout requires timing information.
+
+## GitHub activity
+
+The **repo views** badge shows [GitHub’s 14-day page view total](https://docs.github.com/en/rest/metrics/traffic#get-page-views) for this repository and the date of the snapshot. The count can decrease as older days leave the window. The daily refresh runs on the maintainer’s computer when available. Only the [aggregate count and date](https://github.com/kovev1983-gif/MasterRunning/blob/codex/traffic/views.json) are published. Maintainers can see the breakdown in [Insights → Traffic](https://github.com/kovev1983-gif/MasterRunning/graphs/traffic).
+
+**APK downloads** counts downloads of `MasterRunning.apk` across [GitHub releases](https://github.com/kovev1983-gif/MasterRunning/releases). Direct downloads from master-running.com, source archives and in-app updates are separate. A download does not confirm an installation.
+
+## Run locally
+
+Use **Node.js 22.18 or later**, npm and Git. The development build and tests have been verified with Node.js 24. Run these commands from a terminal.
 
 ```sh
+git clone https://github.com/kovev1983-gif/MasterRunning.git
+cd MasterRunning
 npm ci
 npm run dev
 ```
 
-Open the [English demo](http://127.0.0.1:5177/?demo=1&lang=en) or the [Russian demo](http://127.0.0.1:5177/?demo=1&lang=ru). The demo uses sample runners in browser storage. It requires no account, provider credentials or database.
+Open the [local English demo](http://127.0.0.1:5177/?demo=1&lang=en&view=competitions) or [Russian demo](http://127.0.0.1:5177/?demo=1&lang=ru). Vite serves the interface on port `5177`. Demo changes stay in browser storage. You can explore sample dates, teams and charts without a database or provider keys.
 
-1. Open **Group challenges** and select **East vs West**. Swipe across the challenge tiles or use the arrow keys to switch.
-2. Select a date on the chart to see the scores. The solid lines show recorded results. The dashed lines extend to the projected finish.
-3. Select a team in the standings to see how its members contributed. The details button opens the rules and entry options.
+### Run with accounts
 
-## What runners can do
-
-- Track distance, moving time, pace, goals and training history. Switch between daily bars and cumulative lines.
-- Plan routes and group runs, share starting points and check the personal calendar.
-- Create public or private groups, invite runners, chat and set up team challenges using group attributes such as region or department.
-- Compare results within one club or across several groups. Score by distance, time, run count, pace or participation.
-- Import workouts from files. Optional connections include COROS, Strava, Android Health Connect and Apple Health. The available connections depend on device support, provider approval and server configuration.
-
-![Active runners, total distance, weekly activity and each runner’s share of the group distance](docs/images/group-activity.png)
-
-The activity dial shows the share of group members who logged a qualifying run this week or month. The percentage beside each runner is their share of the **whole group’s distance**, including members outside the four visible rows. If a complete public history is unavailable, the daily chart shows a dash. The period total follows the existing leaderboard rules.
-
-### How the forecast works
-
-For distance and duration, MasterRunning divides the score by elapsed calendar days, including today and rest days, then multiplies by the challenge length. For example, 40 km in the first 5 days of a 14-day challenge projects to **112 km**. This assumes a constant rate. Early estimates are sensitive to a single run.
-
-Whole-run counts are rounded, pace carries forward at its current value and participation is capped at 100%. First-to-target challenges compare the projected day each team reaches the goal. Shared goals have a joint forecast. Official results take precedence. A projection never changes the recorded standings.
-
-## Run the account server
+For registration, synchronized data and group administration, stop the dev server and run the following commands from the repository root.
 
 ```sh
 npm run build
 npm start
 ```
 
-Open [the local app](http://127.0.0.1:4187/?lang=en) and create a local account. The server binds to the loopback interface and stores data in `.data/account-db` using PGlite. Set `VIRGIN42_DATABASE_URL` in the server process environment to use PostgreSQL. See [the configuration template](.env.example) for optional settings.
+Open [the local account server](http://127.0.0.1:4187/?lang=en) and create a local account. Check [API health](http://127.0.0.1:4187/api/health) if the page does not load. The default server listens on loopback and stores data in `.data/account-db` with PGlite. Set `VIRGIN42_DATABASE_URL` to use PostgreSQL.
 
-Local sign-in works without email delivery. Password recovery requires SMTP. Watch providers and the optional AI assistant require separate configuration. Keep credentials on the server. Values prefixed with `VITE_` are included in browser builds.
+<details>
+<summary><strong>Server configuration, maps and mobile builds</strong></summary>
 
-### Languages
+### Configuration
 
-Choose **Русский** or **English** on the sign-in screen or in **Profile → Language**. Russian is the default. The preference is saved on that device. An explicit `?lang=en` or `?lang=ru` overrides the saved choice for that link. The local [English catalogue](src/domain/en.json) translates interface text. Runner names, posts, private notes and custom group labels retain their original wording.
+Use [the environment template](.env.example) as a reference. Supply settings through the server process environment. Local sign-in works without email delivery. Email recovery uses `VIRGIN42_SMTP_URL` and `VIRGIN42_MAIL_FROM`. Cloud sync and the optional AI assistant require separate provider credentials.
+
+For an external deployment, configure HTTPS, `VIRGIN42_PUBLIC_URL` and a private `VIRGIN42_JWT_SECRET`. Keep secrets out of Git. Vite embeds variables prefixed with `VITE_` in the browser bundle.
 
 ### Maps
 
-The source bundle includes the world overview map and [data credits](public/sources.html). Detailed map tiles need network access. A local address and park index is optional. Coordinate lookup and choosing a point on the map work without the index. To build the regional index from OpenStreetMap extracts, run these commands from the project root with Python and `osmium` installed.
+The repository includes a world overview map and [data credits](public/sources.html). Detailed tiles need network access. Pin selection works without a local place index. To build the regional address and park index, install Python and `osmium` and run both scripts from the repository root.
 
 ```sh
 python public/build-start-addresses.py
 python public/build-start-reverse.py
 ```
 
-The scripts download regional extracts into `.cache/map-start-sources` and create `server/data/start-places.sqlite`. Neither the downloads nor the generated database belong in Git.
+The scripts download regional extracts into `.cache/map-start-sources` and generate `server/data/start-places.sqlite`. Keep both out of version control.
 
-## Mobile builds
+### Mobile clients
 
-| Target | How to run |
+Android builds use JDK 21, Gradle 8.11.1, Android SDK 36 and Build Tools 36.0.0. Run the Android commands from PowerShell at the repository root.
+
+| Target | Instructions |
 | --- | --- |
-| Android preview | From PowerShell run `.\mobile\android\build.ps1 -Channel Preview`. The separate `ru.vergin42.sport.preview` package opens the embedded demo and can coexist with the original app. |
-| Android debug | Run `.\mobile\android\build.ps1 -Channel Debug`. Start the account server and use `adb reverse tcp:4187 tcp:4187` to reach it over USB. |
-| iOS | Build the web app, then open `mobile/ios/Virgin42.xcodeproj` on macOS. Configure your signing team, identifier and HealthKit capability in Xcode before testing on a device. |
+| Android preview | Run `.\mobile\android\build.ps1 -Channel Preview`. The separate `ru.vergin42.sport.preview` package opens the embedded demo and can coexist with the installed app. |
+| Android debug | Run `.\mobile\android\build.ps1 -Channel Debug`. With the local account server running, use `adb reverse tcp:4187 tcp:4187` for a USB-connected device. |
+| iOS | Run `npm run build`, open [the Xcode project](mobile/ios/Virgin42.xcodeproj) on macOS and configure the signing team, bundle identifier and HealthKit capability before device testing. |
+| Garmin | See the [experimental Connect IQ companion](mobile/garmin) for source and build notes. |
 
-Android builds use JDK 21, Gradle 8.11.1, Android SDK 36 and Build Tools 36.0.0. The production Android identifier, URL paths and environment variable names retain their Virgin42 identifiers for compatibility. The source bundle contains no production signing keys.
+The Android package ID `ru.vergin42.sport`, certain download paths and the `VIRGIN42_` environment prefix remain for compatibility. Production signing keys are kept outside this repository.
 
-## App icon
+</details>
 
-The approved Master International [MasterRunning vector](public/favicon.svg) is the source for all sizes. The web interface uses it directly. Keep the regular and winter icons in sync. Use the same contours for the Android adaptive foreground, the opaque iOS app icon and the watch icon. Android notifications use the shoe silhouette.
-
-## Development
+### Tests and source code
 
 ```sh
 npm test
 npm run build
 ```
 
-The tests cover scoring, forecasts, privacy boundaries, imports, language switching and calendar handling. The build checks TypeScript and creates the web bundle in `dist`.
+The test suite covers scoring, forecasts, privacy boundaries, imports, language switching, calendars and session transfer. The build checks TypeScript and writes the web bundle to `dist`.
 
-| Directory | Contents |
+| Directory | What you’ll find |
 | --- | --- |
-| [src](src) | React and TypeScript interface, charts, training calculations and local demo |
-| [server](server) | Node.js API, database schema, rankings, provider connections and tests |
-| [mobile](mobile) | Android, iOS and Garmin companion sources |
-| [qa](qa) | Local browser checks with synthetic accounts |
-| [public](public) | Icons, stickers, map resources and source attribution |
+| [src](src) | React interface, charts, local demo and [English translations](src/domain/en.json) |
+| [server](server) | Node.js API, database, scoring, imports and provider integrations |
+| [mobile](mobile) | Android, iOS and Garmin companion projects |
+| [qa](qa) | Browser checks using synthetic accounts |
+| [public](public) | [MasterRunning icon](public/favicon.svg), stickers, map assets and credits |
+
+The screenshots use fictional runners, sample groups and example workouts. Names, dates and scores in the live demo may change.
