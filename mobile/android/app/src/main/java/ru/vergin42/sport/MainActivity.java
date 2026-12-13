@@ -192,7 +192,8 @@ public final class MainActivity extends Activity {
                 boolean connect=allowed(u)&&"1".equals(u.getQueryParameter("externalSync"));
                 boolean outside="https".equals(u.getScheme())&&(u.getHost()!=null&&(u.getHost().equals("coros.com")||u.getHost().endsWith(".coros.com")||(u.getHost().equals("yandex.ru")||u.getHost().equals("2gis.ru")||u.getHost().equals("www.openstreetmap.org")||u.getHost().equals("www.strava.com")||u.getHost().equals("runc.run")||u.getHost().endsWith(".runc.run")||u.getHost().equals("goldenringrun.ru"))));
                 boolean raceSite=r.hasGesture()&&"https".equals(u.getScheme())&&u.getUserInfo()==null&&(u.getPort()==-1||u.getPort()==443)&&RACE_SITES.contains(u.getHost());
-                if(trustedPage(view)&&r.isForMainFrame()&&(connect||outside||raceSite)){
+                boolean support = r.hasGesture() && "https://yoomoney.ru/fundraise/1M4QD2RR724.261213".equals(u.toString());
+                if(trustedPage(view)&&r.isForMainFrame()&&(connect||outside||raceSite||support)){
                     try{startActivity(new Intent(Intent.ACTION_VIEW,u));}catch(android.content.ActivityNotFoundException ignored){}
                     return true;
                 }return !allowed(u) && !moveCheck(r);
