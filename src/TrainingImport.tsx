@@ -1,12 +1,13 @@
 import { tr, locale } from './domain/i18n.ts';
 import { useEffect, useRef, useState } from 'react';
-import { Activity, FileUp, HeartPulse, Watch } from 'lucide-react';
+import { FileUp, Watch } from 'lucide-react';
+import { SourcePicker, sourceFromUrl } from './WatchSources';
 import { connectionMessage } from './account';
 import { numberRu, pluralRuns, todayInMoscow, displayDate } from './domain/analytics';
 import type { ImportedRun } from './domain/types';
 import { maxFitBytes } from './domain/types';
 import { useApp } from './store';
-import { providers, CloudSource, initialProvider, type Provider } from './CloudSources';
+import { providers, CloudSource, type Provider } from './CloudSources';
 import { PhoneHealth, phoneSources, type PhoneSource } from './PhoneHealth';
 import { xmlRuns } from './domain/xml-workout';
 
@@ -48,11 +49,17 @@ export function TrainingImport({initialPhone}: {initialPhone?: PhoneSource}) {
   useEffect(()=>{const receive=(ev:Event)=>{const d=(ev as CustomEvent).detail;if(d?.nonce!==nonce)return;if(d.error)setError(d.error);else if(d.run){setError("");setIsGpx(false);setReceipt(undefined);setRuns([d.run]);}};window.addEventListener("virgin42-health",receive);return()=>window.removeEventListener("virgin42-health",receive)},[nonce]);
   const [runs, setRuns] = useState<ImportedRun[]>([]);
   const [busy, setBusy] = useState(false);
-  const [provider, setProvider] = useState<Provider | PhoneSource>(() => {
-    if (initialPhone) return initialPhone;
-    const source = new URL(location.href).searchParams.get('connections');
-    return source && Object.hasOwn(phoneSources,source) ? source as PhoneSource : initialProvider();
-  });
+  const [provider, setProvider] = useState<Provider | PhoneSource>(
+    () => initialPhone ?? sourceFromUrl() ?? 'coros',
+  );
+  // Consume the link once. Refreshing the dashboard should not reopen the import dialog.
+  useEffect(() => {
+    const url = new URL(location.href);
+    if (url.searchParams.has('connections') && !url.searchParams.has('externalSync')) {
+      url.searchParams.delete('connections');
+      history.replaceState(history.state, '', url);
+    }
+  }, []);
   const phone = provider === 'health-connect' || provider === 'apple-health';
   const [confirmRun, setConfirmRun] = useState(false),
     [isGpx, setIsGpx] = useState(false);
@@ -137,29 +144,7 @@ export function TrainingImport({initialPhone}: {initialPhone?: PhoneSource}) {
     <div className="form-stack">
       {!runs.length && !receipt && (
         <>
-          <div className="source-grid" role="group" aria-label={tr('Источник тренировки')}>
-            {(Object.keys(providers) as Provider[]).map((p) => (
-              <button
-                key={p}
-                type="button"
-                disabled={busy}
-                aria-pressed={provider === p}
-                onClick={() => {
-                  setProvider(p);
-                  setError('');
-                }}
-              >
-                {providers[p][0]}
-              </button>
-            ))}
-            {(Object.keys(phoneSources) as PhoneSource[]).map(id => (
-              <button type="button" key={id} disabled={busy} className="phone-source"
-                aria-pressed={provider === id} onClick={() => {setProvider(id);setError('')}}>
-                {id === 'health-connect' ? <Activity size={16}/> : <HeartPulse size={16}/>}
-                {phoneSources[id]}
-              </button>
-            ))}
-          </div>
+          <SourcePicker value={provider} disabled={busy} choose={(id) => { setProvider(id); setError(''); }}/>
           {phone ? <PhoneHealth key={provider} source={provider} nonce={nonce} openCoros={()=>{setProvider('coros');setError('')}}/> :
             <CloudSource key={provider} provider={provider} onChooseFile={()=>input.current?.click()} fileBusy={busy}/>}
           {!phone && /Virgin42\/(?!0\.[0-6](?:\.|\s))/.test(navigator.userAgent)&&<details className="provider-detail"><summary>{tr('Garmin Connect IQ · опытная версия')}</summary><p>{tr('Для часов с отдельным приложением MasterRunning. Garmin Connect остаётся подключён. Без приложения на часах доступен импорт FIT.')}</p><a className="button button-secondary" href={new URL("?garminLink="+nonce,document.baseURI).href}>{tr('Принять с Garmin')}</a></details>}
