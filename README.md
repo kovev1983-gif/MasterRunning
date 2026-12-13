@@ -13,6 +13,7 @@
   <a href="#github-activity"><img alt="GitHub repository views in the last 14 days, with the snapshot date" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkovev1983-gif%2FMasterRunning%2Fcodex%2Ftraffic%2Fviews.json&amp;style=flat-square&amp;cacheSeconds=3600"></a>
   <a href="https://github.com/kovev1983-gif/MasterRunning/releases"><img alt="Total MasterRunning APK downloads on GitHub" src="https://img.shields.io/github/downloads/kovev1983-gif/MasterRunning/MasterRunning.apk?style=flat-square&amp;logo=android&amp;logoColor=white&amp;label=APK%20downloads&amp;color=087762&amp;displayAssetName=false"></a>
   <a href="#get-started"><img alt="Available in English and Russian" src="https://img.shields.io/badge/languages-EN%20%7C%20RU-225D9B?style=flat-square"></a>
+  <a href="https://yoomoney.ru/fundraise/1M4QD2RR724.261213"><img alt="Donate to MasterRunning via YooMoney in RUB" src="https://img.shields.io/badge/Donate-YooMoney%20%7C%20RUB-7136D5?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -209,6 +210,10 @@ On **Home**, switch between **Week** and **Month**. The bar icon shows each day 
 </p>
 
 Choosing **I’m going** adds a race to your personal calendar. Complete any required registration and payment on the organizer’s site.
+
+## Support MasterRunning
+
+[Donate via YooMoney](https://yoomoney.ru/fundraise/1M4QD2RR724.261213) to support team challenges, group runs on the map and watch integrations. The donation form is in Russian and accepts contributions in Russian rubles (RUB).
 
 ## GitHub activity
 
