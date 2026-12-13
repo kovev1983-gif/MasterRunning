@@ -9,7 +9,6 @@ async page => {
       await p.clock.setFixedTime(new Date('2026-12-12T12:00:00+03:00'));
       const check=(val,context)=>{if(!val)throw Error(width+' '+lang+' '+context)};
       await p.goto('http://127.0.0.1:43430/?demo=1&lang='+lang+'&view=competitions');
-      await p.locator('.hub-picks button').last().click();
       const report=p.locator('.challenge-report'),strip=p.locator('.challenge-strip');
       await report.locator('.projected-line').first().waitFor();
       const rows=report.locator('.forecast-table button'),tiles=strip.locator('button');

@@ -113,7 +113,9 @@ export default function App({ account }: { account?: AccountConnection }) {
     return () => window.removeEventListener('virgin42-shared-fit', showShared);
   }, [viewerId, open]);
   const close = useCallback(() => setModal(null), []);
-  const navigate = useCallback((value: Page) => {
+  const [pickStart, setPickStart] = useState(false);
+  const navigate = useCallback((value: Page, intent?: 'pick-start') => {
+    setPickStart(value === 'map' && intent === 'pick-start');
     const url = new URL(location.href);
     const previous = url.searchParams.get('view');
     if (previous !== value && (previous || ['calendar', 'races', 'competitions'].includes(value))) {
@@ -124,7 +126,7 @@ export default function App({ account }: { account?: AccountConnection }) {
     }
     setPage(value);
   }, []);
-  useEffect(()=>{const back=()=>setPage(initialSection(new URL(location.href)));window.addEventListener('popstate',back);return()=>window.removeEventListener('popstate',back)},[]);
+  useEffect(()=>{const back=()=>{setPickStart(false);setPage(initialSection(new URL(location.href)))};window.addEventListener('popstate',back);return()=>window.removeEventListener('popstate',back)},[]);
   useEffect(() => {
     const timer = window.setTimeout(() => setNow(new Date()), 60000 - (Date.now() % 60000));
     return () => window.clearTimeout(timer);
@@ -189,7 +191,7 @@ export default function App({ account }: { account?: AccountConnection }) {
           </div>
         }
       >
-        <PersonalMap />
+        <PersonalMap pickStart={pickStart}/>
       </Suspense>
     ) : (
       <ActivityMap />

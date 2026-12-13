@@ -30,7 +30,7 @@ import {hasNativeRun,nativeRun,runToken,type NativeRun} from './native-run';
 const Buildings=lazy(()=>import("./Buildings"));
 type RunPlan=PaceTarget&{id:string;title:string};
 type Draft = { native?:boolean;segment?:Segment;samples?:TimedPoint[];plan?:RunPlan; finishAt?:number; start: number; end: number; distance: number; pts: Point[] };
-export default function PersonalMap() {
+export default function PersonalMap({ pickStart = false }: { pickStart?: boolean }) {
   const { account, state, today,groupId,setGroupId,paceEventId,setPaceEventId } = useApp(),
     uid = account!.snapshot.viewer.id;
   const el = useRef<HTMLDivElement>(null),
@@ -61,8 +61,9 @@ export default function PersonalMap() {
   useEffect(()=>{try{sessionStorage.removeItem('virgin42.view-route')}catch{}},[]);
   const [mapScope,Scope]=useState(focus?'mine':state.groups.some(g=>g.id===groupId)?groupId:state.groups[0]?.id??'all');
   const [recordAudience,setRecordAudience]=useState<RunAudience>('all');
-  const [choosingStart,ChooseStart]=useState(false);
-  const [layer,Layer]=useState<MapLayer>(()=>{try{const saved=localStorage.getItem('v42.map.layer.'+uid);return focus?'actual':saved==='planned'||saved==='actual'||saved==='heat'?saved:'all'}catch{return 'all'}}),[records,Records]=useState<MapActivity[]>([]);
+  const startFromHome = pickStart && !draft && !paceEventId && !focus;
+  const [choosingStart,ChooseStart]=useState(startFromHome);
+  const [layer,Layer]=useState<MapLayer>(()=>{if(startFromHome)return 'all';try{const saved=localStorage.getItem('v42.map.layer.'+uid);return focus?'actual':saved==='planned'||saved==='actual'||saved==='heat'?saved:'all'}catch{return 'all'}}),[records,Records]=useState<MapActivity[]>([]);
   const [previewId,preview]=useState(''),[choiceIds,Choices]=useState<string[]|null>(null),closePreview=useCallback(()=>{preview('');Choices(null)},[]);
   const setLayer=(next:MapLayer)=>{closePreview();ChooseStart(false);if(next==='heat'){S3(false);showTools(false)}Layer(next);try{localStorage.setItem('v42.map.layer.'+uid,next)}catch{}};
   const openChoices=useCallback((ids:string[])=>{ChooseStart(false);preview('');Choices(ids)},[]);

@@ -5,7 +5,7 @@
 <h1 align="center">MasterRunning</h1>
 
 <p align="center">
-  <strong>A running log, a place to meet your club, and a scoreboard for team challenges.</strong>
+  <strong>Team challenges, group runs on the map and COROS sync.</strong>
 </p>
 
 <p align="center">
@@ -18,20 +18,28 @@
 <p align="center">
   <a href="https://master-running.com/?lang=en"><strong>Open MasterRunning</strong></a> ·
   <a href="https://master-running.com/?demo=1&amp;lang=en&amp;view=competitions"><strong>Try East vs West</strong></a> ·
+  <a href="https://master-running.com/?demo=1&amp;lang=en&amp;view=map"><strong>Explore a group start</strong></a> ·
   <a href="https://github.com/kovev1983-gif/MasterRunning/releases/latest/download/MasterRunning.apk"><strong>Download for Android</strong></a>
 </p>
 
-How far did you run this week? Who’s joining Sunday’s long run? Can your team catch the leaders before the end of the month?
+**East leads West by 67.3 km. Can a Sunday group run close the gap?** In a total-distance challenge, two West runners completing the same 12 km loop add 24 km to their team. If East rests that day, the lead drops to **43.3 km**.
 
-MasterRunning helps individual runners, clubs and workplace teams answer those questions. Log a workout once, see it on your calendar and follow its contribution to eligible challenges. A club can split into teams by region or department, invite another club to compete, or work together towards one distance goal.
+With MasterRunning, you can split your club into teams or invite another club to compete. Pick a meeting point on the map, publish the pace and see who’s coming. After the run, sync your watch and see how each eligible workout changed the standings.
 
 <p align="center">
-  <img src="docs/images/dashboard.png" width="31%" alt="Home shows 47.8 km across five runs this week and the progress of two clubs">
-  <img src="docs/images/calendar.png" width="31%" alt="My calendar shows completed and planned distances, competitions and group runs">
-  <img src="docs/images/forecast.png" width="31%" alt="East vs West with solid lines for recorded kilometres and dashed lines to the projected finish">
+  <a href="#read-the-standings"><img src="docs/images/forecast.png" width="31%" alt="East vs West. Solid lines show each team's distance and dashed lines project the finish."></a>
+  <a href="#organize-a-group-run"><img src="docs/images/start-pin.png" width="31%" alt="A club start pinned by the river with the organizer, date, headcount and distance."></a>
+  <a href="#the-masterrunning-dashboard"><img src="docs/images/dashboard.png" width="31%" alt="The blue home dashboard puts daily distance and a team race on the same screen."></a>
 </p>
 
-**Jump to** &nbsp; [First run](#log-your-first-run) · [Group runs](#organize-a-group-run) · [Team challenges](#set-up-east-vs-west) · [Forecasts](#read-the-standings) · [Watches](#connect-a-watch-or-import-a-file) · [Local setup](#run-locally)
+| Get the club running | What you can do |
+| --- | --- |
+| [Compete as teams](#set-up-east-vs-west) | Split a club by region or department, compare two clubs or work toward one shared goal. See who contributed, who leads and the projected finish. |
+| [Meet on the map](#organize-a-group-run) | Pick a start by address or pin. Share the local time, planned pace and distance with your group or everyone in MasterRunning. |
+| [Bring your runs](#connect-a-watch-or-import-a-file) | Keep your COROS pairing, use Health Connect on Android, or import a FIT, GPX or TCX file. See the options for other watches and apps below. |
+| [Make it yours](#the-masterrunning-dashboard) | Switch between daily bars and cumulative lines, follow the team in lime and blue, and customize the app colors and chat background. |
+
+[Get started](#get-started) · [Log your first run](#log-your-first-run) · [Calendars](#which-calendar-do-i-need) · [Developer setup](#run-locally)
 
 ## Get started
 
@@ -44,56 +52,7 @@ MasterRunning helps individual runners, clubs and workplace teams answer those q
 
 **Already using Virgin42?** Your account and history are available at [master-running.com](https://master-running.com/?lang=en). Save any active run before updating. Install the Android update over your existing app. If prompted, sign in with your original account. Older invitation links remain usable during the [domain transition](docs/domain-transition.md).
 
-**Language and navigation.** Choose **English** or **Русский** on the sign-in page or in **Profile → Language**. The choice stays on that device. On a phone, swipe the bottom navigation to reveal more sections. The top bar has shortcuts for adding a workout, opening the group chat, viewing your calendar and changing settings.
-
-## Log your first run
-
-1. Tap **+** in the top bar to open **New run**. Choose the workout date.
-2. Select **5 km** or scroll the distance wheels. Enter `27:30` in **Time** or use the hours, minutes and seconds wheels.
-3. Choose who can see the run on the map, add an optional note and tap **Save run**.
-4. Open **Workouts**. A 5 km run in 27 minutes 30 seconds gives an average pace of **5:30/km**. Open the entry to review or edit it.
-
-<details>
-<summary><strong>See the language switch, distance wheels and saved 5K</strong></summary>
-
-<p align="center">
-  <img src="docs/images/profile.png" width="31%" alt="Profile with the English language button selected">
-  <img src="docs/images/new-workout.png" width="31%" alt="Distance set to 5 km and the time wheels set to 27 minutes 30 seconds">
-  <img src="docs/images/workouts.png" width="31%" alt="Saved 5 km workout at 5 minutes 30 seconds per kilometre">
-</p>
-
-</details>
-
-On **Home**, switch between **Week** and **Month**. The bar icon shows each day separately. The line icon shows the running total. Open **Workouts → My progress** for personal bests, training load and plans. Under **Goals**, set a monthly distance or a weekly run count.
-
-### Which calendar do I need?
-
-| Screen | Use it for |
-| --- | --- |
-| [My calendar](https://master-running.com/?demo=1&lang=en&view=calendar) | Tap the calendar icon in the top bar. Swipe between months, select a day and choose **Plan**. Filter personal runs, competitions and group runs. |
-| [Runs](https://master-running.com/?demo=1&lang=en&view=events) | Find a club meetup, check its pace and join. Organizers can also schedule a virtual start. |
-| [Race calendar](https://master-running.com/?lang=en&view=races) | Browse regional or international events. Filter by month, location, organizer and distance. Check the organizer’s page for the current fee and registration. |
-| [Group challenges](https://master-running.com/?demo=1&lang=en&view=competitions) | Compare teams, review the rules and see who is driving the result. |
-
-Choosing **I’m going** adds a race to your personal calendar. Complete any required registration and payment on the organizer’s site.
-
-## Organize a group run
-
-1. In **Groups**, join a club or select **Create group**. Use **Invite** to share its link.
-2. Open **Map** and choose **Plan a run here**. Tap a meeting point or use **Find address**, then select **Run details**.
-3. Enter a name, date, local start time and distance. A landmark, target pace and short description help people decide whether to join.
-4. Select the group, choose **Group only** or **Everyone**, then tap **Create run**.
-5. Runners can open the start pin or the card under **Runs**, select **Join run** and coordinate in **Groups → Chat**.
-
-<p align="center">
-  <img src="docs/images/group-run.png" width="31%" alt="Upcoming 12 km Sunday long run with a sample route and four runners">
-  <img src="docs/images/run-details.png" width="28%" alt="A 7.5 km group run with organizer, start time, meeting point, pace and description">
-  <img src="docs/images/group-chat.png" width="31%" alt="Club chat with separate topics for general messages, runs and competitions">
-</p>
-
-**Running in different places?** Choose **Runs → + → Virtual race**, set the distance and time window, and share the invitation. Participants can follow the group clock and each runner’s status on the virtual race board.
-
-**Map privacy.** A GPS track can reveal your start point. For each recorded run choose **All MasterRunning users**, **My groups only** or **Only me**. **Profile → Map privacy → Hide all my runs** hides past and future workouts from other people on the map. Planned meetups keep their own visibility settings.
+**Language and navigation.** Choose **English** or **Русский** on the sign-in page or in **Profile → Language**. The choice stays on that device. Use the three shortcuts on **Home** for competitions, planning a run on the map and connecting a watch. On a phone, swipe the bottom navigation to reveal more sections. The top bar has shortcuts for adding a workout, opening the group chat, viewing your calendar and changing settings.
 
 ## Set up East vs West
 
@@ -148,18 +107,108 @@ A long run early in a challenge can change the forecast sharply. The official st
 
 On **Home**, the activity dial counts members with a qualifying run in the selected week or month. The **Share** column uses the entire club’s distance, including runners outside the four visible rows. Here, Alex ran 47.8 of 228.9 km, or **20.9%**. Choose **All ranks** for the full list. A dash in the daily chart means the detailed history is unavailable.
 
+## Organize a group run
+
+[Explore a sample map](https://master-running.com/?demo=1&lang=en&view=map) and tap the flag to open a run. Sign in to set a real start.
+
+1. In **Groups**, join a club or select **Create group**. Use **Invite** to share its link.
+2. Tap **Plan a run** on **Home**, or open **Map** and choose **Plan a run here**. Tap a meeting point or use **Find address**, then select **Run details**.
+3. Enter a name, date, local start time and distance. A landmark, target pace and short description help people decide whether to join.
+4. Select the group, choose **Group only** or **Everyone**, then tap **Create run**.
+5. Runners can open the start pin or the card under **Runs**, select **Join run** and coordinate in **Groups → Chat**.
+
+<p align="center">
+  <img src="docs/images/meetup-map.png" width="31%" alt="Sunday river loop on the map. Join the 7.5 km run at 6:00 per kilometre.">
+  <img src="docs/images/run-details.png" width="28%" alt="A 7.5 km group run with organizer, start time, meeting point, pace and description">
+  <img src="docs/images/group-chat.png" width="31%" alt="Club chat with separate topics for general messages, runs and competitions">
+</p>
+
+**Reading the map.** Select a club and choose **Planned** to see upcoming starts. Each pin shows the organizer, date, number of runners and distance. Open one to see the meeting point, pace, notes and **Join run** button. **Logged** shows visible workouts. The **Heatmap** highlights frequently used routes in yellow through red.
+
+**Running in different places?** Choose **Runs → + → Virtual race**, set the distance and time window, and share the invitation. Participants can follow the group clock and each runner’s status on the virtual race board.
+
+**Map privacy.** A GPS track can reveal your start point. For each recorded run choose **All MasterRunning users**, **My groups only** or **Only me**. **Profile → Map privacy → Hide all my runs** hides past and future workouts from other people on the map. Planned meetups keep their own visibility settings.
+
 ## Connect a watch or import a file
 
-Sign in and open **Profile → Watches & apps**. You can also use the watch icon in **Workouts**.
+### Sync with COROS
 
-| Source | What to do |
+1. Keep your watch paired with the COROS app. Finish a run and sync the watch as usual.
+2. Open [COROS in MasterRunning](https://master-running.com/?lang=en&connections=coros) or select **Home → Watches & apps → COROS**. Sign in and authorize your own account.
+3. Import the last seven days or select a date range of up to 30 days. Turn on the six-hour automatic sync option if you want regular imports.
+4. Check **Workouts** for distance and time. If the activity includes GPS data, open the route on the map. Review visibility before sharing it.
+
+<p align="center">
+  <img src="docs/images/watch-guide.png" width="390" alt="MasterRunning's watch and app guide with COROS selected and a FIT import option">
+</p>
+
+### Other watches and apps
+
+The source picker lists the ways to bring in a run. Availability depends on the installed app, provider and server configuration.
+
+| Source | How to bring in a workout |
 | --- | --- |
-| COROS | Sync the watch with the COROS app. Select **COROS** in MasterRunning, authorize your own account and choose a date range or import the last seven days. |
-| Android Health Connect | In the installed Android app, choose **Health Connect**. Allow your watch app to write workouts and MasterRunning to read them. Android may ask separately for a route. |
-| Apple Health | In a signed iOS build, choose **Apple Health** and grant the requested permissions. |
-| Workout file | Export a completed **FIT**, **GPX** or **TCX** workout. Choose **From file → Choose FIT, GPX or TCX**, check the preview and tap **Save to log**. |
+| Health Connect | On Android, allow your watch app to write workouts and the installed MasterRunning app to read them in the same phone profile. Android may ask separately for a route. |
+| Apple Health | Use a signed iPhone build with HealthKit enabled. In Safari, use file import. |
+| Suunto and Polar | Export FIT from Suunto or a supported workout file from Polar Flow. Account sync requires a configured provider connection. |
+| Strava | Import a supported export. Where account sync is enabled, synced Strava distance and routes stay private and do not count toward team scores. |
+| Huawei Health and Amazfit | Export a recorded workout from Huawei Health or Zepp where supported. A Strava connection depends on provider availability in your region. |
+| Garmin and other watches | Export a timed FIT, GPX or TCX file from the watch app. |
 
-Other provider connections depend on the device, the provider’s approval and the server configuration. If a connection is unavailable, try a file export. A GPX track without timestamps can be viewed as a route. Recording it as a workout requires timing information.
+In **Watches & apps**, select **Choose FIT, GPX or TCX**, review the workout and tap **Save to log**. An untimed GPX track can be viewed as a route. Saving it as a workout requires timing information.
+
+## The MasterRunning dashboard
+
+On the blue dashboard, **bars** show each day’s distance. **Lines** show how teams build their totals, and dashed lines continue to the projected finish. Switch either chart independently. On a phone, swipe between periods or tap a point to inspect a day. On a wide screen, the contribution list sits beside the chart.
+
+![MasterRunning on a laptop with the personal chart above two teams and their top contributors](docs/images/desktop-board.png)
+
+Choose **Profile → Appearance** for light, dark or system mode. In **Colors and chat background**, pick an accent color, adjust the pattern brightness and preview the conversation before saving. These choices are personal to you.
+
+<details>
+<summary><strong>Explore the color palette and chat patterns</strong></summary>
+
+<p align="center">
+  <img src="docs/images/appearance.png" width="350" alt="Accent colors and a chat preview with a subtle running icon pattern">
+</p>
+
+</details>
+
+## Log your first run
+
+1. Tap **+** in the top bar to open **New run**. Choose the workout date.
+2. Select **5 km** or scroll the distance wheels. Enter `27:30` in **Time** or use the hours, minutes and seconds wheels.
+3. Choose who can see the run on the map, add an optional note and tap **Save run**.
+4. Open **Workouts**. A 5 km run in 27 minutes 30 seconds gives an average pace of **5:30/km**. Open the entry to review or edit it.
+
+<details>
+<summary><strong>See the language switch, distance wheels and saved 5K</strong></summary>
+
+<p align="center">
+  <img src="docs/images/profile.png" width="31%" alt="Profile with the English language button selected">
+  <img src="docs/images/new-workout.png" width="31%" alt="Distance set to 5 km and the time wheels set to 27 minutes 30 seconds">
+  <img src="docs/images/workouts.png" width="31%" alt="Saved 5 km workout at 5 minutes 30 seconds per kilometre">
+</p>
+
+</details>
+
+On **Home**, switch between **Week** and **Month**. The bar icon shows each day separately. The line icon shows the running total. Open **Workouts → My progress** for personal bests, training load and plans. Under **Goals**, set a monthly distance or a weekly run count.
+
+### Which calendar do I need?
+
+| Screen | Use it for |
+| --- | --- |
+| [My calendar](https://master-running.com/?demo=1&lang=en&view=calendar) | Tap the calendar icon in the top bar. Swipe between months, select a day and choose **Plan**. Filter personal runs, competitions and group runs. |
+| [Runs](https://master-running.com/?demo=1&lang=en&view=events) | Find a club meetup, check its pace and join. Organizers can also schedule a virtual start. |
+| [Race calendar](https://master-running.com/?lang=en&view=races) | Browse regional or international events. Filter by month, location, organizer and distance. Check the organizer’s page for the current fee and registration. |
+| [Group challenges](https://master-running.com/?demo=1&lang=en&view=competitions) | Compare teams, review the rules and see who is driving the result. |
+
+<p align="center">
+  <img src="docs/images/calendar.png" width="32%" alt="A month of planned and completed workouts, races and club runs">
+  <img src="docs/images/group-run.png" width="32%" alt="An upcoming 12 km Sunday long run with a sample route and four runners">
+</p>
+
+Choosing **I’m going** adds a race to your personal calendar. Complete any required registration and payment on the organizer’s site.
 
 ## GitHub activity
 

@@ -28,11 +28,11 @@ export function subscribeLanguage(listener: () => void) {
 function updatePage() {
   if (!inBrowser) return;
   document.documentElement.lang = language;
-  const title = language === 'en' ? 'Running log and group challenges' : 'Дневник бега и командные соревнования';
+  const title = language === 'en' ? 'Team challenges and group runs' : 'Командные соревнования и совместные пробежки';
   document.title = 'MasterRunning · ' + title;
   document.querySelector('meta[name="description"]')?.setAttribute('content', language === 'en'
-    ? 'Log runs, plan routes and race with friends in MasterRunning.'
-    : 'Записывай пробежки, планируй маршруты и соревнуйся с друзьями в MasterRunning.');
+    ? 'Race other clubs, set a meeting point on the map and sync runs from COROS. Follow the standings and finish forecast in MasterRunning.'
+    : 'Соревнуйся с другими клубами, назначай совместные пробежки на карте и загружай тренировки из COROS. Следи за зачётом и прогнозом в MasterRunning.');
 }
 
 export function setLanguage(value: Language) {

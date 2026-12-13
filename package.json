@@ -1,6 +1,6 @@
 {
   "name": "masterrunning",
-  "description": "A bilingual running app for personal training, group runs, team challenges and finish forecasts.",
+  "description": "Team running challenges with finish forecasts, map-based group runs and COROS sync. Available in English and Russian.",
   "private": true,
   "version": "0.22.0",
   "type": "module",

@@ -4,6 +4,7 @@ import {DistancePeriodBrowser} from '../DistancePeriodBrowser';
 import {distancePeriod,shiftDistancePeriod} from '../domain/distance-period';
 import {useCachedStrava,openPrivateWorkout} from '../private-strava';
 import {HomeEventTiles} from '../HomeEventTiles';
+import { ClubActions } from '../RunHighlights';
 import {OnlineRaceShortcuts} from '../OnlineRaceRoom';
 import {HomeCompetitions} from '../HomeCompetitions';
 import {HomeRaceSpotlight} from '../HomeRaceSpotlight';
@@ -111,6 +112,7 @@ export function Dashboard() {
         <h1>{tr('Обзор')}</h1>
       </header>
       {account&&<OnlineRaceShortcuts/>}
+      <ClubActions/>
       <div className="overview-grid">
         <ParticipationDeck>
           <div className="board-top">

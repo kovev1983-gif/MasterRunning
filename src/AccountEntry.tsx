@@ -1,5 +1,8 @@
 import { resumeSession } from './domain-move';
 import { LocaleSelect } from './LocaleSelect';
+import { RunHighlights } from './RunHighlights';
+import { sourceFromUrl, sourceName, type Source } from './WatchSources';
+import { Watch, X } from 'lucide-react';
 import { tr, language } from './domain/i18n.ts';
 import {AppDownload,InstallPage,ResumeInvite,insideAndroid,inviteLabel} from './InstallApp';
 import {readInvitation,rememberInvite,forgetInvite} from './domain/install';
@@ -185,6 +188,17 @@ function AuthForm({
           ? tr('Новый пароль')
           : tr('Восстановление доступа');
   const invite=readInvitation(new URL(location.href));
+  const showHighlights = !invite && (mode === 'login' || mode === 'register');
+  const [source, setSource] = useState(sourceFromUrl);
+  const form = useRef<HTMLFormElement>(null);
+  function selectSource(value: Source | null) {
+    const url = new URL(location.href);
+    if (value) url.searchParams.set('connections', value);
+    else url.searchParams.delete('connections');
+    history.replaceState(history.state, '', url);
+    setSource(value);
+    form.current?.querySelector('input')?.focus();
+  }
   useEffect(()=>{if(invite)rememberInvite(invite)},[invite?.kind,invite?.code]);
   const pick = (m: typeof mode) => {
     setMode(m);
@@ -221,12 +235,20 @@ function AuthForm({
     }
   }
   return (
-    <main className="auth-page">
-      <div className="auth-card">
-        <Logo />
-        <LocaleSelect/>
-        {(mode==='login'||mode==='register')&&<><AppDownload invite={invite}/>{insideAndroid()&&invite&&<strong>{inviteLabel[invite.kind]}</strong>}<ResumeInvite/>{invite&&<button className="text-button" onClick={()=>{forgetInvite();location.replace(new URL(document.baseURI).pathname)}}>{tr('Продолжить без приглашения')}</button>}</>}
+    <main className={showHighlights ? 'auth-page welcome-page' : 'auth-page'}>
+      <div className={showHighlights ? 'welcome-layout' : 'auth-card'}>
+        {showHighlights ? <>
+          <header className="welcome-header"><Logo/><LocaleSelect/></header>
+          <RunHighlights connect={selectSource}/>
+        </> : <><Logo/><LocaleSelect/></>}
+        <div className={showHighlights ? 'auth-card' : 'auth-fields'}>
+        {(mode==='login'||mode==='register')&&<><AppDownload invite={invite} compact={showHighlights}/>{insideAndroid()&&invite&&<strong>{inviteLabel[invite.kind]}</strong>}<ResumeInvite/>{invite&&<button className="text-button" onClick={()=>{forgetInvite();location.replace(new URL(document.baseURI).pathname)}}>{tr('Продолжить без приглашения')}</button>}</>}
         <h1>{title}</h1>
+        {showHighlights && source && <div className="pending-source" role="status">
+          <Watch size={18} aria-hidden/>
+          <span>{tr('После входа откроется импорт')} · <b>{sourceName(source)}</b></span>
+          <button type="button" aria-label={tr('Отменить выбор источника')} onClick={() => selectSource(null)}><X size={17}/></button>
+        </div>}
         {(mode === 'login' || mode === 'register') && (
           <div className="segmented" role="group" aria-label={tr('Аккаунт')}>
             {(['login', 'register'] as const).map((m) => (
@@ -243,7 +265,7 @@ function AuthForm({
             ))}
           </div>
         )}
-        <form className="form-stack" onSubmit={submit}>
+        <form className="form-stack" ref={form} onSubmit={submit}>
           {mode === 'register' && (
             <label className="field">
               <span>{tr('Имя в группе')}</span>
@@ -328,10 +350,11 @@ function AuthForm({
           </button>
         )}
         {!resetToken && (
-          <a className="auth-demo" href={new URL('?demo=1', document.baseURI).href}>
+          <a className="auth-demo" href={new URL('?demo=1&lang=' + language, document.baseURI).href}>
             {tr('Посмотреть демонстрацию')}
           </a>
         )}
+        </div>
       </div>
     </main>
   );
