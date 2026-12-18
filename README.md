@@ -9,19 +9,20 @@
 </p>
 
 <p align="center">
-  <a href="#github-activity"><img alt="GitHub repository views over the last 14 days and snapshot date" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkovev1983-gif%2FMasterRunning%2Fcodex%2Ftraffic%2Fviews.json&amp;style=flat-square&amp;logo=github&amp;logoColor=white&amp;label=Views%20%C2%B7%2014d&amp;color=236b9c&amp;cacheSeconds=3600"></a>
+  <a href="https://master-running.com/?lang=en"><img alt="Website · Open MasterRunning" src="https://img.shields.io/badge/Website-2356cf?style=flat-square&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNMTIgMmExMCAxMCAwIDEgMCAuMSAwTTIgMTJoMjBNMTIgMnEtOSAxMCAwIDIwIDktMTAgMC0yMFoiLz48L3N2Zz4%3D"></a>
   <a href="mailto:kovev1983@gmail.com?subject=MasterRunning"><img alt="Email the author of MasterRunning" src="https://img.shields.io/badge/Email%20me-3349ce?style=flat-square&amp;logo=gmail&amp;logoColor=white"></a>
+  <a href="https://yoomoney.ru/fundraise/1M4QD2RR724.261213"><img alt="Donate to MasterRunning via YooMoney" src="https://img.shields.io/badge/Donate-YooMoney-7136D5?style=flat-square"></a>
 </p>
 
 <p align="center">
+  <a href="https://github.com/kovev1983-gif/MasterRunning"><img alt="GitHub Stars · Star MasterRunning" src="https://img.shields.io/github/stars/kovev1983-gif/MasterRunning?style=flat-square&amp;label=Stars&amp;color=ad6800&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMiAxbDMuMyA2LjkgNy43IDEuMi01LjUgNS4zIDEuMyA3LjYtNi44LTMuNkw1LjIgMjJsMS4zLTcuNkwxIDkuMWw3LjctMS4yeiIvPjwvc3ZnPg%3D%3D"></a>
+  <a href="https://github.com/kovev1983-gif/MasterRunning/forks"><img alt="GitHub Forks" src="https://img.shields.io/github/forks/kovev1983-gif/MasterRunning?style=flat-square&amp;label=Forks&amp;color=097362&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNSA4djJxMCAyIDIgMmgxMHEyIDAgMi0yVjhNMTIgMTJ2NE01IDJhMyAzIDAgMSAwIC4xIDBNMTkgMmEzIDMgMCAxIDAgLjEgME0xMiAxNmEzIDMgMCAxIDAgLjEgMCIvPjwvc3ZnPg%3D%3D"></a>
+  <a href="#github-activity"><img alt="GitHub repository views over the last 14 days and snapshot date" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkovev1983-gif%2FMasterRunning%2Fcodex%2Ftraffic%2Fviews.json&amp;style=flat-square&amp;logo=github&amp;logoColor=white&amp;label=Views%20%C2%B7%2014d&amp;color=236b9c&amp;cacheSeconds=3600"></a>
   <a href="https://github.com/kovev1983-gif/MasterRunning/releases/latest"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/kovev1983-gif/MasterRunning?style=flat-square&amp;logo=github&amp;label=release&amp;color=3349ce"></a>
   <a href="https://github.com/kovev1983-gif/MasterRunning/releases"><img alt="Total MasterRunning APK downloads on GitHub" src="https://img.shields.io/github/downloads/kovev1983-gif/MasterRunning/MasterRunning.apk?style=flat-square&amp;logo=android&amp;logoColor=white&amp;label=APK%20downloads&amp;color=087762&amp;displayAssetName=false"></a>
-  <a href="#get-started"><img alt="Available in English and Russian" src="https://img.shields.io/badge/languages-EN%20%7C%20RU-225D9B?style=flat-square"></a>
-  <a href="https://yoomoney.ru/fundraise/1M4QD2RR724.261213"><img alt="Donate to MasterRunning via YooMoney in RUB" src="https://img.shields.io/badge/Donate-YooMoney%20%7C%20RUB-7136D5?style=flat-square"></a>
 </p>
 
 <p align="center">
-  <a href="https://master-running.com/?lang=en"><strong>Open MasterRunning</strong></a> ·
   <a href="https://master-running.com/?demo=1&amp;lang=en&amp;view=competitions"><strong>Try East vs West</strong></a> ·
   <a href="https://master-running.com/?demo=1&amp;lang=en&amp;view=map"><strong>Explore a group start</strong></a> ·
   <a href="https://github.com/kovev1983-gif/MasterRunning/releases/latest/download/MasterRunning.apk"><strong>Download for Android</strong></a>
@@ -33,7 +34,7 @@ With MasterRunning, you can split your club into teams or invite another club to
 
 <p align="center">
   <a href="#read-the-standings"><img src="docs/images/forecast.png" width="31%" alt="East vs West. Solid lines show each team's distance and dashed lines project the finish."></a>
-  <a href="#organize-a-group-run"><img src="docs/images/start-pin.png" width="31%" alt="A club start pinned by the river with the organizer, date, headcount and distance."></a>
+  <a href="#organize-a-group-run"><img src="docs/images/start-pin.png" width="31%" alt="A group run on the Thames in London with the organizer, date, headcount and distance."></a>
   <a href="#the-masterrunning-dashboard"><img src="docs/images/dashboard.png" width="31%" alt="The blue home dashboard puts daily distance and a team race on the same screen."></a>
 </p>
 
@@ -50,14 +51,14 @@ With MasterRunning, you can split your club into teams or invite another club to
 
 | I want to… | Where to start |
 | --- | --- |
-| Look around first | [Open the English demo](https://master-running.com/?demo=1&lang=en&view=home). It runs with sample data in your browser. No account required. |
+| Look around first | [Open the demo](https://master-running.com/?demo=1&lang=en&view=home). It runs with sample data in your browser. No account required. |
 | Save my own workouts | [Open the web app](https://master-running.com/?lang=en) on a phone or computer. Select **Sign up** and create an account, or sign in with your existing one. |
 | Install on Android | Download [MasterRunning.apk](https://github.com/kovev1983-gif/MasterRunning/releases/latest/download/MasterRunning.apk) and open the file on your phone. The [release notes](https://github.com/kovev1983-gif/MasterRunning/releases/latest) include the build number and SHA-256 checksum. |
 | Use an iPhone | Open [MasterRunning in Safari](https://master-running.com/?lang=en). Native Apple Health access requires a signed iOS build with HealthKit enabled. |
 
 **Already using Virgin42?** Your account and history are available at [master-running.com](https://master-running.com/?lang=en). Save any active run before updating. Install the Android update over your existing app. If prompted, sign in with your original account. Older invitation links remain usable during the [domain transition](docs/domain-transition.md).
 
-**Language and navigation.** Choose **English** or **Русский** on the sign-in page or in **Profile → Language**. The choice stays on that device. Use the three shortcuts on **Home** for competitions, planning a run on the map and connecting a watch. On a phone, swipe the bottom navigation to reveal more sections. The top bar has shortcuts for adding a workout, opening the group chat, viewing your calendar and changing settings.
+**Navigation.** Use the three shortcuts on **Home** for competitions, planning a run on the map and connecting a watch. On a phone, swipe the bottom navigation to reveal more sections. The top bar has shortcuts for adding a workout, opening the group chat, viewing your calendar and changing settings.
 
 ## Set up East vs West
 
@@ -187,10 +188,10 @@ Choose **Profile → Appearance** for light, dark or system mode. In **Colors an
 4. Open **Workouts**. A 5 km run in 27 minutes 30 seconds gives an average pace of **5:30/km**. Open the entry to review or edit it.
 
 <details>
-<summary><strong>See the language switch, distance wheels and saved 5K</strong></summary>
+<summary><strong>Choose a date, set your distance and check the saved 5K</strong></summary>
 
 <p align="center">
-  <img src="docs/images/profile.png" width="31%" alt="Profile with the English language button selected">
+  <img src="docs/images/new-run.png" width="31%" alt="New run with Sunday selected and a distance of 5 km">
   <img src="docs/images/new-workout.png" width="31%" alt="Distance set to 5 km and the time wheels set to 27 minutes 30 seconds">
   <img src="docs/images/workouts.png" width="31%" alt="Saved 5 km workout at 5 minutes 30 seconds per kilometre">
 </p>
@@ -217,14 +218,19 @@ Choosing **I’m going** adds a race to your personal calendar. Complete any req
 
 ## Support MasterRunning
 
-[Donate via YooMoney](https://yoomoney.ru/fundraise/1M4QD2RR724.261213) to support team challenges, group runs on the map and watch integrations. The donation form is in Russian and accepts contributions in Russian rubles (RUB).
+[Donate via YooMoney](https://yoomoney.ru/fundraise/1M4QD2RR724.261213) to support team challenges, group runs on the map and watch integrations.
 
 ## GitHub activity
 
 <p>
+  <a href="https://github.com/kovev1983-gif/MasterRunning"><img alt="GitHub Stars · Star MasterRunning" src="https://img.shields.io/github/stars/kovev1983-gif/MasterRunning?style=flat-square&amp;label=Stars&amp;color=ad6800&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMiAxbDMuMyA2LjkgNy43IDEuMi01LjUgNS4zIDEuMyA3LjYtNi44LTMuNkw1LjIgMjJsMS4zLTcuNkwxIDkuMWw3LjctMS4yeiIvPjwvc3ZnPg%3D%3D"></a>
+  <a href="https://github.com/kovev1983-gif/MasterRunning/forks"><img alt="GitHub Forks" src="https://img.shields.io/github/forks/kovev1983-gif/MasterRunning?style=flat-square&amp;label=Forks&amp;color=097362&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNSA4djJxMCAyIDIgMmgxMHEyIDAgMi0yVjhNMTIgMTJ2NE01IDJhMyAzIDAgMSAwIC4xIDBNMTkgMmEzIDMgMCAxIDAgLjEgME0xMiAxNmEzIDMgMCAxIDAgLjEgMCIvPjwvc3ZnPg%3D%3D"></a>
   <a href="https://github.com/kovev1983-gif/MasterRunning/blob/codex/traffic/views.json"><img alt="GitHub repository views over the last 14 days and snapshot date" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkovev1983-gif%2FMasterRunning%2Fcodex%2Ftraffic%2Fviews.json&amp;style=flat-square&amp;logo=github&amp;logoColor=white&amp;label=Views%20%C2%B7%2014d&amp;color=236b9c&amp;cacheSeconds=3600"></a>
+  <a href="https://master-running.com/?lang=en"><img alt="Website · Open MasterRunning" src="https://img.shields.io/badge/Website-2356cf?style=flat-square&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNMTIgMmExMCAxMCAwIDEgMCAuMSAwTTIgMTJoMjBNMTIgMnEtOSAxMCAwIDIwIDktMTAgMC0yMFoiLz48L3N2Zz4%3D"></a>
   <a href="mailto:kovev1983@gmail.com?subject=MasterRunning"><img alt="Email the author of MasterRunning" src="https://img.shields.io/badge/Email%20me-3349ce?style=flat-square&amp;logo=gmail&amp;logoColor=white"></a>
 </p>
+
+Select **Stars** to open the repository and add your star, or **Forks** to explore copies of MasterRunning on GitHub. **Website** opens the app.
 
 The **Views · 14d** badge shows [GitHub’s 14-day page view total](https://docs.github.com/en/rest/metrics/traffic#get-page-views) for this repository and the date of the snapshot. The count can decrease as older days leave the window. The daily refresh runs on the maintainer’s computer when available. Only the [aggregate count and date](https://github.com/kovev1983-gif/MasterRunning/blob/codex/traffic/views.json) are published. Maintainers can see the breakdown in [Insights → Traffic](https://github.com/kovev1983-gif/MasterRunning/graphs/traffic).
 
@@ -241,7 +247,7 @@ npm ci
 npm run dev
 ```
 
-Open the [local English demo](http://127.0.0.1:5177/?demo=1&lang=en&view=competitions) or [Russian demo](http://127.0.0.1:5177/?demo=1&lang=ru). Vite serves the interface on port `5177`. Demo changes stay in browser storage. You can explore sample dates, teams and charts without a database or provider keys.
+Open the [local demo](http://127.0.0.1:5177/?demo=1&lang=en&view=competitions). Vite serves the interface on port `5177`. Demo changes stay in browser storage. You can explore sample dates, teams and charts without a database or provider keys.
 
 ### Run with accounts
 
@@ -280,12 +286,12 @@ Android builds use JDK 21, Gradle 8.11.1, Android SDK 36 and Build Tools 36.0.0.
 
 | Target | Instructions |
 | --- | --- |
-| Android preview | Run `.\mobile\android\build.ps1 -Channel Preview`. The separate `ru.vergin42.sport.preview` package opens the embedded demo and can coexist with the installed app. |
+| Android preview | Run `.\mobile\android\build.ps1 -Channel Preview`. The preview opens the embedded demo and can run alongside the installed app. |
 | Android debug | Run `.\mobile\android\build.ps1 -Channel Debug`. With the local account server running, use `adb reverse tcp:4187 tcp:4187` for a USB-connected device. |
 | iOS | Run `npm run build`, open [the Xcode project](mobile/ios/Virgin42.xcodeproj) on macOS and configure the signing team, bundle identifier and HealthKit capability before device testing. |
 | Garmin | See the [experimental Connect IQ companion](mobile/garmin) for source and build notes. |
 
-The Android package ID `ru.vergin42.sport`, certain download paths and the `VIRGIN42_` environment prefix remain for compatibility. Production signing keys are kept outside this repository.
+The Android package ID, certain download paths and the `VIRGIN42_` environment prefix remain for compatibility. Production signing keys are kept outside this repository.
 
 </details>
 
@@ -296,11 +302,11 @@ npm test
 npm run build
 ```
 
-The test suite covers scoring, forecasts, privacy boundaries, imports, language switching, calendars and session transfer. The build checks TypeScript and writes the web bundle to `dist`.
+The test suite covers scoring, forecasts, privacy boundaries, imports, calendars and session transfer. The build checks TypeScript and writes the web bundle to `dist`.
 
 | Directory | What you’ll find |
 | --- | --- |
-| [src](src) | React interface, charts, local demo and [English translations](src/domain/en.json) |
+| [src](src) | React interface, charts, local demo and [interface copy](src/domain/en.json) |
 | [server](server) | Node.js API, database, scoring, imports and provider integrations |
 | [mobile](mobile) | Android, iOS and Garmin companion projects |
 | [qa](qa) | Browser checks using synthetic accounts |

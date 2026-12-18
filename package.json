@@ -1,6 +1,6 @@
 {
   "name": "masterrunning",
-  "description": "Team running challenges with finish forecasts, map-based group runs and COROS sync. Available in English and Russian.",
+  "description": "Team running challenges with finish forecasts, map-based group runs and COROS sync.",
   "private": true,
   "version": "0.22.0",
   "type": "module",
