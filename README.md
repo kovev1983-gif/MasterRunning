@@ -34,7 +34,7 @@ With MasterRunning, you can split your club into teams or invite another club to
 
 <p align="center">
   <a href="#read-the-standings"><img src="docs/images/forecast.png" width="31%" alt="East vs West. Solid lines show each team's distance and dashed lines project the finish."></a>
-  <a href="#organize-a-group-run"><img src="docs/images/start-pin.png" width="31%" alt="A group run on the Thames in London with the organizer, date, headcount and distance."></a>
+  <a href="#organize-a-group-run"><img src="docs/images/istanbul-start.jpg" width="31%" alt="A group run near Galata Bridge in Istanbul with the organizer, date, headcount and distance."></a>
   <a href="#the-masterrunning-dashboard"><img src="docs/images/dashboard.png" width="31%" alt="The blue home dashboard puts daily distance and a team race on the same screen."></a>
 </p>
 
@@ -117,6 +117,8 @@ On **Home**, the activity dial counts members with a qualifying run in the selec
 
 [Explore a sample map](https://master-running.com/?demo=1&lang=en&view=map) and tap the flag to open a run. Sign in to set a real start.
 
+The illustrated meetup starts near Galata Bridge in Istanbul and follows the waterfront.
+
 1. In **Groups**, join a club or select **Create group**. Use **Invite** to share its link.
 2. Tap **Plan a run** on **Home**, or open **Map** and choose **Plan a run here**. Tap a meeting point or use **Find address**, then select **Run details**.
 3. Enter a name, date, local start time and distance. A landmark, target pace and short description help people decide whether to join.
@@ -124,12 +126,16 @@ On **Home**, the activity dial counts members with a qualifying run in the selec
 5. Runners can open the start pin or the card under **Runs**, select **Join run** and coordinate in **Groups → Chat**.
 
 <p align="center">
-  <img src="docs/images/meetup-map.png" width="31%" alt="Sunday river loop on the map. Join the 7.5 km run at 6:00 per kilometre.">
-  <img src="docs/images/run-details.png" width="28%" alt="A 7.5 km group run with organizer, start time, meeting point, pace and description">
+  <img src="docs/images/istanbul-meetup.jpg" width="31%" alt="Sunday waterfront run in Istanbul. Join the 7.5 km run at 6:00 per kilometre.">
+  <img src="docs/images/istanbul-run-details.jpg" width="28%" alt="The Galata Bridge meetup with organizer, local start time, meeting point, pace and description">
   <img src="docs/images/group-chat.png" width="31%" alt="Club chat with separate topics for general messages, runs and competitions">
 </p>
 
-**Reading the map.** Select a club and choose **Planned** to see upcoming starts. Each pin shows the organizer, date, number of runners and distance. Open one to see the meeting point, pace, notes and **Join run** button. **Logged** shows visible workouts. The **Heatmap** highlights frequently used routes in yellow through red.
+**Reading the map.** Select a club and choose **Planned** to see upcoming starts. Each pin shows the organizer, date, number of runners and distance. Open one to see the meeting point, pace, notes and **Join run** button. **Logged** shows visible workouts. The **Heatmap** draws thin GPS lines, progressing from yellow for a single workout to red for ten or more along the same section.
+
+<p align="center">
+  <img src="docs/images/istanbul-heat.jpg" width="320" alt="Heatmap of sample running routes along the Bosphorus in Istanbul, with distinct yellow, orange and red lines.">
+</p>
 
 **Running in different places?** Choose **Runs → + → Virtual race**, set the distance and time window, and share the invitation. Participants can follow the group clock and each runner’s status on the virtual race board.
 
@@ -165,17 +171,18 @@ In **Watches & apps**, select **Choose FIT, GPX or TCX**, review the workout and
 
 ## The MasterRunning dashboard
 
-On the blue dashboard, **bars** show each day’s distance. **Lines** show how teams build their totals, and dashed lines continue to the projected finish. Switch either chart independently. On a phone, swipe between periods or tap a point to inspect a day. On a wide screen, the contribution list sits beside the chart.
+On the dashboard, **bars** show each day’s distance. **Lines** show how teams build their totals, and dashed lines continue to the projected finish. Switch either chart independently. On a phone, swipe between periods or tap a point to inspect a day. On a wide screen, the contribution list sits beside the chart.
 
 ![MasterRunning on a laptop with the personal chart above two teams and their top contributors](docs/images/desktop-board.png)
 
-Choose **Profile → Appearance** for light, dark or system mode. In **Colors and chat background**, pick an accent color, adjust the pattern brightness and preview the conversation before saving. These choices are personal to you.
+Choose **Profile → Appearance** for light, dark or system mode. Open **Themes and chat background** to explore eight premium palettes with matching charts, surfaces and chat patterns. Select Atlas, Porcelain, Graphite, Jade, Emerald, Blueberry, Black or Pearl. You can also choose an individual accent, adjust the pattern brightness and preview the conversation before saving. These choices are personal to you.
 
 <details>
-<summary><strong>Explore the color palette and chat patterns</strong></summary>
+<summary><strong>Explore premium themes, the color palette and chat patterns</strong></summary>
 
 <p align="center">
-  <img src="docs/images/appearance.png" width="350" alt="Accent colors and a chat preview with a subtle running icon pattern">
+  <img src="docs/images/premium-themes.jpg" width="332" alt="Eight premium themes with running charts and matching conversation colors">
+  <img src="docs/images/premium-black-home.jpg" width="320" alt="Black and gold night theme applied to the personal and team dashboards">
 </p>
 
 </details>
@@ -211,7 +218,7 @@ On **Home**, switch between **Week** and **Month**. The bar icon shows each day 
 
 <p align="center">
   <img src="docs/images/calendar.png" width="32%" alt="A month of planned and completed workouts, races and club runs">
-  <img src="docs/images/group-run.png" width="32%" alt="An upcoming 12 km Sunday long run with a sample route and four runners">
+  <img src="docs/images/istanbul-run-list.jpg" width="32%" alt="An upcoming 7.5 km waterfront run in Istanbul with two runners">
 </p>
 
 Choosing **I’m going** adds a race to your personal calendar. Complete any required registration and payment on the organizer’s site.

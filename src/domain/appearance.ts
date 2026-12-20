@@ -1,4 +1,9 @@
 import type { CSSProperties } from 'react';
+import presets from './premium-themes.json' with { type: 'json' };
+
+export const premiumThemes = presets;
+export type PremiumTheme = (typeof premiumThemes)[number];
+export const getPremiumTheme = (accent?: string) => premiumThemes.find(theme => theme.id === accent);
 export const accents = [
   ['brand', 'Фирменный'],
   ['#007958', 'Мята'],
@@ -8,6 +13,7 @@ export const accents = [
   ['#ad325f', 'Ягода'],
 ];
 export const patterns = [
+  ['theme', 'Узор темы'],
   ['run', 'Беговые мелочи'],
   ['trails', 'Тропы'],
   ['stadium', 'Стадион'],
@@ -27,10 +33,80 @@ const lum = (hex: string) =>
     .reduce((s, n, i) => s + n * [0.2126, 0.7152, 0.0722][i], 0);
 const contrast = (a: string, b: string) =>
   (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+function readable(value: string, backgrounds: string[], toward: string, ratio = 4.7) {
+  let ink = value;
+  for (let step = 1; step <= 40 && backgrounds.some(bg => contrast(ink, bg) < ratio); step++)
+    ink = mix(value, toward, step / 40);
+  return ink;
+}
+const opposite = (bg: string) => contrast(bg, '#ffffff') >= contrast(bg, '#091322') ? '#ffffff' : '#091322';
+function premiumArt(theme: PremiumTheme, color: string, opacity: number) {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" preserveAspectRatio="none">' +
+    '<path vector-effect="non-scaling-stroke" fill="none" stroke="' + color +
+    '" stroke-opacity="' + opacity + '" stroke-width="1.1" stroke-linecap="round" d="' +
+    theme.motif + '"/></svg>';
+  return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+}
+function premiumStyle(theme: PremiumTheme, dark: boolean): CSSProperties {
+  const tone = dark ? theme.night : theme.day;
+  const darkest = '#090d16', white = '#ffffff';
+  const bg = dark ? mix(tone.ground, tone.chat, 0.43) : mix(white, tone.ground, theme.id === 'premium:blackgold' ? 0.07 : 0.44);
+  const surface = dark ? mix(tone.ground, white, 0.11) : theme.id === 'premium:blackgold' ? '#fffaf0' : mix(white, tone.ground, 0.045);
+  const soft = dark ? mix(surface, tone.accent, 0.10) :
+    theme.id === 'premium:blackgold' ? mix(surface, '#e9dfcb', 0.64) : mix(surface, tone.ground, 0.56);
+  const toward = dark ? white : darkest;
+  const regular = dark ? mix(white, tone.ink, 0.44) :
+    theme.id === 'premium:pearl' ? '#422d42' : theme.id === 'premium:blackgold' ? '#1e1a13' : mix('#151e2e', tone.a, 0.45);
+  const ink = readable(regular, [bg, surface, soft], toward, 7);
+  const muted = readable(mix(ink, surface, 0.32), [bg, surface, soft], toward);
+  const accent = readable(tone.accent, [bg, surface, soft], toward, 5);
+  const accentSoft = mix(surface, accent, dark ? 0.15 : 0.09);
+  const on = opposite(accent);
+  // Keep the running charts' light labels legible over every gradient.
+  // Pearl uses the same powder and silver highlights over a plum chart surface.
+  const lightPearl = theme.id === 'premium:pearl' && !dark;
+  const heroA = readable(lightPearl ? tone.ink : tone.a, ['#eef3ff'], darkest, 6.0);
+  const heroB = readable(lightPearl ? tone.accent : tone.b, ['#eef3ff'], darkest, 5.4);
+  const highlight = readable(tone.line, [heroA, heroB, '#172021'], white, 4.6);
+  const bar = readable(mix(tone.line, white, 0.32), [heroA, heroB], white, 3.0);
+  const incoming = dark ? mix(tone.chat, white, 0.093) : theme.id === 'premium:blackgold' ? '#fffaf0' : white;
+  const incomingInk = readable(regular, [incoming], opposite(incoming), 7);
+  const outgoingInk = readable(regular, [tone.reply], opposite(tone.reply), 7);
+  const chatInk = readable(regular, [tone.chat], opposite(tone.chat), 5.2);
+  return {
+    '--bg': bg,
+    '--surface': surface,
+    '--soft': soft,
+    '--text': ink,
+    '--muted': muted,
+    '--line': mix(surface, ink, dark ? 0.23 : 0.18),
+    '--accent': accent,
+    '--on-accent': on,
+    '--accent-soft': accentSoft,
+    '--brand-color': accent,
+    '--lime': highlight,
+    '--premium-hero-start': heroA,
+    '--premium-hero-end': heroB,
+    '--premium-hero-art': premiumArt(theme, highlight, 0.065),
+    '--premium-swatch-art': premiumArt(theme, highlight, 0.16),
+    '--premium-panel-art': premiumArt(theme, ink, 0.025),
+    '--premium-chart-bar': bar,
+    '--premium-chart-control': mix(heroA, darkest, 0.28),
+    '--premium-chat-bg': tone.chat,
+    '--premium-chat-ink': chatInk,
+    '--premium-chat-art': premiumArt(theme, chatInk, 0.08),
+    '--premium-message-in': incoming,
+    '--premium-message-in-ink': incomingInk,
+    '--premium-message-out': tone.reply,
+    '--premium-message-out-ink': outgoingInk,
+  } as CSSProperties;
+}
 export function safeInk(hex: string | undefined) {
   return (hex && (/^#[a-f0-9]{6}$/i.test(hex) ? hex : old[hex])) || old.green;
 }
 export function accentStyle(accent: string | undefined, dark: boolean): CSSProperties {
+  const premium = getPremiumTheme(accent);
+  if (premium) return premiumStyle(premium, dark);
   if (!accent || !/^#[a-f0-9]{6}$/i.test(accent)) return {};
   const surface = dark ? '#1b2232' : '#ffffff',
     bg = dark ? '#101521' : '#f2f4f9',
@@ -75,6 +151,7 @@ const motifMarks: Record<string, string[]> = {
   ],
 };
 export type Look = {
+  theme?: 'light' | 'dark' | 'system';
   appAccent?: string;
   chatPattern?: boolean;
   chatMotif?: string;
@@ -83,7 +160,12 @@ export type Look = {
   chatOpacity?: number;
 };
 export function patternStyle(v: Look): CSSProperties {
-  const motif = v.chatMotif ?? 'run',
+  const preset = getPremiumTheme(v.appAccent);
+  let motif = v.chatMotif ?? 'run';
+  const dark = v.theme === 'dark' || (v.theme === 'system' && typeof matchMedia !== 'undefined' &&
+    matchMedia('(prefers-color-scheme: dark)').matches);
+  if (motif === 'theme' && !preset) motif = 'run';
+  const
     tint = v.chatTint,
     ink = safeInk(v.chatColor),
     opacity = Math.min(0.4, Math.max(0, (v.chatOpacity ?? 12) / 100));
@@ -91,10 +173,22 @@ export function patternStyle(v: Look): CSSProperties {
     backgroundColor:
       tint && /^#[a-f0-9]{6}$/i.test(tint)
         ? 'color-mix(in srgb, ' + tint + ' 26%, var(--surface))'
-        : 'var(--soft)',
+        : preset ? 'var(--premium-chat-bg)' : 'var(--soft)',
     backgroundImage: 'none',
   };
+  let patternInk = ink;
+  if (preset) {
+    const tone = dark ? preset.night : preset.day;
+    const palette = premiumStyle(preset, dark) as Record<string, string>;
+    const background = tint && /^#[a-f0-9]{6}$/i.test(tint) ? mix(palette['--surface'], tint, 0.26) : tone.chat;
+    const areaInk = readable(tone.ink, [background], opposite(background), 4.7);
+    Object.assign(style, { '--chat-area-ink': areaInk });
+    if (motif === 'theme') patternInk = areaInk;
+  }
   if (v.chatPattern === false || motif === 'plain' || !opacity) return style;
+  if (preset && motif === 'theme') {
+    return { ...style, backgroundSize: '100% 190px', backgroundImage: premiumArt(preset, patternInk, opacity) };
+  }
   if (motif === 'dots')
     return {
       ...style,

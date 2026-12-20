@@ -18,11 +18,14 @@ export function stickerId(s) {
   return s;
 }
 const hex = (s) => typeof s === 'string' && /^#[a-f0-9]{6}$/i.test(s);
+const premiumAccents = new Set(JSON.parse(
+  readFileSync(new URL('../src/domain/premium-themes.json', import.meta.url), 'utf8'),
+).map(theme => theme.id));
 export function saveAppearance(tx, owner, c) {
-  requireValue(c.accent === 'brand' || hex(c.accent), 'Проверь цвет приложения');
+  requireValue(c.accent === 'brand' || premiumAccents.has(c.accent) || hex(c.accent), 'Проверь цвет приложения');
   requireValue(c.tint === 'auto' || hex(c.tint), 'Проверь оттенок фона');
   requireValue(['green', 'blue', 'amber'].includes(c.ink) || hex(c.ink), 'Проверь цвет узора');
-  const motif = choice(c.motif, ['run', 'trails', 'stadium', 'dots', 'plain'], 'Выбери узор'),
+  const motif = choice(c.motif, ['theme', 'run', 'trails', 'stadium', 'dots', 'plain'], 'Выбери узор'),
     opacity = integer(c.opacity, 0, 40, 'Проверь насыщенность');
   requireValue(typeof c.enabled === 'boolean', 'Проверь переключатель узора');
   return tx.query(

@@ -1,24 +1,10 @@
 import {useEffect,type RefObject} from 'react';
 import L from 'leaflet';
 import type {MapActivity} from './domain/activity-map';
-import {heatCells,heatInk,maxHeatRuns,type Pixel} from './domain/heat';
+import {heatStrokes,heatInk,maxHeatRuns,type Pixel} from './domain/heat';
 
-const cellSize = 10, radius = 14, padding = 64;
-
-function heatBrush(runs: number, ratio: number) {
-  const brush=document.createElement('canvas');
-  brush.width=brush.height=Math.ceil(2*radius*ratio);
-  const ctx=brush.getContext('2d');
-  if (!ctx) return brush;
-  const {rgb,opacity}=heatInk(runs), mid=brush.width/2;
-  const fade=ctx.createRadialGradient(mid,mid,mid*.16,mid,mid,mid);
-  for (const [pos,alpha] of [[0,1],[.28,.86],[.63,.40],[1,0]]) {
-    fade.addColorStop(pos,'rgba('+rgb.join(',')+','+alpha*opacity+')');
-  }
-  ctx.fillStyle=fade;
-  ctx.fillRect(0,0,brush.width,brush.height);
-  return brush;
-}
+const cellSize = 8, padding = 64;
+const lineWidth = (runs: number) => 2.8 + .8 * (runs-1)/(maxHeatRuns-1);
 
 export function HeatLayer({map,rows}:{map:RefObject<L.Map|null>;rows:MapActivity[]}) {
   useEffect(()=>{
@@ -30,7 +16,6 @@ export function HeatLayer({map,rows}:{map:RefObject<L.Map|null>;rows:MapActivity
     const ctx=canvas.getContext('2d');
     if (!ctx) return;
     m.getPanes().overlayPane.append(canvas);
-    const brushes=new Map<number,HTMLCanvasElement>();
     let raf=0, zoom=NaN, pixelRatio=0, coverage:L.Bounds|undefined;
     let tracks:Pixel[][][]=[];
 
@@ -47,7 +32,7 @@ export function HeatLayer({map,rows}:{map:RefObject<L.Map|null>;rows:MapActivity
         }))] : []);
         coverage=undefined;
       }
-      if(pixelRatio!==ratio){brushes.clear();pixelRatio=ratio;coverage=undefined}
+      if(pixelRatio!==ratio){pixelRatio=ratio;coverage=undefined}
       // World-pixel cells stay fixed to the streets as the Leaflet pane moves.
       if(coverage?.contains(view)){
         L.DomUtil.setPosition(canvas,coverage.getTopLeft().subtract(m.getPixelOrigin()));
@@ -59,13 +44,26 @@ export function HeatLayer({map,rows}:{map:RefObject<L.Map|null>;rows:MapActivity
       canvas.width=Math.ceil(w*ratio);canvas.height=Math.ceil(h*ratio);
       ctx.setTransform(ratio,0,0,ratio,0,0);
       L.DomUtil.setPosition(canvas,origin.subtract(m.getPixelOrigin()));
-      const cells=heatCells(tracks,w,h,cellSize,[origin.x,origin.y]);
-      for(const [key,count] of [...cells].sort((a,b)=>a[1]-b[1])){
-        const band=Math.min(count,maxHeatRuns);
-        let brush=brushes.get(band);
-        if(!brush){brush=heatBrush(band,ratio);brushes.set(band,brush)}
-        const [col,row]=key.split(',').map(Number);
-        ctx.drawImage(brush,(col+.5)*cellSize-origin.x-radius,(row+.5)*cellSize-origin.y-radius,2*radius,2*radius);
+      const paths=new Map<number,Path2D>();
+      heatStrokes(tracks,w,h,cellSize,[origin.x,origin.y],(band,x0,y0,x1,y1)=>{
+        let path=paths.get(band);
+        if(!path){path=new Path2D();paths.set(band,path)}
+        path.moveTo(x0,y0);path.lineTo(x1,y1);
+      });
+      ctx.lineCap='round';
+      ctx.lineJoin='round';
+      const bands=[...paths].sort((a,b)=>a[0]-b[0]);
+      // A restrained warm edge separates the lines from road labels and buildings.
+      for(const [band,path] of bands){
+        ctx.lineWidth=lineWidth(band)+1.1;
+        ctx.strokeStyle='rgba(255,177,35,.25)';
+        ctx.stroke(path);
+      }
+      for(const [band,path] of bands){
+        const {rgb,opacity}=heatInk(band);
+        ctx.lineWidth=lineWidth(band);
+        ctx.strokeStyle='rgba('+rgb.join(',')+','+Math.max(.86,opacity)+')';
+        ctx.stroke(path);
       }
     };
     const schedule=()=>{if(!raf) raf=requestAnimationFrame(paint)};

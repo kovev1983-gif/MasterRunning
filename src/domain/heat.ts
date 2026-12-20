@@ -21,8 +21,11 @@ export function heatInk(runs: number) {
   return {rgb, opacity: lower.opacity+(upper.opacity-lower.opacity)*t};
 }
 
+type CellVisit = (key: string, x0: number, y0: number, x1: number, y1: number) => void;
+
 // Clip before walking the grid. A long segment outside the viewport must stay cheap.
-function markSegment(a: Pixel, b: Pixel, box: readonly number[], step: number, seen: Set<string>) {
+// The visit also keeps the original line inside each cell for precise rendering.
+function walkSegment(a: Pixel, b: Pixel, box: readonly number[], step: number, visit: CellVisit) {
   const [x,y] = a, [nx,ny] = b, dx = nx-x, dy = ny-y;
   if (![x,y,nx,ny].every(Number.isFinite)) return;
   let enter = 0, exit = 1;
@@ -40,13 +43,19 @@ function markSegment(a: Pixel, b: Pixel, box: readonly number[], step: number, s
   const strideX = dx ? step/Math.abs(dx) : Infinity, strideY = dy ? step/Math.abs(dy) : Infinity;
   let crossX = dx ? ((col+(sx>0?1:0))*step-x0)/dx : Infinity;
   let crossY = dy ? ((row+(sy>0?1:0))*step-y0)/dy : Infinity;
-  seen.add(col+','+row);
+  let from = enter;
+  const emit = (to: number) => {
+    const end = Math.max(from, Math.min(to, exit));
+    visit(col+','+row, x+dx*from, y+dy*from, x+dx*end, y+dy*end);
+    from = end;
+  };
   while (col !== lastCol || row !== lastRow) {
     const nextX = col === lastCol ? Infinity : crossX, nextY = row === lastRow ? Infinity : crossY;
+    emit(enter+Math.min(nextX,nextY));
     if (nextX <= nextY) { col += sx; crossX += strideX; }
     if (nextY <= nextX) { row += sy; crossY += strideY; }
-    seen.add(col+','+row);
   }
+  emit(exit);
 }
 
 export function heatCells(tracks: Pixel[][][], w: number, h: number, step=16, origin: Pixel=[0,0]) {
@@ -56,9 +65,28 @@ export function heatCells(tracks: Pixel[][][], w: number, h: number, step=16, or
   for (const track of tracks) {
     const seen = new Set<string>();
     for (const segment of track) {
-      for (let i=1;i<segment.length;i++) markSegment(segment[i-1],segment[i],box,step,seen);
+      for (let i=1;i<segment.length;i++) walkSegment(segment[i-1],segment[i],box,step,key=>seen.add(key));
     }
     for (const cell of seen) counts.set(cell,(counts.get(cell)??0)+1);
   }
   return counts;
+}
+
+// Draw the GPS geometry itself, coloured by distinct workouts in each spatial cell.
+// This gives thin, antialiased lines with the same count semantics as the heat legend.
+export function heatStrokes(
+  tracks: Pixel[][][], w: number, h: number, step: number, origin: Pixel,
+  visit: (runs: number, x0: number, y0: number, x1: number, y1: number) => void,
+) {
+  const counts = heatCells(tracks,w,h,step,origin);
+  if (!counts.size) return;
+  const [left,top] = origin;
+  const box = [left-step,top-step,left+w+step,top+h+step];
+  const draw: CellVisit = (key,x0,y0,x1,y1) => {
+    if (x0===x1 && y0===y1) return;
+    const runs = counts.get(key);
+    if (runs) visit(Math.min(runs,maxHeatRuns),x0-left,y0-top,x1-left,y1-top);
+  };
+  for (const track of tracks) for (const segment of track)
+    for (let i=1;i<segment.length;i++) walkSegment(segment[i-1],segment[i],box,step,draw);
 }

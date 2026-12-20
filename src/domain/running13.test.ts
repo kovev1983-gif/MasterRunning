@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pathLength,planDays,workload,matchSegment,voiceCues,quiet,type TimedPoint} from './run-tools.ts';
-import {heatCells,heatGradient,heatInk,heatStops,maxHeatRuns,type Pixel} from './heat.ts';
+import {heatCells,heatGradient,heatInk,heatStops,heatStrokes,maxHeatRuns,type Pixel} from './heat.ts';
 import {participations} from './participation.ts';
 import type {AppState} from './types.ts';
 import type {Race} from './race-calendar.ts';
@@ -30,6 +30,24 @@ test('heat increases from yellow to vivid red at each count and the legend uses 
  for(let n=2;n<=maxHeatRuns;n++){assert.ok(heatInk(n).rgb[1]<heatInk(n-1).rgb[1]);assert.ok(heatInk(n).opacity>heatInk(n-1).opacity)}
  assert.deepEqual(heatInk(10000),high);
  for(const stop of heatStops)assert.ok(heatGradient.includes('rgb('+heatInk(stop.runs).rgb.join(',')+')'));
+});
+test('thin heat strokes follow original GPS segments and still count distinct runs per cell',()=>{
+ const tracks:Pixel[][][]=[
+   [[[1,2],[30,20],[1,2]],[[61,29],[72,29]]],
+   [[[1,2],[16,11]]],
+ ];
+ const strokes:{runs:number;from:Pixel;to:Pixel}[]=[];
+ heatStrokes(tracks,80,50,8,[0,0],(runs,x0,y0,x1,y1)=>strokes.push({runs,from:[x0,y0],to:[x1,y1]}));
+ assert.ok(strokes.length>4);
+ assert.ok(strokes.some(s=>s.runs===2)&&strokes.some(s=>s.runs===1));
+ for(const s of strokes){
+  assert.ok(s.runs<=2);
+  assert.ok(Math.abs(s.to[0]-s.from[0])<=8.000001);
+  assert.ok(Math.abs(s.to[1]-s.from[1])<=8.000001);
+  assert.ok(s.from[0]<=30&&s.to[0]<=30||s.from[0]>=61&&s.to[0]>=61);
+ }
+ const first=strokes[0];assert.deepEqual(first.from,[1,2]);
+ assert.ok(Math.abs((first.to[1]-2)/(first.to[0]-1)-18/29)<1e-9);
 });
 test('the same diagonal covers the same world cells with dense GPS, return laps and a panned viewport',()=>{
  const sparse:Pixel[]=[[1,2],[161,79]];

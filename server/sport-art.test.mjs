@@ -171,8 +171,14 @@ test('appearance is private, survives a new snapshot, and rejects invalid colour
     ['#7944bf', 'trails', '#166f55', '#e4bf90', 25, true],
   );
   assert.equal(other.appAccent, 'brand');
+  await act(a, { ...prefs, accent: 'premium:blackgold', motif: 'theme', tint: 'auto' });
+  const themed = await snap(a);
+  assert.equal(themed.appAccent, 'premium:blackgold');
+  assert.equal(themed.chatMotif, 'theme');
+  assert.equal((await snap(b)).appAccent, 'brand');
   for (const bad of [
     { accent: 'url(evil)' },
+    { accent: 'premium:unknown' },
     { motif: 'bad' },
     { opacity: 50 },
     { tint: 'pink' },
