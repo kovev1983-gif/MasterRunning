@@ -8,7 +8,7 @@ import {sections,MainNavigation,initialSection} from './MainNavigation';
 import {AppDownload} from './InstallApp';
 import {readInvitation,forgetInvite} from './domain/install';
 import {ContestInvitation} from './ClubAccess';
-import {accentStyle} from './domain/appearance';
+import {accentStyle, getPremiumTheme} from './domain/appearance';
 import {RunList} from './RunEvents';
 import {
   Check,
@@ -287,7 +287,7 @@ export default function App({ account }: { account?: AccountConnection }) {
         toast,showImpact,
       }}
     >
-      <div style={accentStyle(state.appAccent,dark)} data-custom-accent={state.appAccent&&state.appAccent!=='brand'?'true':undefined} className={`app-shell ${page==='map'&&account?'atlas-screen':''} ${dark ? 'dark' : ''}`} data-theme={dark ? 'dark' : 'light'}>
+      <div style={accentStyle(state.appAccent,dark)} data-premium={getPremiumTheme(state.appAccent)?.id} data-custom-accent={state.appAccent&&state.appAccent!=='brand'?'true':undefined} className={`app-shell ${page==='map'&&account?'atlas-screen':''} ${dark ? 'dark' : ''}`} data-theme={dark ? 'dark' : 'light'}>
         <MainHeader metres={monthMetres} today={today} home={()=>navigate('home')} addTraining={()=>open({type:'training'})} chat={()=>{
           const joined=state.groups.filter(g=>g.memberIds.includes(SELF_ID)),group=joined.find(g=>g.id===groupId)??joined[0];
           close();if(group){setGroupId(group.id);setGroupTab('chat')}else{setGroupTab('rating');notify(tr('Вступи в группу или создай свою, чтобы открыть чат'))}navigate('groups');

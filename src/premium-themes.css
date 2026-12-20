@@ -1,0 +1,139 @@
+.premium-themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
+  gap: 8px;
+}
+.premium-theme-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  min-width: 0;
+  text-align: start;
+  padding: 4px;
+  gap: 3px;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 13px;
+  border: 1px solid var(--line);
+}
+.premium-theme-card[aria-pressed='true'] {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.premium-theme-sample {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 7px;
+  color: #fff;
+  padding: 8px;
+  min-height: 55px;
+  border-radius: 9px;
+  background-image: var(--premium-swatch-art), linear-gradient(116deg, var(--premium-hero-start), var(--premium-hero-end));
+  background-size: 100% 220%, cover;
+  background-position: center;
+}
+.premium-theme-sample > b { font-size: 16px; line-height: 1.1; white-space: nowrap; }
+.premium-theme-sample > b small { color: #eef3ff; font-size: 10px; white-space: nowrap; }
+.premium-theme-chart { display: flex; align-items: flex-end; height: 29px; gap: 2px; }
+.premium-theme-chart i { display: block; width: 4px; background: var(--premium-chart-bar); border-radius: 2px; }
+.premium-theme-chart i:last-child { background: var(--lime); }
+.premium-theme-check {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  color: #172021;
+  background: var(--lime);
+  border-radius: 50%;
+}
+.premium-theme-messages {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 5px;
+  height: 29px;
+  padding: 5px;
+  border-radius: 8px;
+  background-color: var(--premium-chat-bg);
+  background-image: var(--premium-chat-art);
+  background-size: 100% 160%;
+}
+.premium-theme-messages i { width: 44%; height: 11px; border-radius: 6px 6px 6px 2px; align-self: flex-start; background: var(--premium-message-in); }
+.premium-theme-messages i:last-child { border-radius: 6px 6px 2px 6px; background: var(--premium-message-out); align-self: flex-end; }
+.premium-theme-caption { display: grid; gap: 1px; padding: 3px 4px 4px; }
+.premium-theme-caption > b { font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.premium-theme-caption > small { color: var(--muted); font-size: 10.5px; line-height: 1.2; }
+.appearance summary .saved-theme-name { margin-inline-start: auto; color: var(--accent); font-size: 12px; }
+.appearance summary .saved-theme-name + svg { margin-left: 0; }
+.chat-style-preview[data-premium-preview] > span,
+.app-shell[data-premium] .message-bubble {
+  background: var(--premium-message-in);
+  color: var(--premium-message-in-ink);
+  border-radius: 14px 14px 14px 4px;
+}
+.chat-style-preview[data-premium-preview] > b,
+.app-shell[data-premium] .chat-own .message-bubble {
+  background: var(--premium-message-out);
+  color: var(--premium-message-out-ink);
+  border-radius: 14px 14px 4px 14px;
+}
+.app-shell[data-premium] .message-bubble :is(.message-time, .message-author, small) { color: inherit; }
+.app-shell[data-premium] :is(.chat-history, .chat-date, .chat-history > .muted) { color: var(--chat-area-ink, var(--premium-chat-ink)); }
+
+.app-shell[data-premium] {
+  background-image: var(--premium-panel-art);
+  background-size: 100% 100%;
+}
+.app-shell[data-premium] :is(.distance-board, .home-race-spotlight, .challenge-chart, .forecast-drivers,
+  .activity-overview, .race-hero, .team-race-board > .race-analytics, .start-card-head, .race-preview) {
+  background-color: var(--premium-hero-start);
+  background-image: var(--premium-hero-art), linear-gradient(116deg, var(--premium-hero-start), var(--premium-hero-end));
+  background-size: 100% 195%, cover;
+  background-position: center 42%, center;
+  border-color: color-mix(in srgb, var(--premium-hero-start) 78%, white);
+}
+.app-shell[data-premium] .chart-switch::before,
+.app-shell[data-premium] :is(.race-view-tools input, .forecast-chart-tools input, .start-card-close) {
+  background-color: var(--premium-chart-control);
+}
+.app-shell[data-premium] .board-top .segmented { background: var(--premium-chart-control); }
+.app-shell[data-premium] .chart-switch-option[aria-pressed='true'] > span { background: var(--lime); color: #172021; }
+.app-shell[data-premium] .personal-chart .day-fill[fill='#9ad6ff'] { fill: var(--premium-chart-bar); }
+.app-shell[data-premium] .personal-chart .day-fill[fill='#daf67c'] { fill: var(--lime); }
+.app-shell[data-premium] .personal-chart .day-fill[fill='#c3ef9b'] { fill: color-mix(in srgb, var(--lime) 80%, white); }
+.app-shell[data-premium] .personal-chart .plot-bar { background-color: var(--premium-chart-bar); }
+.app-shell[data-premium] .personal-chart .is-today .plot-bar { background-color: var(--lime); }
+.app-shell[data-premium] .activity-dial stop:first-child { stop-color: var(--premium-chart-bar); }
+.app-shell[data-premium] .activity-dial stop:last-child { stop-color: var(--lime); }
+.app-shell[data-premium] .activity-dial circle { fill: var(--premium-hero-start); stroke: var(--lime); }
+.app-shell[data-premium] .activity-ranking {
+  --spark: color-mix(in srgb, var(--accent) 61%, var(--surface));
+  --peak: var(--accent);
+}
+.app-shell[data-premium] :is(.map-event-preview, .start-card-content) {
+  --sc-paper: var(--surface);
+  --sc-text: var(--text);
+  --sc-muted: var(--muted);
+  --sc-tint: var(--soft);
+  --sc-line: var(--line);
+  --sc-icon: var(--accent);
+  --sc-head: var(--premium-hero-start);
+  --sc-head-end: var(--premium-hero-end);
+}
+.app-shell[data-premium] :is(.start-marker-list, .start-marker-chip) { background: var(--premium-hero-start); }
+.app-shell[data-premium] .start-marker-chip:is(:hover, :focus-visible) { background: var(--premium-chart-control); }
+.app-shell[data-premium] .start-marker-stack::after { border-top-color: var(--premium-hero-start); }
+.app-shell[data-premium] .start-marker-chip strong { color: var(--lime); }
+.app-shell[data-premium] .start-face { background: var(--accent-soft); color: var(--accent); }
+@media (max-width: 350px) {
+  .premium-themes { gap: 6px; }
+  .premium-theme-sample { padding: 6px; gap: 3px; }
+  .premium-theme-chart { gap: 1px; }
+  .premium-theme-chart i { width: 3px; }
+}
