@@ -15,7 +15,7 @@ await copyFile(apk, join(out, name));
 await writeFile(
   join(out, 'updates.json'),
   JSON.stringify(
-    { ...release, packageId: 'ru.vergin42.sport', file: name, bytes: bytes.length, sha256 },
+    { ...release, version: release.androidVersion ?? release.version, packageId: 'ru.vergin42.sport', file: name, bytes: bytes.length, sha256 },
     null,
     2,
   ) + '\n',

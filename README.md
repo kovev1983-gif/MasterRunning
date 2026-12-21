@@ -5,7 +5,7 @@
 <h1 align="center">MasterRunning</h1>
 
 <p align="center">
-  <strong>Team challenges, group runs on the map and COROS sync.</strong>
+  <strong>Team challenges, monthly leagues, group runs on the map and COROS sync.</strong>
 </p>
 
 <p align="center">
@@ -41,9 +41,11 @@ With MasterRunning, you can split your club into teams or invite another club to
 | Get the club running | What you can do |
 | --- | --- |
 | [Compete as teams](#set-up-east-vs-west) | Split a club by region or department, compare two clubs or work toward one shared goal. See who contributed, who leads and the projected finish. |
+| [Run a seasonal league](#run-a-seasonal-league) | Bring clubs together for monthly championships, division promotions and a season-by-season record. |
+| [Keep the group connected](#follow-the-club-run-feed) | Follow shared workouts, see a route preview and add run photos, emoji reactions or running stickers. |
 | [Meet on the map](#organize-a-group-run) | Pick a start by address or pin. Share the local time, planned pace and distance with your group or everyone in MasterRunning. |
 | [Bring your runs](#connect-a-watch-or-import-a-file) | Keep your COROS pairing, use Health Connect on Android, or import a FIT, GPX or TCX file. See the options for other watches and apps below. |
-| [Make it yours](#the-masterrunning-dashboard) | Switch between daily bars and cumulative lines, follow the team in lime and blue, and customize the app colors and chat background. |
+| [Make it yours](#the-masterrunning-dashboard) | Switch between daily bars and cumulative lines, and choose a premium material that carries through charts, navigation, cards, controls and chat. |
 
 [Get started](#get-started) · [Log your first run](#log-your-first-run) · [Calendars](#which-calendar-do-i-need) · [Developer setup](#run-locally)
 
@@ -106,6 +108,31 @@ West               = 183.1 km ÷ 13 × 31 ≈ 436.6 km
 ```
 
 A long run early in a challenge can change the forecast sharply. The official standings use recorded results. Pace stays at its current value, participation tops out at 100%, and a first-to-goal contest compares projected finish dates. See the [forecast calculation](src/domain/contest-forecast.ts).
+
+### Test a victory scenario
+
+Select the team you want to analyze and open **Victory scenario**. See the extra effort needed to overtake the projected leader, the daily target for the team and the share per runner. Add a hypothetical 5 km, 10 km or another preset and watch the projected result and remaining gap change. The calculator adds that effort once, leaving the official standings untouched.
+
+<p align="center"><img src="docs/images/victory-scenario.jpg" width="390" alt="A victory scenario in the Black and Gold theme showing additional kilometres and the projected gap between two teams"></p>
+
+## Run a seasonal league
+
+Open **Group challenges → Leagues → Create league** as a group administrator. Choose total kilometres or kilometres per runner, name your league, and set up to three divisions. Other group administrators can enter their team from the league directory or use an invitation link for a private league.
+
+- The first month is a qualifying season. Clubs that join during it score from their entry date.
+- Later seasons freeze rosters at the beginning of each calendar month. A runner in several competing clubs scores for the earliest enrolled club.
+- When there are enough clubs, divisions form. Unique winners and bottom-ranked teams move between adjacent divisions when the next season starts.
+- Select an earlier month to inspect its saved standings. New entrants in later seasons start the following month.
+
+<p align="center"><img src="docs/images/team-league.jpg" width="390" alt="Istanbul Running League showing its qualifying season, per-runner standings and team activity"></p>
+
+## Follow the club run feed
+
+Open **Groups → Feed**, or choose **Run feed** from the activity panel on Home. Shared workouts show distance, time, pace, a route preview and a link to the corresponding map track. Add a photo to your own shared run, and react to teammates with emojis or illustrated running stickers.
+
+The feed follows the visibility settings of each workout and the runner’s map privacy preference. Private workouts stay out of the group feed. Each reaction is saved within the selected club, and the same workout can appear in more than one club without sharing their reaction totals.
+
+<p align="center"><img src="docs/images/club-run-feed.jpg" width="390" alt="Bosphorus Runners activity feed with runner names, pace, route previews and sticker reactions"></p>
 
 ### How active is the whole club?
 
@@ -175,7 +202,7 @@ On the dashboard, **bars** show each day’s distance. **Lines** show how teams 
 
 ![MasterRunning on a laptop with the personal chart above two teams and their top contributors](docs/images/desktop-board.png)
 
-Choose **Profile → Appearance** for light, dark or system mode. Open **Themes and chat background** to explore eight premium palettes with matching charts, surfaces and chat patterns. Select Atlas, Porcelain, Graphite, Jade, Emerald, Blueberry, Black or Pearl. You can also choose an individual accent, adjust the pattern brightness and preview the conversation before saving. These choices are personal to you.
+Choose **Profile → Appearance** for light, dark or system mode. Open **Themes and chat background** to explore eight premium palettes. Atlas, Porcelain, Graphite, Jade, Emerald, Blueberry, Black and Pearl include their own material patterns, textured chart bars, coordinated line colors, progress gauges, navigation, cards and controls. You can also choose an individual accent, adjust the pattern brightness and preview the conversation before saving. These choices are personal to you.
 
 <details>
 <summary><strong>Explore premium themes, the color palette and chat patterns</strong></summary>
@@ -183,7 +210,10 @@ Choose **Profile → Appearance** for light, dark or system mode. Open **Themes 
 <p align="center">
   <img src="docs/images/premium-themes.jpg" width="332" alt="Eight premium themes with running charts and matching conversation colors">
   <img src="docs/images/premium-black-home.jpg" width="320" alt="Black and gold night theme applied to the personal and team dashboards">
+  <img src="docs/images/premium-porcelain-home.jpg" width="320" alt="Porcelain and copper day theme with textured daily bars and cumulative team results">
 </p>
+
+![Black and gold premium dashboard on a wide screen, with material finishes and coordinated team lines](docs/images/premium-desktop.jpg)
 
 </details>
 

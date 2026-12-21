@@ -3,6 +3,8 @@ import {GroupChallenges} from '../GroupChallenges';
 import {GroupOrganizations} from '../GroupOrganizations';
 import {MyContestDrafts,TeamInviteCard} from '../ContestManagement';
 import { ContestExplorer } from '../ContestExplorer';
+import { ClubFeed } from '../ClubFeed';
+import { LeaguePanel } from '../LeaguePanel';
 import {RichChat} from '../GameEmotes';
 import {useChatArt,StickerArt,GiftArt,ChatPalette,PickerButton} from '../SportArt';
 import {patternStyle} from '../ChatAppearance';
@@ -272,6 +274,7 @@ export function Groups() {
             className="group-tabs"
             options={[
               { value: 'rating', label: tr('Рейтинг') },
+              { value: 'feed', label: tr('Лента') },
               { value: 'chat', label: tr('Чат') },
               { value: 'members', label: tr('Участники') },
             ]}
@@ -346,6 +349,7 @@ export function Groups() {
               </p>
             </>
           )}
+          {groupTab === 'feed' && <ClubFeed key={group.id} group={group}/>}
           {groupTab === 'chat' && (account?<TeamChat key={group.id} gid={group.id}/>:<GroupChat key={group.id} groupId={group.id} />)}
           {groupTab === 'members' && (
             <>
@@ -569,7 +573,7 @@ export function Competitions() {
   const { state, today, open, account, contestView, setContestView } = useApp();
   const canCreate = state.groups.some(canManage);
   const {scope,status}=contestView;
-  const setScope=(scope:'intra'|'inter')=>setContestView(v=>({...v,scope}));
+  const setScope=(scope:typeof contestView.scope)=>setContestView(v=>({...v,scope,status:scope==='league'?'active':v.status}));
   const setStatus=(status:typeof contestView.status)=>setContestView(v=>({...v,status}));
   const items = state.competitions.filter(
     (c) =>
@@ -585,7 +589,7 @@ export function Competitions() {
         <div>
           <h1>{tr('Конкурсы групп')}</h1>
         </div>
-        {canCreate && (
+        {canCreate && scope!=='league' && (
           <IconButton
             label={tr('Создать соревнование')}
             className="filled"
@@ -595,7 +599,7 @@ export function Competitions() {
           </IconButton>
         )}
       </div>
-      {status!=='drafts'&&(
+      {(status!=='drafts'||scope==='league')&&(
         <Segmented
           value={scope}
           onChange={setScope}
@@ -603,9 +607,11 @@ export function Competitions() {
           options={[
             { value: 'intra', label: tr('Внутри группы') },
             { value: 'inter', label: tr('Между группами') },
+            { value: 'league', label: tr('Лиги') },
           ]}
         />
       )}
+      {scope==='league' ? <LeaguePanel/> : <>
       <div className="inline-tabs contest-status-tabs" role="group" aria-label={tr('Статус соревнований')}>
         {([['active',tr('Текущие')],['finished',tr('Итоги')],...(account?[['archived',tr('Архив')]]:[]),...(account&&canCreate?[['drafts',tr('Черновики')]]:[])] as [typeof status,string][]).map(([k,label])=><button key={k} type="button" className={status===k?'active':''} aria-pressed={status===k} onClick={()=>setStatus(k)}>{label}{k==='drafts'&&!!state.competitionDrafts?.length?' · '+state.competitionDrafts.length:''}</button>)}
       </div>
@@ -633,6 +639,7 @@ export function Competitions() {
           {tr('Показано демо-соревнование двух команд. Реальные приглашения и подтверждения администраторов появятся с сервером.')}
         </p>
       )}
+      </>}
     </div>
   );
 }

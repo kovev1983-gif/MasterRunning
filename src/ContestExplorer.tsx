@@ -9,6 +9,7 @@ import { TimeSeriesPlot, lineColors } from './TimeSeriesPlot';
 import { addDays, contestMetricLabels, dateValue, DAY_MS, displayDate, numberRu, SELF_ID, valueLabel } from './domain/analytics';
 import { demoTeamAnalytics, isTeamRace, type TeamAnalytics } from './domain/contest-board';
 import { contestForecast } from './domain/contest-forecast';
+import { VictoryScenario } from './VictoryScenario';
 import { phaseTitle } from './domain/contest-lifecycle';
 import { dailyWindow, niceCeiling } from './domain/cumulative';
 import { tr } from './domain/i18n';
@@ -146,6 +147,7 @@ function ContestReport({ c, rows }: {c: Competition; rows: Standing[]}) {
     </section>
     {ready && <>
       {hasScores && <Outcome c={c} report={report}/>}
+      {target && <VictoryScenario key={c.id+':'+target.id} c={c} report={report} teamId={target.id}/>}
       {table.length > 0 && <section className="card forecast-ranking">
         <header><h3>{completed ? tr('Итоговый рейтинг') : canProject ? tr('Рейтинг и прогноз') : tr('Текущий рейтинг')}</h3>
           <small>{teams ? tr('Выбери команду для сравнения') : tr('Выбери участника для сравнения')}</small>

@@ -3,6 +3,8 @@ import {startPair,confirmPair,finishPair,passwordSettings,changeOwnPassword,owne
 import {groupChallenges} from './challenges.mjs';
 import {groupInbox,memberPlatform} from './group-requests.mjs';
 import { activityMap, mapPhoto } from './activity-map.mjs';
+import { clubFeed, reactToRun, saveClubRunPhoto, clubRunPhoto } from './club-feed.mjs';
+import { listLeagues, leagueDetails, createLeague, changeLeagueEnrollment, finalizeLeagues } from './leagues.mjs';
 import {placeSearch} from './map-places.mjs';
 import {eventHostPhoto} from './events.mjs';
 import {onlineRace} from './online-races.mjs';
@@ -358,6 +360,17 @@ export function makeServer({
         if(get&&route.startsWith('group-access/'))return json(res,200,await groupInbox(db,owner,route.slice(13),url.searchParams));
         if(get&&route.startsWith('map-photos/')){const jpeg=await mapPhoto(db,owner,route.slice(11));res.writeHead(200,{'Content-Type':'image/jpeg','Cache-Control':'private, no-store'});return res.end(jpeg)}
         if(get&&route==='activity-map')return json(res,200,await activityMap(db,owner,url.searchParams));
+        if(get&&/^club-feed-photos\/[\w-]+\/[\w-]+$/.test(route)){
+          const [,group,run]=route.split('/'),jpeg=await clubRunPhoto(db,owner,group,run);
+          res.writeHead(200,{'Content-Type':'image/jpeg','Cache-Control':'private, no-store'});return res.end(jpeg);
+        }
+        if(post&&/^club-feed\/[\w-]+\/photo$/.test(route))return json(res,200,await saveClubRunPhoto(db,owner,route.split('/')[1],await jsonBody(req,200*1024)));
+        if(get&&route.startsWith('club-feed/'))return json(res,200,await clubFeed(db,owner,route.slice(10),url.searchParams));
+        if(post&&route.startsWith('club-feed/'))return json(res,200,await reactToRun(db,owner,route.slice(10),await jsonBody(req,1024)));
+        if(get&&route==='leagues')return json(res,200,await listLeagues(db,owner,url.searchParams));
+        if(post&&route==='leagues')return json(res,200,await createLeague(db,owner,await jsonBody(req,4096)));
+        if(get&&route.startsWith('leagues/'))return json(res,200,await leagueDetails(db,owner,route.slice(8),url.searchParams));
+        if(post&&route.startsWith('leagues/'))return json(res,200,await changeLeagueEnrollment(db,owner,route.slice(8),await jsonBody(req,2048)));
         if(get&&route==='map-places')return json(res,200,findStart(url.searchParams));
         if(post&&route==='map-places/reverse')return json(res,200,reverseStart(await jsonBody(req,256)));
         if(get&&route.startsWith('group-routes/'))return json(res,200,await groupRoutes(db,owner,route.slice(12)));
@@ -397,7 +410,7 @@ export function makeServer({
       } else {
         const mapSource=path==='build-start-addresses.py'||path==='build-start-reverse.py';
         requireValue(
-          mapSource || /^assets\/[A-Za-z0-9_.-]+\.(?:m?js|css|woff2|png)$/.test(path) || isStickerFile(path) || (path === 'favicon.svg' || path === 'favicon-winter.svg' || path === 'v42-winter.png') || ['notifications-worker.js','sources.html','release-notes.html','acceptance.html','cities.json'].includes(path),
+          mapSource || /^assets\/[A-Za-z0-9_.-]+\.(?:m?js|css|woff2|png)$/.test(path) || isStickerFile(path) || (path === 'favicon.svg' || path === 'favicon-winter.svg' || path === 'master-running-180.png' || path === 'v42-winter.png') || ['notifications-worker.js','sources.html','release-notes.html','acceptance.html','cities.json'].includes(path),
           'Страница не найдена',
           404,
         );
@@ -446,9 +459,11 @@ export function makeServer({
   http.requestTimeout = 20000;
   let syncing = false,gathering=false;
   let checkingStrava=false;
+  let checkingLeagues=false;
   const probeStrava=base.protocol==='https:'&&[primary,legacy].includes(base.origin)&&syncEnv===process.env;
   if(probeStrava)void sync.network.check();
   const timer = setInterval(async () => {
+    if(!checkingLeagues){checkingLeagues=true;void finalizeLeagues(db,contestDay()).catch(e=>console.error('MasterRunning leagues',e.code??e.name)).finally(()=>{checkingLeagues=false});}
     if(!checkingStrava){checkingStrava=true;void (async()=>{if(probeStrava)await sync.network.check();if(!sync.network.blocked())await sync.hooks.ensure()})().catch(()=>console.error('Virgin42 Strava subscription check unavailable')).finally(()=>{checkingStrava=false})}
     void db.query('DELETE FROM live_beacons WHERE expires_at<=now()').catch(()=>{});
     if(process.env.VIRGIN42_RACE_COLLECT==='1'&&!gathering){gathering=true;void collectCalendar(db).catch(e=>console.error('Virgin42 calendar',e.name)).finally(()=>{gathering=false})}

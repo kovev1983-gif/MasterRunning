@@ -57,9 +57,9 @@ export default function PersonalMap({ pickStart = false }: { pickStart?: boolean
     [tiles, setTiles] = useState(true),
     [recording, setRecording] = useState(false),
     [busy, setBusy] = useState(false);
-  const [tools,showTools]=useState(!!paceEventId),[focus,F]=useState<{key:string;date:string}|null>(()=>{try{const raw=sessionStorage.getItem('virgin42.view-route');if(!raw)return null;if(raw.startsWith('{')){const f=JSON.parse(raw);if(typeof f.key==='string'&&/^\d{4}-\d\d-\d\d$/.test(f.date))return f}const t=state.trainings.find(t=>t.id===raw||'strava-'+t.stravaRoute===raw);return t?{key:'t-'+t.id,date:t.date}:null}catch{return null}});
+  const [tools,showTools]=useState(!!paceEventId),[focus,F]=useState<{key:string;date:string;club?:string}|null>(()=>{try{const raw=sessionStorage.getItem('virgin42.view-route');if(!raw)return null;if(raw.startsWith('{')){const f=JSON.parse(raw);if(typeof f.key==='string'&&/^\d{4}-\d\d-\d\d$/.test(f.date))return f}const t=state.trainings.find(t=>t.id===raw||'strava-'+t.stravaRoute===raw);return t?{key:'t-'+t.id,date:t.date}:null}catch{return null}});
   useEffect(()=>{try{sessionStorage.removeItem('virgin42.view-route')}catch{}},[]);
-  const [mapScope,Scope]=useState(focus?'mine':state.groups.some(g=>g.id===groupId)?groupId:state.groups[0]?.id??'all');
+  const [mapScope,Scope]=useState(focus?(state.groups.some(g=>g.id===focus.club&&g.memberIds.includes(SELF_ID))?focus.club!:'mine'):state.groups.some(g=>g.id===groupId)?groupId:state.groups[0]?.id??'all');
   const [recordAudience,setRecordAudience]=useState<RunAudience>('all');
   const startFromHome = pickStart && !draft && !paceEventId && !focus;
   const [choosingStart,ChooseStart]=useState(startFromHome);

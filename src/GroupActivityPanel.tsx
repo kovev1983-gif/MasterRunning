@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Trophy, Users } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, List, Trophy, Users } from 'lucide-react';
 import { Avatar, Empty, SectionTitle } from './components';
 import { displayDate, numberRu, SELF_ID, valueLabel } from './domain/analytics';
 import { groupActivity } from './domain/group-activity';
@@ -154,7 +154,7 @@ export function GroupActivityPanel() {
           ))}
         </ol>
         <footer>
-          <span>{tr('Доля в километраже группы')}</span>
+          <button type="button" onClick={()=>{setGroupId(group.id);setGroupTab('feed');navigate('groups')}}><List size={15}/>{tr('Лента пробежек')}</button>
           <button type="button" onClick={compare}>{tr('Весь рейтинг')} ({size}) <ArrowRight size={16}/></button>
         </footer>
       </div>

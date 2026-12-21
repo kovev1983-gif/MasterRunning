@@ -2,7 +2,7 @@ import { tr } from './i18n.ts';
 import type { Competition } from './types.ts';
 import type { RankRow } from './analytics.ts';
 
-export type ContestView = {selectedId?:string; scope:'intra'|'inter'; status:'active'|'finished'|'archived'|'drafts'};
+export type ContestView = {selectedId?:string; scope:'intra'|'inter'|'league'; status:'active'|'finished'|'archived'|'drafts'};
 export function contestPhase(c:Competition,today:string): NonNullable<Competition['phase']>{
   if(c.archived) return 'archived';
   if(c.cancelled) return 'cancelled';

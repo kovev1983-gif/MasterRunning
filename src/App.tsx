@@ -68,7 +68,7 @@ export default function App({ account }: { account?: AccountConnection }) {
   const [demoState, setState] = useState(() => account?.snapshot.state ?? readStore(today));
   const state = useMemo(() => account?.snapshot.state ?? localizeDemo(demoState,today),
     [account?.snapshot.state,demoState,language,today]);
-  const [contestView,setContestView] = useState<import('./domain/contest-lifecycle').ContestView>({scope:'intra',status:'active'});
+  const [contestView,setContestView] = useState<import('./domain/contest-lifecycle').ContestView>(()=>({scope:new URLSearchParams(location.search).has('league')?'league':'intra',status:'active'}));
   const [paceEventId,setPaceEventId]=useState<string|null>(null);
   const [page, setPage] = useState<Page>(()=>initialSection(new URL(location.href)));
   const [modal, setModal] = useState<ModalState | null>(null);
@@ -91,7 +91,7 @@ export default function App({ account }: { account?: AccountConnection }) {
   }, []);
   const [groupId, setGroupId] = useState(() => (account ? (state.groups[0]?.id ?? '') : 'group-a'));
   const [rankingPeriod, setRankingPeriod] = useState<'week' | 'month'>('week');
-  const [groupTab, setGroupTab] = useState<'rating' | 'chat' | 'members'>('rating');
+  const [groupTab, setGroupTab] = useState<'rating' | 'feed' | 'chat' | 'members'>('rating');
   const [impact,showImpact]=useState<RunImpact[]>([]);
   const [toast, setToast] = useState('');
   const [storageWarning, setStorageWarning] = useState(false);
