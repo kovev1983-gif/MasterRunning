@@ -9,11 +9,8 @@ import {useApp,uid} from './store';
 import {canManage} from './GroupSettings';
 import {SELF_ID} from './domain/analytics';
 import {Avatar,Modal} from './components';
+import {imageFile} from './photo-file';
 const Geo=lazy(()=>import('./GeoMap'));
-async function imageFile(file:File){
- if(file.size>12*1024*1024||!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error(tr('Выбери JPEG, PNG или WebP до 12 МБ'));
- const im=await createImageBitmap(file);try{const canvas=document.createElement('canvas');let scale=Math.min(1,960/Math.max(im.width,im.height));for(let i=0;i<4;i++){canvas.width=Math.max(1,Math.round(im.width*scale));canvas.height=Math.max(1,Math.round(im.height*scale));const c=canvas.getContext('2d')!;c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.height);c.drawImage(im,0,0,canvas.width,canvas.height);const url=canvas.toDataURL('image/jpeg',.72);if(url.length<190000)return url;scale*=.72}throw Error(tr('Фото слишком велико'))}finally{im.close()}
-}
 function TopicEditor({g,t,close}:{g:string;t?:Topic;close:()=>void}){
  const {commit,account}=useApp(),[id]=useState(t?.id??uid('topic')),[name,N]=useState(t?.name??''),[desc,D]=useState(t?.description??''),[pin,P]=useState(t?.pinned??false),[archive,A]=useState(t?.archived??false);
  return <Modal title={t?tr('Настройки темы'):tr('Новая тема')} onClose={close}><form className="form-stack" onSubmit={async e=>{e.preventDefault();if(await commit({type:'topic.save',id,groupId:g,name,description:desc,pinned:pin,archived:archive},s=>s))close()}}><label className="field"><span>{tr('Название темы')}</span><input required maxLength={50} value={name} onChange={e=>N(e.target.value)}/></label><label className="field"><span>{tr('Описание')}</span><input maxLength={200} value={desc} onChange={e=>D(e.target.value)}/></label><label className="option-toggle"><input type="checkbox" checked={pin} onChange={e=>P(e.target.checked)}/>{tr('Закрепить')}</label>{t?.id!=='general'&&<label className="option-toggle"><input type="checkbox" checked={archive} onChange={e=>A(e.target.checked)}/>{tr('В архив')}</label>}<button className="button button-primary" disabled={account?.saving}>{tr('Сохранить тему')}</button></form></Modal>

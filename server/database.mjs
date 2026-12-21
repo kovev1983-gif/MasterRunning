@@ -38,6 +38,8 @@ const migrations = await Promise.all(
     './migrations/032-suunto-sync.sql',
     './migrations/033-team-run.sql',
     './migrations/034-online-races.sql',
+    './migrations/035-club-feed.sql',
+    './migrations/036-running-leagues.sql',
   ].map((path) => readFile(new URL(path, import.meta.url), 'utf8')),
 );
 

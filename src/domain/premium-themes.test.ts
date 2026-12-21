@@ -27,9 +27,13 @@ test('all eight themes supply legible day and night surfaces, highlighted contro
     for (const bg of ['--premium-hero-start', '--premium-hero-end']) {
       assert.ok(ratio('#eef3ff', v[bg]) >= 4.5, theme.id + ' chart labels');
       assert.ok(ratio(v['--lime'], v[bg]) >= 4.5, theme.id + ' chart highlight');
+      assert.ok(ratio(v['--chart-label'], v[bg]) >= 4.5, theme.id + ' material labels');
+      for(let i=1;i<=8;i++)assert.ok(ratio(v['--chart-series-'+i],v[bg])>=3,theme.id+' series '+i);
     }
+    assert.notEqual(v['--chart-series-1'],v['--chart-series-2']);
     assert.ok(ratio('#172021', v['--lime']) >= 4.5, theme.id + ' selected button');
     assert.match(v['--premium-hero-art'], /^url\("data:image\/svg\+xml,/);
+    assert.match(v['--premium-material-art'], /^url\("data:image\/svg\+xml,/);
   }
 });
 test('premium chat motif is optional, follows the palette and works with older appearance values', () => {

@@ -1,6 +1,7 @@
 {
-  "version": "0.22.0",
+  "version": "0.23.0",
+  "androidVersion": "0.22.0",
   "build": 36,
-  "notesEn": "Move to master-running.com. Update in place to keep your active session and local drafts on supported devices.",
-  "notes": "Переход на master-running.com. Обнови приложение поверх предыдущей версии, чтобы перенести действующий сеанс и локальные черновики на поддерживаемых устройствах."
+  "notesEn": "Full premium materials across dashboards and controls, a club run feed with photos and reactions, victory scenarios, and monthly team leagues with season history.",
+  "notes": "Фактура премиальных тем во всём приложении, лента пробежек с фото и реакциями, сценарии победы и ежемесячные командные лиги с историей сезонов."
 }

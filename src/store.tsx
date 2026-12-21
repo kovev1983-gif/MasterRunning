@@ -52,8 +52,8 @@ export interface AppContextValue {
   notify: (text: string) => void;
   groupId: string;
   setGroupId: (id: string) => void;
-  groupTab: 'rating' | 'chat' | 'members';
-  setGroupTab: (value: 'rating' | 'chat' | 'members') => void;
+  groupTab: 'rating' | 'feed' | 'chat' | 'members';
+  setGroupTab: (value: 'rating' | 'feed' | 'chat' | 'members') => void;
   rankingPeriod: 'week' | 'month';
   setRankingPeriod: (value: 'week' | 'month') => void;
   toast: string;

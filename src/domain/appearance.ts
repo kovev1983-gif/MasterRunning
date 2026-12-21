@@ -40,6 +40,16 @@ function readable(value: string, backgrounds: string[], toward: string, ratio = 
   return ink;
 }
 const opposite = (bg: string) => contrast(bg, '#ffffff') >= contrast(bg, '#091322') ? '#ffffff' : '#091322';
+const chartMaterials: Record<string, { metal: string; cool: string; warm: string; angle: string }> = {
+  'premium:atlas42': {metal:'#9ebaf0', cool:'#91e0f0', warm:'#ffd39f', angle:'132deg'},
+  'premium:porcelain': {metal:'#e9b58c', cool:'#a8d7cc', warm:'#eeb8aa', angle:'118deg'},
+  'premium:graphite': {metal:'#bfcad6', cool:'#91c5ed', warm:'#ffbe9c', angle:'145deg'},
+  'premium:jade': {metal:'#79d6c1', cool:'#9cdaf2', warm:'#f7cf9c', angle:'112deg'},
+  'premium:emerald': {metal:'#8ee2a0', cool:'#91e0d1', warm:'#ffd38b', angle:'126deg'},
+  'premium:strana': {metal:'#e5a9db', cool:'#9ebaff', warm:'#ffc5a0', angle:'142deg'},
+  'premium:blackgold': {metal:'#e9bb64', cool:'#b7d2da', warm:'#e7ab82', angle:'119deg'},
+  'premium:pearl': {metal:'#ecc0e0', cool:'#b5c6ff', warm:'#f7c8a7', angle:'109deg'},
+};
 function premiumArt(theme: PremiumTheme, color: string, opacity: number) {
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" preserveAspectRatio="none">' +
     '<path vector-effect="non-scaling-stroke" fill="none" stroke="' + color +
@@ -50,17 +60,17 @@ function premiumArt(theme: PremiumTheme, color: string, opacity: number) {
 function premiumStyle(theme: PremiumTheme, dark: boolean): CSSProperties {
   const tone = dark ? theme.night : theme.day;
   const darkest = '#090d16', white = '#ffffff';
-  const bg = dark ? mix(tone.ground, tone.chat, 0.43) : mix(white, tone.ground, theme.id === 'premium:blackgold' ? 0.07 : 0.44);
-  const surface = dark ? mix(tone.ground, white, 0.11) : theme.id === 'premium:blackgold' ? '#fffaf0' : mix(white, tone.ground, 0.045);
+  const bg = dark ? mix(tone.ground, tone.chat, 0.43) : theme.id === 'premium:blackgold' ? '#e4d7bc' : mix(white, tone.ground, 0.82);
+  const surface = dark ? mix(tone.ground, white, 0.11) : theme.id === 'premium:blackgold' ? '#fff5df' : mix(white, tone.ground, 0.24);
   const soft = dark ? mix(surface, tone.accent, 0.10) :
-    theme.id === 'premium:blackgold' ? mix(surface, '#e9dfcb', 0.64) : mix(surface, tone.ground, 0.56);
+    theme.id === 'premium:blackgold' ? mix(surface, '#e8d5b1', 0.64) : mix(surface, tone.ground, 0.56);
   const toward = dark ? white : darkest;
   const regular = dark ? mix(white, tone.ink, 0.44) :
     theme.id === 'premium:pearl' ? '#422d42' : theme.id === 'premium:blackgold' ? '#1e1a13' : mix('#151e2e', tone.a, 0.45);
   const ink = readable(regular, [bg, surface, soft], toward, 7);
   const muted = readable(mix(ink, surface, 0.32), [bg, surface, soft], toward);
   const accent = readable(tone.accent, [bg, surface, soft], toward, 5);
-  const accentSoft = mix(surface, accent, dark ? 0.15 : 0.09);
+  const accentSoft = mix(surface, accent, dark ? 0.20 : 0.13);
   const on = opposite(accent);
   // Keep the running charts' light labels legible over every gradient.
   // Pearl uses the same powder and silver highlights over a plum chart surface.
@@ -68,7 +78,15 @@ function premiumStyle(theme: PremiumTheme, dark: boolean): CSSProperties {
   const heroA = readable(lightPearl ? tone.ink : tone.a, ['#eef3ff'], darkest, 6.0);
   const heroB = readable(lightPearl ? tone.accent : tone.b, ['#eef3ff'], darkest, 5.4);
   const highlight = readable(tone.line, [heroA, heroB, '#172021'], white, 4.6);
-  const bar = readable(mix(tone.line, white, 0.32), [heroA, heroB], white, 3.0);
+  const material = chartMaterials[theme.id];
+  const bar = readable(material.metal, [heroA, heroB], white, 3.6);
+  // Alternate metals and accent colours retain series identity in both legend and plot.
+  const series = [highlight, material.cool, material.warm, bar,
+    mix(material.warm, material.cool, 0.42), mix(bar, '#ff9fc5', 0.62),
+    mix(highlight, '#ffe18e', 0.45), mix(material.cool, white, 0.48)]
+    .map(c => readable(c, [heroA, heroB], white, 3.6));
+  const chartLabel = readable(mix('#ffffff', bar, 0.18), [heroA, heroB], white);
+  const barInk = readable(accent, [surface, soft], toward, 3.5);
   const incoming = dark ? mix(tone.chat, white, 0.093) : theme.id === 'premium:blackgold' ? '#fffaf0' : white;
   const incomingInk = readable(regular, [incoming], opposite(incoming), 7);
   const outgoingInk = readable(regular, [tone.reply], opposite(tone.reply), 7);
@@ -84,14 +102,25 @@ function premiumStyle(theme: PremiumTheme, dark: boolean): CSSProperties {
     '--on-accent': on,
     '--accent-soft': accentSoft,
     '--brand-color': accent,
+    '--control-bg': mix(surface, accent, dark ? 0.12 : 0.075),
+    '--control-line': mix(surface, accent, dark ? 0.36 : 0.30),
+    '--control-wash': mix(surface, accent, dark ? 0.18 : 0.13),
+    '--control-arrow': `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" fill="none" stroke="${accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`)}")`,
     '--lime': highlight,
     '--premium-hero-start': heroA,
     '--premium-hero-end': heroB,
-    '--premium-hero-art': premiumArt(theme, highlight, 0.065),
-    '--premium-swatch-art': premiumArt(theme, highlight, 0.16),
-    '--premium-panel-art': premiumArt(theme, ink, 0.025),
+    '--premium-hero-art': premiumArt(theme, bar, 0.23),
+    '--premium-swatch-art': premiumArt(theme, highlight, 0.29),
+    '--premium-panel-art': premiumArt(theme, accent, dark ? 0.065 : 0.045),
+    '--premium-material-art': premiumArt(theme, white, 0.25),
     '--premium-chart-bar': bar,
     '--premium-chart-control': mix(heroA, darkest, 0.28),
+    '--chart-label': chartLabel,
+    '--chart-grid': mix(heroB, bar, 0.31),
+    '--chart-metal': barInk,
+    '--chart-metal-angle': material.angle,
+    '--chart-point-edge': heroA,
+    ...Object.fromEntries(series.map((c, i) => ['--chart-series-' + (i + 1), c])),
     '--premium-chat-bg': tone.chat,
     '--premium-chat-ink': chatInk,
     '--premium-chat-art': premiumArt(theme, chatInk, 0.08),
