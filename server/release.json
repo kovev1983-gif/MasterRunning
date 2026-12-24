@@ -1,7 +1,7 @@
 {
-  "version": "0.23.0",
+  "version": "0.23.1",
   "androidVersion": "0.22.0",
   "build": 36,
-  "notesEn": "Full premium materials across dashboards and controls, a club run feed with photos and reactions, victory scenarios, and monthly team leagues with season history.",
-  "notes": "Фактура премиальных тем во всём приложении, лента пробежек с фото и реакциями, сценарии победы и ежемесячные командные лиги с историей сезонов."
+  "notesEn": "Removed the donation shortcut from the application header.",
+  "notes": "Убрана кнопка пожертвований из верхней панели приложения."
 }

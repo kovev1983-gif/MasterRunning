@@ -1,20 +1,7 @@
 import { tr } from './domain/i18n.ts';
-import {CalendarDays, MessageCircle, Plus, Settings, Wallet} from 'lucide-react';
+import {CalendarDays, MessageCircle, Plus, Settings} from 'lucide-react';
 import {Logo} from './components';
-import {copyText} from './store';
-import type {MouseEvent} from 'react';
 import {displayDate, numberRu} from './domain/analytics';
-
-const supportUrl = 'https://yoomoney.ru/fundraise/1M4QD2RR724.261213';
-
-// Installed Android builds through 0.22.0 only allow a fixed set of external sites.
-async function openSupport(event: MouseEvent<HTMLAnchorElement>) {
-  const version = navigator.userAgent.match(/Virgin42\/0\.(\d+)\.(\d+)/);
-  if (!version || +version[1] > 22 || (+version[1] === 22 && +version[2] > 0)) return;
-  event.preventDefault();
-  if (await copyText(supportUrl)) window.alert(tr('Ссылка на сбор скопирована. Открой её в браузере.'));
-  else window.prompt(tr('Скопируй ссылку на сбор и открой её в браузере'), supportUrl);
-}
 
 type HeaderProps = {
   metres?: number;
@@ -48,10 +35,6 @@ export default function MainHeader({metres, today, home, addTraining, chat, chat
         : <a {...chatProps} href="/?view=groups&action=chat"><MessageCircle aria-hidden="true" size={20}/></a>}
       {calendar ? <button type="button" {...calendarProps} onClick={calendar}><CalendarDays aria-hidden="true" size={19}/></button>
         : <a {...calendarProps} href="/?view=calendar"><CalendarDays aria-hidden="true" size={19}/></a>}
-      <a className="toolbar-action toolbar-support" href={supportUrl} target="_blank" rel="noopener noreferrer"
-        title={tr('Поддержать проект · ЮMoney · ₽')} aria-label={tr('Поддержать проект · ЮMoney · ₽')} onClick={openSupport}>
-        <Wallet size={19} aria-hidden="true" />
-      </a>
       {settings ? <button className="fixed-settings" type="button" onClick={settings} aria-label={tr('Настройки')}>{gear}</button>
         : <a href="/?view=profile" className="fixed-settings" aria-label={tr('Настройки')}>{gear}</a>}
     </div>
