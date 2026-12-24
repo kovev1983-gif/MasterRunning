@@ -20,8 +20,8 @@ android {
         minSdk 26
         targetSdk 36
         manifestPlaceholders = [v42Launcher: winter ? '@mipmap/winter_launcher' : '@mipmap/mr_launcher']
-        versionCode 36
-        versionName '0.22.0'
+        versionCode 37
+        versionName '0.23.2'
     }
     buildFeatures { buildConfig true }
     buildTypes {

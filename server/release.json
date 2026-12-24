@@ -1,7 +1,7 @@
 {
-  "version": "0.23.1",
-  "androidVersion": "0.22.0",
-  "build": 36,
-  "notesEn": "Removed the donation shortcut from the application header.",
-  "notes": "Убрана кнопка пожертвований из верхней панели приложения."
+  "version": "0.23.2",
+  "androidVersion": "0.23.2",
+  "build": 37,
+  "notesEn": "Android update with the refreshed interface, including removal of the donation shortcut.",
+  "notes": "Обновление Android с актуальным интерфейсом. Кнопка пожертвований убрана из приложения."
 }
