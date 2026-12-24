@@ -7,6 +7,7 @@
       content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
     />
     <meta name="theme-color" content="#12204C" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta
       name="description"
       content="Соревнуйся с другими клубами, назначай совместные пробежки на карте и загружай тренировки из COROS. Следи за зачётом и прогнозом в MasterRunning."
@@ -23,10 +24,53 @@
     <meta property="og:image:alt" content="MasterRunning — дистанция за неделю и командный зачёт на демонстрационных данных" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="./v42-winter.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="./master-running-180.png" sizes="180x180" />
     <title>MasterRunning · Командные соревнования и совместные пробежки</title>
+    <style>
+      .mr-startup-screen {
+        box-sizing: border-box; width: 100%; height: 100%; min-height: 100%;
+        display: grid; align-content: center; justify-items: center; gap: 14px;
+        padding: 32px 20px; text-align: center;
+        background: radial-gradient(ellipse at 62% 32%, #303e99, #12204c 75%);
+        color: #fff; font-family: 'Segoe UI', Arial, sans-serif;
+      }
+      #mr-boot { position: fixed; inset: 0; z-index: 10000; }
+      .mr-startup-mark { display: block; flex: none; overflow: visible; }
+      .mr-startup-mark path { animation: mr-loading-stroke .65s ease-in-out -.325s infinite alternate; }
+      .mr-startup-mark path:nth-child(2) { animation-direction: alternate-reverse; }
+      @keyframes mr-loading-stroke { from { transform: translate(-.55px,3.8px); } to { transform: translate(.55px,-3.8px); } }
+      .mr-startup-screen strong { font-size: 28px; font-weight: 700; letter-spacing: -.5px; }
+      .mr-startup-status { display: grid; justify-items: center; gap: 8px; color: #e0e7ff; }
+      .mr-startup-status p { font-size: 16px; line-height: 1.45; margin: 0; }
+      .mr-startup-status small { font-size: 13px; color: #bacaf4; }
+      .mr-startup-screen button {
+        appearance: none; min-height: 44px; border: 1px solid #8f9cdd; border-radius: 14px;
+        background: #3448c7; color: #fff; font: 600 15px 'Segoe UI', Arial, sans-serif;
+        padding: 12px 25px; cursor: pointer;
+      }
+      .mr-startup-screen [hidden] { display: none; }
+      .mr-startup-screen[aria-busy="false"] .mr-startup-mark path { animation: none; }
+      @media (prefers-reduced-motion: reduce) { .mr-startup-mark path { animation: none; } }
+    </style>
+    <script src="/assets/mr-startup-v1.js" defer></script>
   </head>
   <body>
+    <div id="mr-boot" class="mr-startup-screen" aria-busy="true">
+      <svg class="mr-startup-mark" width="100" height="100" viewBox="0 0 24 24" aria-hidden="true">
+        <g transform="matrix(.666666667 0 0 .666666667 -18 -11)">
+          <path fill="#FF8C65" d="M45 21.3 41.1 48H32.4L34 37Z" />
+          <path fill="#FF6D4F" d="M51.5 21.3 47.6 48H42.5L45.3 30Z" />
+          <path fill="#E75247" d="M58 21.3 54.1 48H49L51.8 30Z" />
+        </g>
+      </svg>
+      <strong>MasterRunning</strong>
+      <div class="mr-startup-status" role="status" aria-live="polite">
+        <p id="mr-boot-message">Открываем MasterRunning…</p>
+        <small id="mr-boot-attempt"></small>
+      </div>
+      <button id="mr-boot-retry" type="button" hidden>Повторить</button>
+    </div>
+    <noscript><style>#mr-boot{display:none}</style></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
