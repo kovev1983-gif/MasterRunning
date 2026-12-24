@@ -14,6 +14,8 @@ import {DeviceLogin} from './AccountSecurity';
 import { ReleasePrompt } from './ReleasePrompt';
 import { api, ApiError, connectionMessage, forViewer } from './account';
 import type { AccountChange, AccountSnapshot } from './account';
+import { StartupScreen } from './StartupScreen';
+import { retryStartup } from './domain/startup-retry';
 
 const GuestAtlas=lazy(()=>import('./PublicMap'));
 export default function Entry() {
@@ -31,6 +33,7 @@ export default function Entry() {
 function Connected() {
   const [snapshot, setSnapshot] = useState<AccountSnapshot | null>(null);
   const [ready, setReady] = useState(false);
+  const [startupAttempt, setStartupAttempt] = useState(1);
   const [offline, setOffline] = useState(false);
   const [saving, setSaving] = useState(false);
   const [resetToken, setResetToken] = useState(() =>
@@ -39,51 +42,80 @@ function Connected() {
   const sequence = useRef(0),
     locked = useRef(false),
     retries = useRef(new Map<string, string>());
-  const refresh = useCallback(async () => {
-    if (locked.current) return;
-    const step = ++sequence.current;
-    try {
-      const result = await api<AccountSnapshot | null>('auth/session');
-      if (step === sequence.current) {
-        if (await resumeSession(!!result)) {
-          ++sequence.current;
-          return;
-        }
-        if (step !== sequence.current) return;
-        setSnapshot(result ? forViewer(result) : null);
-        setOffline(false);
-      }
-    } catch (e) {
-      if (step === sequence.current) {
-        if (e instanceof ApiError && e.status === 401) {
-          setSnapshot(null);
-          setOffline(false);
-        } else setOffline(true);
-      }
-    } finally {
-      if (step === sequence.current) setReady(true);
-    }
+  const resolvedSession = useRef(false);
+  const activeRefresh = useRef<{ controller: AbortController; promise: Promise<void> } | null>(null);
+  const cancelRefresh = useCallback(() => {
+    ++sequence.current;
+    activeRefresh.current?.controller.abort();
+    activeRefresh.current = null;
   }, []);
+  const refresh = useCallback((): Promise<void> => {
+    if (locked.current) return Promise.resolve();
+    // Focus and the background timer can fire while a slow request is in flight.
+    // Share that request so its result is not discarded by a newer poll.
+    if (activeRefresh.current) return activeRefresh.current.promise;
+    const step = ++sequence.current;
+    const controller = new AbortController();
+    const startup = !resolvedSession.current;
+    if (startup) setReady(false);
+    const task = (async () => {
+      const request = (timeoutMs?: number) => api<AccountSnapshot | null>('auth/session', undefined, { signal: controller.signal, timeoutMs });
+      try {
+        const result = startup
+          ? await retryStartup(request, controller.signal, setStartupAttempt)
+          : await request();
+        if (step === sequence.current) {
+          if (await resumeSession(!!result, controller.signal)) {
+            ++sequence.current;
+            return;
+          }
+          if (step !== sequence.current) return;
+          resolvedSession.current = true;
+          setSnapshot(result ? forViewer(result) : null);
+          setOffline(false);
+        }
+      } catch (e) {
+        if (step === sequence.current) {
+          if (e instanceof ApiError && e.status === 401) {
+            resolvedSession.current = true;
+            setSnapshot(null);
+            setOffline(false);
+          } else setOffline(true);
+        }
+      } finally {
+        if (step === sequence.current) setReady(true);
+        if (activeRefresh.current?.controller === controller) activeRefresh.current = null;
+      }
+    })();
+    activeRefresh.current = { controller, promise: task };
+    return task;
+  }, []);
+  const refreshAfterAuth = useCallback(() => {
+    cancelRefresh();
+    return refresh();
+  }, [cancelRefresh, refresh]);
   useEffect(() => {
     void refresh();
     const onFocus = () => {
       if (!document.hidden) void refresh();
     };
     window.addEventListener('focus', onFocus);
+    window.addEventListener('online', onFocus);
     document.addEventListener('visibilitychange', onFocus);
     const timer = setInterval(onFocus, 15000);
     return () => {
-      ++sequence.current;
+      cancelRefresh();
       clearInterval(timer);
       window.removeEventListener('focus', onFocus);
+      window.removeEventListener('online', onFocus);
       document.removeEventListener('visibilitychange', onFocus);
     };
-  }, [refresh]);
+  }, [cancelRefresh, refresh]);
   async function change(command: AccountChange) {
     if (locked.current) throw new ApiError(409, tr('Дождись сохранения предыдущего изменения'));
     locked.current = true;
     setSaving(true);
-    ++sequence.current;
+    cancelRefresh();
     const key = JSON.stringify(command);
     const creating =
       ((command.type === 'training.save' || command.type === 'goal.save') &&
@@ -116,7 +148,7 @@ function Connected() {
   async function logout() {
     if (locked.current) throw new ApiError(409, tr('Дождись окончания сохранения'));
     locked.current = true;
-    ++sequence.current;
+    cancelRefresh();
     try {
       if('serviceWorker' in navigator){try{const r=await navigator.serviceWorker.getRegistration(),sub=await r?.pushManager?.getSubscription();if(sub){try{await api('push',{endpoint:sub.endpoint,remove:true})}finally{await sub.unsubscribe()}}}catch{/* A missing push service must not keep the user signed in. */}}
       await api('auth/logout', {});
@@ -131,28 +163,27 @@ function Connected() {
     history.replaceState(null, '', location.pathname + location.search);
     setResetToken(null);
     setSnapshot(null);
-    void refresh();
+    void refreshAfterAuth();
   };
   if (resetToken)
-    return <AuthForm onLogin={refresh} resetToken={resetToken} finishReset={doneReset} />;
+    return <AuthForm onLogin={refreshAfterAuth} resetToken={resetToken} finishReset={doneReset} />;
   if(ready&&!snapshot&&/^\/map\/?$/.test(location.pathname))return <Suspense fallback={<p>{tr('Открываем карту…')}</p>}><GuestAtlas/></Suspense>;
-  if (!ready || (offline && !snapshot))
+  if (!ready) return <StartupScreen attempt={startupAttempt}/>;
+  if (offline && !snapshot)
     return (
       <div className="auth-page">
         <div className="auth-card">
           <Logo />
         <LocaleSelect/>
           <AppDownload invite={readInvitation(new URL(location.href))}/>
-          <h1>{ready ? tr('Сервер недоступен') : tr('Открываем MasterRunning…')}</h1>
-          {ready && (
-            <button className="button button-primary" onClick={refresh}>
-              {tr('Повторить')}
-            </button>
-          )}
+          <h1>{tr('Сервер недоступен')}</h1>
+          <button className="button button-primary" onClick={refresh}>
+            {tr('Повторить')}
+          </button>
         </div>
       </div>
     );
-  if (!snapshot) return <AuthForm onLogin={refresh} />;
+  if (!snapshot) return <AuthForm onLogin={refreshAfterAuth} />;
   return (
     <App
       key={snapshot.viewer.id}

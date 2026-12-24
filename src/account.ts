@@ -129,13 +129,16 @@ export class ApiError extends Error {
     this.status = status;
   }
 }
-export async function api<T>(path: string, body?: unknown): Promise<T> {
+export async function api<T>(path: string, body?: unknown, options: { signal?: AbortSignal; timeoutMs?: number } = {}): Promise<T> {
   const endpoint = new URL(
     document.querySelector<HTMLMetaElement>('meta[name="virgin42-api"]')?.content ?? 'api/',
     document.baseURI,
   );
   const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(),path==='sync/coros/pull'?70000:30000);
+  const abort = () => controller.abort();
+  if (options.signal?.aborted) abort();
+  else options.signal?.addEventListener('abort', abort, { once: true });
+  const timeout = window.setTimeout(abort,options.timeoutMs ?? (path==='sync/coros/pull'?70000:30000));
   try {
     const send = () =>
       fetch(new URL(path, endpoint), {
@@ -165,6 +168,7 @@ export async function api<T>(path: string, body?: unknown): Promise<T> {
     return (await response.json()) as T;
   } finally {
     window.clearTimeout(timeout);
+    options.signal?.removeEventListener('abort', abort);
   }
 }
 // The approved UI uses a viewer-relative ID. Stored and transmitted account IDs stay distinct.

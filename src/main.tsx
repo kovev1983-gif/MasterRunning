@@ -1,6 +1,6 @@
 import './android-compat';
 import { redirectOldBrowser } from './domain-move';
-import React, { useSyncExternalStore } from 'react';
+import React, { useLayoutEffect, useSyncExternalStore } from 'react';
 import { getLanguage, subscribeLanguage, tr } from './domain/i18n';
 import {WinterFavicon} from './WinterBrand';
 import './native-run';
@@ -34,6 +34,10 @@ const Stickers=React.lazy(()=>import('./StickerGallery'));
 
 function LocalizedApp() {
   useSyncExternalStore(subscribeLanguage, getLanguage, getLanguage);
+  useLayoutEffect(() => {
+    document.getElementById('mr-boot')?.remove();
+    window.dispatchEvent(new Event('mr:boot-ready'));
+  }, []);
   return (
   <React.StrictMode><WinterFavicon/>
     {new URL(location.href).searchParams.has('watch')?<React.Suspense fallback={<p>{tr('Открываем геопозицию…')}</p>}><BeaconViewer/></React.Suspense>:/^\/stickers\/?$/.test(location.pathname)?<React.Suspense fallback={<p>{tr('Открываем стикеры…')}</p>}><Stickers/></React.Suspense>:<App/>}

@@ -1,7 +1,7 @@
 {
-  "version": "0.23.2",
-  "androidVersion": "0.23.2",
-  "build": 37,
-  "notesEn": "Android update with the refreshed interface, including removal of the donation shortcut.",
-  "notes": "Обновление Android с актуальным интерфейсом. Кнопка пожертвований убрана из приложения."
+  "version": "0.23.3",
+  "androidVersion": "0.23.3",
+  "build": 38,
+  "notesEn": "Faster, more reliable mobile startup with the animated brand mark and automatic connection retries.",
+  "notes": "Улучшена загрузка на телефоне. Фирменная анимация из трёх полос и автоматические повторные попытки подключения."
 }

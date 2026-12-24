@@ -3,9 +3,13 @@ package ru.vergin42.sport;
 import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowInsets;
@@ -22,6 +26,7 @@ import android.webkit.GeolocationPermissions;
 import android.Manifest;
 import android.content.pm.PackageManager;
 import android.widget.Button;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.io.ByteArrayInputStream;
@@ -37,6 +42,13 @@ public final class MainActivity extends Activity {
     private static final long DNS_FALLBACK_END = 1797724800000L; // 2026-12-20T00:00Z
     private LinearLayout root;
     private WebView web;
+    private final Handler startupHandler = new Handler(Looper.getMainLooper());
+    private static final long[] STARTUP_TIMEOUTS = {25000,35000,50000,65000};
+    private static final long[] STARTUP_DELAYS = {1200,3000,6000};
+    private int startupAttempt = 1;
+    private boolean startupFailed;
+    private LinearLayout startupOverlay;
+    private TextView startupStatus, startupCounter;
     private static final boolean PREVIEW = "preview".equals(BuildConfig.BUILD_TYPE);
     private boolean demo;
     private final WorkoutFiles workouts = new WorkoutFiles();
@@ -66,7 +78,7 @@ public final class MainActivity extends Activity {
         updates=new AppUpdates(this);
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(Color.rgb(23,29,48));
+        root.setBackgroundColor(Color.rgb(18,32,76));
         if (Build.VERSION.SDK_INT >= 30) {
             getWindow().setDecorFitsSystemWindows(false);
             root.setOnApplyWindowInsetsListener((v,insets) -> {
@@ -115,6 +127,8 @@ public final class MainActivity extends Activity {
         if(runVoiceEnabled&&runVoiceReady&&hasWindowFocus()&&v.startsWith("say ")&&v.length()<=240&&android.os.SystemClock.elapsedRealtime()-lastRunVoice>650){lastRunVoice=android.os.SystemClock.elapsedRealtime();runTts.speak(v.substring(4),android.speech.tts.TextToSpeech.QUEUE_FLUSH,null,"v42-run");}
     }
     private void clear() {
+        startupHandler.removeCallbacksAndMessages(null);
+        startupOverlay=null;startupStatus=null;startupCounter=null;
         track.close();
         runVoiceEnabled=false;if(runTts!=null)runTts.stop();
         if(gpsCallback!=null){gpsCallback.invoke(gpsOrigin,false,false);gpsCallback=null;}
@@ -125,12 +139,67 @@ public final class MainActivity extends Activity {
     private Button action(String label, Runnable run){
         Button b=new Button(this);b.setText(label);b.setAllCaps(false);b.setOnClickListener(v->run.run());return b;
     }
+    private int dp(float value){return Math.round(value*getResources().getDisplayMetrics().density);}
+    private TextView startupText(String value,int size,int color,boolean bold){
+        TextView text=new TextView(this);text.setText(value);text.setTextSize(size);text.setTextColor(color);text.setGravity(Gravity.CENTER);
+        if(bold)text.setTypeface(Typeface.DEFAULT,Typeface.BOLD);
+        return text;
+    }
+    private LinearLayout startupPanel(boolean animated){
+        LinearLayout panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);panel.setGravity(Gravity.CENTER);panel.setPadding(dp(20),dp(30),dp(20),dp(30));
+        panel.setBackground(new GradientDrawable(GradientDrawable.Orientation.TR_BL,new int[]{Color.rgb(48,62,153),Color.rgb(18,32,76)}));
+        panel.addView(new StartupMark(this,animated),new LinearLayout.LayoutParams(dp(100),dp(100)));
+        TextView name=startupText("MasterRunning",28,Color.WHITE,true);LinearLayout.LayoutParams nameParams=new LinearLayout.LayoutParams(-1,-2);nameParams.topMargin=dp(14);panel.addView(name,nameParams);
+        return panel;
+    }
+    private void showStartup(FrameLayout frame){
+        startupOverlay=startupPanel(true);
+        startupStatus=startupText(MasterLanguage.text("Открываем MasterRunning…", "Opening MasterRunning…"),16,Color.rgb(224,231,255),false);
+        startupStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        LinearLayout.LayoutParams statusParams=new LinearLayout.LayoutParams(-1,-2);statusParams.topMargin=dp(16);startupOverlay.addView(startupStatus,statusParams);
+        startupCounter=startupText("",13,Color.rgb(186,202,244),false);LinearLayout.LayoutParams counterParams=new LinearLayout.LayoutParams(-1,-2);counterParams.topMargin=dp(8);startupOverlay.addView(startupCounter,counterParams);
+        frame.addView(startupOverlay,new FrameLayout.LayoutParams(-1,-1));
+        updateStartup(startupAttempt);
+    }
+    private void updateStartup(int attempt){
+        if(startupStatus==null||startupCounter==null)return;
+        startupStatus.setText(attempt>1?MasterLanguage.text("Повторяем подключение…", "Reconnecting…"):MasterLanguage.text("Открываем MasterRunning…", "Opening MasterRunning…"));
+        startupCounter.setText(MasterLanguage.text("Попытка", "Attempt")+" "+attempt+" / "+STARTUP_TIMEOUTS.length);
+    }
+    private void hideStartup(){
+        startupHandler.removeCallbacksAndMessages(null);
+        if(startupOverlay!=null && startupOverlay.getParent() instanceof FrameLayout)((FrameLayout)startupOverlay.getParent()).removeView(startupOverlay);
+        startupOverlay=null;startupStatus=null;startupCounter=null;
+    }
+    private void failStartup(WebView view, boolean retryable, boolean useLegacy){
+        if(view!=web||startupFailed||startupOverlay==null)return;
+        startupFailed=true;
+        startupHandler.removeCallbacksAndMessages(null);
+        view.post(()->{
+            if(view!=web||isFinishing()||isDestroyed())return;
+            view.stopLoading();
+            if(!retryable||startupAttempt>=STARTUP_TIMEOUTS.length){connectionScreen();return;}
+            if(useLegacy)service=Uri.parse("https://vergin42.ru/");
+            final int next=startupAttempt+1;
+            updateStartup(next);
+            startupHandler.postDelayed(()->{
+                if(view==web&&!isFinishing()&&!isDestroyed()){startupAttempt=next;loadAttempt(false);}
+            },STARTUP_DELAYS[startupAttempt-1]);
+        });
+    }
     private void load(boolean useDemo) {
+        startupAttempt=1;
+        loadAttempt(useDemo);
+    }
+    private void loadAttempt(boolean useDemo) {
         clear(); demo=useDemo;
+        startupFailed=false;
         if(demo && !PREVIEW)root.addView(action(MasterLanguage.text("К аккаунту MasterRunning", "Go to MasterRunning account"),()->load(false)));
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
         web=new WebView(this);
-        root.addView(web,new LinearLayout.LayoutParams(-1,0,1));
+        FrameLayout frame=new FrameLayout(this);root.addView(frame,new LinearLayout.LayoutParams(-1,0,1));
+        frame.addView(web,new FrameLayout.LayoutParams(-1,-1));
+        if(!demo)showStartup(frame);
         WebSettings settings=web.getSettings();
         settings.setJavaScriptEnabled(true);settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);settings.setAllowContentAccess(false);
@@ -160,10 +229,10 @@ public final class MainActivity extends Activity {
             private boolean committed;
             @Override public void onPageCommitVisible(WebView view, String url) {
                 // Don't wait for all map, image or font requests to finish.
-                if (trustedPage(view)) { committed = true; healthVisible(); }
+                if (!startupFailed && trustedPage(view)) { committed = true; hideStartup(); healthVisible(); }
             }
             @Override public void onPageFinished(WebView view, String url) {
-                if (trustedPage(view)){workouts.signal(view);track.attach(view,service);view.evaluateJavascript("window.virgin42NativeVoice=true;window.masterRunningLanguage=true;document.documentElement.lang",this::syncLanguage);healthVisible(); }
+                if (!startupFailed && trustedPage(view)){workouts.signal(view);track.attach(view,service);view.evaluateJavascript("window.virgin42NativeVoice=true;window.masterRunningLanguage=true;document.documentElement.lang",this::syncLanguage);healthVisible(); }
             }
             private void syncLanguage(String value) {
                 if (!trustedPage(web)) return;
@@ -217,30 +286,30 @@ public final class MainActivity extends Activity {
                 if (!request.isForMainFrame() || view != web || demo) return;
                 int code = error.getErrorCode();
                 boolean networkError = code == ERROR_HOST_LOOKUP || code == ERROR_CONNECT
-                    || code == ERROR_TIMEOUT || code == ERROR_FAILED_SSL_HANDSHAKE || code == ERROR_IO;
+                    || code == ERROR_TIMEOUT || code == ERROR_FAILED_SSL_HANDSHAKE || code == ERROR_IO || code == ERROR_UNKNOWN;
                 boolean useLegacy = networkError && !committed && startup.equals(request.getUrl().toString())
                     && "https://master-running.com/".equals(service.toString())
                     && System.currentTimeMillis() < DNS_FALLBACK_END;
-                view.post(() -> {
-                    if (view != web) return;
-                    if (useLegacy) {
-                        service = Uri.parse("https://vergin42.ru/");
-                        load(false);
-                    } else connectionScreen();
-                });
+                if (!committed) failStartup(view,networkError,useLegacy);
+                else view.post(()->{if(view==web)connectionScreen();});
             }
             @Override public void onReceivedHttpError(WebView view,WebResourceRequest request,WebResourceResponse response){
-                if(request.isForMainFrame() && response.getStatusCode()>=400 && view==web && !demo)view.post(()->{if(view==web)connectionScreen();});
+                int status=response.getStatusCode();
+                if(!request.isForMainFrame()||status<400||view!=web||demo)return;
+                if(!committed)failStartup(view,status==408||status==429||status>=500,false);
+                else view.post(()->{if(view==web)connectionScreen();});
             }
         });
+        if(!demo){WebView opening=web;startupHandler.postDelayed(()->failStartup(opening,true,false),STARTUP_TIMEOUTS[startupAttempt-1]);}
         web.loadUrl(startup);
     }
     private WebResourceResponse unavailable(){return new WebResourceResponse("text/plain","UTF-8",404,"Not Found",Collections.emptyMap(),new ByteArrayInputStream(new byte[0]));}
     private void connectionScreen(){
-        clear();LinearLayout panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);panel.setGravity(Gravity.CENTER);panel.setPadding(28,24,28,24);panel.setBackgroundColor(Color.WHITE);root.addView(panel,new LinearLayout.LayoutParams(-1,-1));
-        TextView title=new TextView(this);title.setText(MasterLanguage.text("Сервер MasterRunning недоступен", "MasterRunning server unavailable"));title.setTextSize(21);title.setTextColor(Color.rgb(23,29,48));panel.addView(title);
-        if(BuildConfig.DEBUG){TextView hint=new TextView(this);hint.setText(MasterLanguage.text("Тестовая сборка подключается к серверу на компьютере через USB или эмулятор.", "The test build connects to a server on your computer via USB or an emulator."));hint.setGravity(Gravity.CENTER);panel.addView(hint);}
-        panel.addView(action(MasterLanguage.text("Повторить подключение", "Retry connection"),()->{service=Uri.parse(BuildConfig.APP_URL);load(false);}));
+        clear();LinearLayout panel=startupPanel(false);root.addView(panel,new LinearLayout.LayoutParams(-1,-1));
+        TextView title=startupText(MasterLanguage.text("Не удалось подключиться", "Couldn’t connect"),18,Color.rgb(224,231,255),true);LinearLayout.LayoutParams titleParams=new LinearLayout.LayoutParams(-1,-2);titleParams.topMargin=dp(16);panel.addView(title,titleParams);
+        TextView hint=startupText(BuildConfig.DEBUG?MasterLanguage.text("Проверь локальное соединение по USB.", "Check the local USB connection."):MasterLanguage.text("Проверь интернет и повтори попытку.", "Check your internet connection and try again."),14,Color.rgb(186,202,244),false);
+        LinearLayout.LayoutParams hintParams=new LinearLayout.LayoutParams(-1,-2);hintParams.topMargin=dp(8);panel.addView(hint,hintParams);
+        panel.addView(action(MasterLanguage.text("Повторить подключение", "Retry connection"),()->{service=Uri.parse(BuildConfig.APP_URL);load(false); }));
         panel.addView(action(MasterLanguage.text("Открыть демонстрацию", "Open demo"),()->load(true)));
     }
     @Override public void onBackPressed(){
@@ -256,7 +325,7 @@ public final class MainActivity extends Activity {
         super.onNewIntent(intent);
         if (PREVIEW) return;
         setIntent(intent);
-        String target=invite(intent);if(target!=null){if(demo||web==null)load(false);else web.loadUrl(target);return;}
+        String target=invite(intent);if(target!=null){if(demo||web==null||startupOverlay!=null)load(false);else web.loadUrl(target);return;}
         workouts.receive(intent);
         if (workouts.pending() == null) return;
         if (trustedPage(web)) workouts.signal(web);
@@ -278,7 +347,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);out.putBoolean("demo",demo);out.putString("sharedFit",workouts.pending());}
     @Override protected void onPause(){super.onPause();CookieManager.getInstance().flush();}
-    @Override protected void onResume(){super.onResume();if(updates!=null&&!demo)updates.check(false);healthVisible();}
+    @Override protected void onResume(){super.onResume();if(updates!=null&&!demo)updates.check(false);if(web==null&&!demo&&startupFailed){service=Uri.parse(BuildConfig.APP_URL);load(false);}healthVisible();}
     @Override protected void onStop(){super.onStop();if(broadcast!=null)broadcast.close();}
     @Override protected void onDestroy(){phoneHealth.close();if(garmin!=null)garmin.close();if(broadcast!=null)broadcast.close();clear();if(runTts!=null){runTts.shutdown();runTts=null;}if(updates!=null)updates.close();super.onDestroy();}
 }

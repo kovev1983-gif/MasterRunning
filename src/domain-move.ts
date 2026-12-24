@@ -65,7 +65,7 @@ if (location.origin === newOrigin && url.searchParams.has('mrReturn')) {
   history.replaceState(null, '', back);
 }
 
-export async function resumeSession(signedIn: boolean) {
+export async function resumeSession(signedIn: boolean, signal?: AbortSignal) {
   if (!active || location.origin !== newOrigin) return false;
   try {
     if (signedIn) {
@@ -81,8 +81,8 @@ export async function resumeSession(signedIn: boolean) {
       return false;
     sessionStorage.setItem(checked, '1');
     sessionStorage.setItem(destination, location.href);
-    const { hop } = await api<{ hop: string | null }>('auth/move/start', {});
-    if (hop && /^[A-Za-z0-9_-]{43}$/.test(hop)) {
+    const { hop } = await api<{ hop: string | null }>('auth/move/start', {}, { signal });
+    if (!signal?.aborted && hop && /^[A-Za-z0-9_-]{43}$/.test(hop)) {
       location.replace(oldOrigin + '/api/auth/move/check?k=' + hop);
       return true;
     }
