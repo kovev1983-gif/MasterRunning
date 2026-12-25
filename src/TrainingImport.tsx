@@ -171,7 +171,7 @@ export function TrainingImport({initialPhone}: {initialPhone?: PhoneSource}) {
           void read(file);
         }}
       />
-      {!runs.length && !receipt && provider!=='suunto' && (
+      {!runs.length && !receipt && provider!=='suunto' && provider!=='apple-health' && (
         <button
           className="button button-secondary"
           type="button"

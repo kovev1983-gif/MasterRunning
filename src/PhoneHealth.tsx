@@ -5,6 +5,7 @@ import { useApp } from './store';
 import { checkRelease } from './ReleasePrompt';
 import { apkPath } from './domain/install';
 import { CloudSource } from './CloudSources';
+import { AppleWatchSync } from './AppleWatchSync';
 
 export const phoneSources = {
   'health-connect': 'Health Connect',
@@ -73,13 +74,14 @@ function usePhone() {
 export function PhoneShortcut() {
   const {open} = useApp();
   const {device,state,link} = usePhone();
-  const source = device?.source ?? (installed ? 'health-connect' : undefined);
+  const appleBrowser = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const source = device?.source ?? (installed ? 'health-connect' : appleBrowser ? 'apple-health' : undefined);
   if (!source) return null;
   const name = phoneSources[source];
   const details = () => open({type:'import',phoneSource:source});
   const ready = device ? device.available : canStartEarly;
   const manage = state?.connected || state?.busy || device?.available === false;
-  const label = device?.available === false ? name+tr(' · Варианты подключения')
+  const label = source === 'apple-health' && !device ? tr('Подключить Apple Watch') : device?.available === false ? name+tr(' · Варианты подключения')
     : manage ? name + (state?.connected ? state.needsAccess ? tr(' · Проверить доступ') : tr(' · Подключено') : '') : tr('Подключить ')+name;
   const icon = source === 'health-connect' ? <Activity size={18}/> : <HeartPulse size={18}/>;
   if (ready && !manage) return (
@@ -111,6 +113,8 @@ export function PhoneHealth({ source, nonce, openCoros }: { source: PhoneSource;
       void refresh?.();
     }
   }, [state,owner,refresh]);
+
+  if (!android && !available) return <AppleWatchSync/>;
 
   const last = !!state?.updatedAt && new Date(state.updatedAt).toLocaleString(locale, {
     day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'
