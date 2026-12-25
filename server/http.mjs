@@ -147,8 +147,11 @@ export function makeServer({
       if(get&&path==='.well-known/assetlinks.json')return json(res,200,[{relation:['delegate_permission/common.handle_all_urls'],target:{namespace:'android_app',package_name:'ru.vergin42.sport',sha256_cert_fingerprints:['46:7E:0C:B9:A6:20:0F:17:08:6D:D7:B9:65:C3:3E:93:1F:A4:E2:D6:5C:BA:64:7E:20:1E:4D:71:E3:AE:79:58']}}]);
       if (path.startsWith('api/')) {
         const route = path.slice(4);
-        if(post && route==='apple-watch/import') {
-          const access=await appleWatchGuard(db,req.headers.authorization);
+        const watchImport = 'apple-watch/import';
+        if (route === watchImport || route.startsWith(watchImport + '/')) {
+          requireValue(post, 'Страница не найдена', 404);
+          const authorization = route === watchImport ? req.headers.authorization : 'Bearer ' + route.slice(watchImport.length + 1);
+          const access=await appleWatchGuard(db,authorization);
           requireValue(!appleUploads.has(access.owner) && appleUploads.size<3,'Повтори отправку позже',429);
           appleUploads.add(access.owner);
           try {
@@ -321,7 +324,10 @@ export function makeServer({
           return json(res, 200, null);
         requireValue(owner, 'Войди в свой аккаунт', 401);
         if (get && route === 'apple-watch') return json(res,200,await appleWatchStatus(db,owner));
-        if (post && route === 'apple-watch') return json(res,200,await appleWatchManage(db,owner,(await jsonBody(req,1024)).action));
+        if (post && route === 'apple-watch') {
+          const result = await appleWatchManage(db,owner,(await jsonBody(req,1024)).action);
+          return json(res,200,result.token ? { ...result, connectionUrl: new URL(`api/${watchImport}/${result.token}`,base).href } : result);
+        }
         if(get&&route==='auth/password/settings')return json(res,200,await passwordSettings(db,owner,claims.sid));
         if(get&&route==='auth/owner/accounts')return json(res,200,await ownerPanel(db,owner,url.searchParams,deliverMail));
         if(post&&route==='notifications/android'){await jsonBody(req);return json(res,200,await enrollAndroid(db,owner,claims.sid))}

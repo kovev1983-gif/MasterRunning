@@ -67,7 +67,7 @@ function guideText(source: Source) {
     case 'health-connect':
       return tr('На Android разреши приложению часов записывать тренировки в Health Connect, а установленному MasterRunning — читать их. Оба приложения должны быть в одном профиле.');
     case 'apple-health':
-      return tr('Подключи Apple Watch через бесплатное приложение Health Data Export на iPhone. После настройки тренировки автоматически попадут в MasterRunning.');
+      return tr('Подключи Apple Watch на iPhone по личной ссылке. После бесплатной настройки пробежки будут поступать в MasterRunning автоматически.');
     case 'strava':
       return tr('При доступном подключении Strava дистанцию и маршрут видишь только ты. Эти данные не участвуют в командном зачёте.');
     case 'suunto':

@@ -263,10 +263,13 @@
 .apple-watch-steps p { margin: 0; }
 .apple-watch-steps p strong { color: var(--accent); }
 .apple-watch-steps small { color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
+.apple-watch-copy { display: grid; gap: 8px; min-width: 0; }
 .apple-watch-field { display: grid; gap: 5px; font-size: 13px; font-weight: 600; min-width: 0; }
-.apple-watch-field > div { display: grid; grid-template-columns: minmax(0,1fr) 44px; gap: 6px; }
 .apple-watch-field input { min-width: 0; width: 100%; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 12px; padding: 10px; font-size: 16px; }
-.apple-watch-field .button { padding: 0; min-height: 44px; display: grid; place-items: center; }
+.apple-watch-legacy { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.apple-watch-legacy summary { color: var(--accent); cursor: pointer; font-weight: 650; padding: 6px 0; }
+.apple-watch-legacy p { margin: 6px 0; }
+.apple-watch-legacy a { color: var(--accent); }
 @media (max-width: 360px) {
   .source-grid .phone-source { font-size: 12px; padding-inline: 3px; }
   .source-grid .phone-source svg { display: none; }

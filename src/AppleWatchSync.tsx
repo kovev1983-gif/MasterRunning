@@ -4,38 +4,38 @@ import { api, connectionMessage } from './account';
 import { tr, locale } from './domain/i18n';
 import { useApp } from './store';
 
-type WatchStatus = { linked: boolean; receivedAt: string | null; syncedAt: string | null; error: 'format' | null; token?: string };
-const exportApp = 'https://apps.apple.com/ru/app/health-data-export/id6758620223';
+type WatchStatus = { linked: boolean; receivedAt: string | null; syncedAt: string | null; error: 'format' | null; connectionUrl?: string };
+const exportApp = 'https://apps.apple.com/app/actually-free-health-data/id6847408042';
+const legacyExportApp = 'https://apps.apple.com/app/health-data-export/id6758620223';
 
-function CopyField({ label, value }: { label: string; value: string }) {
+function CopyConnection({ value }: { value: string }) {
   const [copied, setCopied] = useState(false);
+  const [manual, setManual] = useState(false);
   const field = useRef<HTMLInputElement>(null);
-  useEffect(() => setCopied(false), [value]);
-  return <label className="apple-watch-field">
-    <span>{label}</span>
-    <div>
-      <input ref={field} value={value} readOnly onFocus={event => event.target.select()} aria-label={label}/>
-      <button type="button" className="button button-secondary" aria-label={copied ? tr('Скопировано') : tr('Копировать')}
-        onClick={async () => {
-          try { await navigator.clipboard.writeText(value); setCopied(true); }
-          catch { field.current?.focus(); field.current?.select(); }
-        }}>{copied ? <Check size={19}/> : <Copy size={19}/>}</button>
-    </div>
-  </label>;
+  useEffect(() => { setCopied(false); setManual(false); }, [value]);
+  useEffect(() => { if (manual) { field.current?.focus(); field.current?.select(); } }, [manual]);
+  return <div className="apple-watch-copy">
+    <button type="button" className="button button-primary" onClick={async () => {
+      try { await navigator.clipboard.writeText(value); setCopied(true); setManual(false); }
+      catch { setManual(true); }
+    }}>{copied ? <Check size={18}/> : <Copy size={18}/>}{tr(copied ? 'Ссылка скопирована' : 'Скопировать ссылку подключения')}</button>
+    {manual && <label className="apple-watch-field">
+      <span>{tr('Выдели и скопируй личную ссылку')}</span>
+      <input ref={field} value={value} readOnly autoComplete="off" spellCheck={false} onFocus={event => event.target.select()}/>
+    </label>}
+  </div>;
 }
 
 export function AppleWatchSync() {
   const { account } = useApp();
   const owner = account?.snapshot.viewer.id;
   const [status, setStatus] = useState<WatchStatus>();
-  const [secret, setSecret] = useState('');
+  const [connectionUrl, setConnectionUrl] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const revision = useRef(0), changing = useRef(false);
   const lastSync = useRef<string | null | undefined>(undefined);
   const refreshAccount = account?.refresh;
-  const endpoint = new URL('api/apple-watch/import', location.hostname === 'vergin42.ru' ? 'https://master-running.com/' : document.baseURI).href;
-
   const refreshStatus = useCallback(async () => {
     if (!owner || changing.current) return;
     const step = revision.current;
@@ -50,7 +50,7 @@ export function AppleWatchSync() {
   }, [owner, refreshAccount]);
 
   useEffect(() => {
-    setStatus(undefined); setSecret(''); lastSync.current = undefined;
+    setStatus(undefined); setConnectionUrl(''); lastSync.current = undefined;
     void refreshStatus();
     const visible = () => { if (!document.hidden) void refreshStatus(); };
     const timer = window.setInterval(visible, 8000);
@@ -66,7 +66,7 @@ export function AppleWatchSync() {
     try {
       const result = await api<WatchStatus>('apple-watch', { action });
       if (step !== revision.current) return;
-      setStatus(result); setSecret(result.token ?? ''); lastSync.current = result.syncedAt;
+      setStatus(result); setConnectionUrl(result.connectionUrl ?? ''); lastSync.current = result.syncedAt;
     } catch (cause) { if (step === revision.current) setError(connectionMessage(cause)); }
     finally { changing.current = false; setBusy(false); }
   }
@@ -75,8 +75,7 @@ export function AppleWatchSync() {
   const label = status?.error ? tr('Проверь формат выгрузки') : status?.syncedAt ? tr('Подключено') : status?.receivedAt ? tr('Связь проверена') : status?.linked ? tr('Ожидание iPhone') : tr('Автосинхронизация');
   return <section className="provider-detail phone-health apple-watch-sync" aria-label="Apple Watch">
     <div className="provider-status"><h3><HeartPulse size={20}/> Apple Watch</h3><small>{label}</small></div>
-    <p>{tr('Бесплатная автоматическая синхронизация через Health Data Export на iPhone с iOS 17 или новее. Пробежки передаются прямо из «Здоровья» в твой аккаунт MasterRunning.')}</p>
-    <a className="button button-secondary" href={exportApp} target="_blank" rel="noopener noreferrer"><ArrowUpRight size={17}/>{tr('Установить Health Data Export')}</a>
+    <p>{tr('Бесплатная синхронизация Apple Watch на iPhone с iOS 17 или новее. Настрой один раз, и новые пробежки будут поступать из «Здоровья» автоматически.')}</p>
     {!owner && <p>{tr('Войди в свой аккаунт, чтобы подключить Apple Watch.')}</p>}
     {owner && !status && !error && <p role="status">{tr('Проверяем подключение…')}</p>}
     {owner && status && !status.linked && <button className="button button-primary" type="button" disabled={busy} onClick={() => void manage('connect')}>
@@ -87,21 +86,32 @@ export function AppleWatchSync() {
         <strong>{label}</strong>
         {status.receivedAt && <span>{tr('Последнее сообщение · ')}{stamp(status.receivedAt)}</span>}
         {status.syncedAt && <span>{tr('Последняя синхронизация · ')}{stamp(status.syncedAt)}</span>}
-        {status.error && <span>{tr('iPhone связался с сервером. Проверь выбор тренировок в Health Data Export и формат JSON.')}</span>}
-        {!status.receivedAt && <span>{tr('Настрой отправку на iPhone, затем нажми проверку связи.')}</span>}
+        {status.error && <span>{tr('iPhone связался с сервером. Проверь выбор тренировок в приложении для синхронизации.')}</span>}
+        {!status.receivedAt && <span>{tr('Выполни три шага ниже, затем проверь подключение.')}</span>}
+        {status.receivedAt && !status.syncedAt && !status.error && <span>{tr('Связь работает. Сохрани подключение на iPhone, чтобы получать пробежки.')}</span>}
       </div>
-      <div className="apple-watch-steps">
-        <p><strong>1.</strong> {tr('Открой Health Data Export → Автоматизация → добавь HTTPS Webhook.')}</p>
-        <CopyField label={tr('Адрес сервера')} value={endpoint}/>
-        {secret ? <>
-          <CopyField label={tr('Bearer Token · личный ключ')} value={secret}/>
-          <small>{tr('Ключ показывается один раз. Вставь его в поле Bearer Token в приложении Health Data Export.')}</small>
-        </> : <button type="button" className="button button-secondary" disabled={busy} onClick={() => void manage('connect')}>{tr('Создать новый ключ подключения')}</button>}
-        <p><strong>2.</strong> {tr('Выбери только Workouts / Тренировки, формат JSON, маршруты GPS и период отправки каждый час.')}</p>
-        <p><strong>3.</strong> {tr('Разреши чтение тренировок и маршрутов в «Здоровье». Сохрани автоматизацию и проверь соединение.')}</p>
-        <small>{tr('iOS выбирает фактическое время фоновой отправки. В журнал сохраняются только беговые тренировки, GPS-маршруты сначала видишь ты.')}</small>
-      </div>
+      {!status.syncedAt && <div className="apple-watch-steps">
+        <p><strong>1.</strong> {tr('Скопируй свою личную ссылку.')}</p>
+        {connectionUrl ? <CopyConnection value={connectionUrl}/> : <>
+          <button type="button" className="button button-secondary" disabled={busy} onClick={() => void manage('connect')}>{tr('Создать новую ссылку подключения')}</button>
+          <small>{tr('Новая ссылка отключит предыдущую.')}</small>
+        </>}
+        <small>{tr('Показываем ссылку один раз. Она предназначена только для твоего телефона.')}</small>
+        <p><strong>2.</strong> {tr('Установи Actually Free Health Data. Оставь включённым только Workouts (тренировки), включи Include GPS routes и нажми Allow Health access.')}</p>
+        <a className="button button-secondary" href={exportApp} target="_blank" rel="noopener noreferrer"><ArrowUpRight size={17}/>{tr('Бесплатно в App Store')}</a>
+        <p><strong>3.</strong> {tr('В новом приложении открой Destinations → Webhook. Вставь ссылку в поле URL, нажми Send test и Save.')}</p>
+        <small>{tr('Новые тренировки будут отправляться в фоне. Время отправки выбирает iPhone, GPS-маршруты сначала видишь ты.')}</small>
+        <details className="apple-watch-legacy">
+          <summary>{tr('У меня уже есть Health Data Export')}</summary>
+          <p>{tr('В Health Data Export добавь отправку на сайт (Automations → HTTPS Webhook). Вставь эту же ссылку в поле URL, оставь Bearer Token пустым, выбери тренировки, JSON, маршруты и отправку каждый час.')}</p>
+          <a href={legacyExportApp} target="_blank" rel="noopener noreferrer">Health Data Export <ArrowUpRight size={13}/></a>
+        </details>
+      </div>}
       <button className="button button-secondary" type="button" disabled={busy} onClick={() => void refreshStatus()}><RefreshCw size={17}/>{tr('Проверить подключение')}</button>
+      {status.syncedAt && <details className="apple-watch-legacy"><summary>{tr('Настроить подключение заново')}</summary>
+        <p>{tr('Новая ссылка отключит предыдущую.')}</p>
+        <button type="button" className="button button-secondary" disabled={busy} onClick={() => void manage('connect')}>{tr('Создать новую ссылку подключения')}</button>
+      </details>}
       <button className="text-button" type="button" disabled={busy} onClick={() => void manage('disconnect')}>{tr('Отключить Apple Watch')}</button>
     </>}
     {error && <p role="alert" className="form-error">{error} {owner && <button type="button" className="text-button" onClick={() => void refreshStatus()}>{tr('Повторить')}</button>}</p>}

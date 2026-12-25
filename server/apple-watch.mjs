@@ -147,15 +147,19 @@ function workoutRoute(record) {
   return { route: shortTrack(points), distance };
 }
 
-function normalizeWorkout(raw) {
+function normalizeWorkout(raw, documentedExport) {
   const record = workoutRecord(raw);
   if (!object(record)) return { invalid: true };
   const type = sport(record);
-  if (type !== 'running') return type === 'other' ? { other: true } : { invalid: true };
+  if (type !== 'running') {
+    // The Actually Free Health Data schema always uses the type field for the sport name.
+    const other = type === 'other' || documentedExport && typeof record.type === 'string' && record.type.trim();
+    return other ? { other: true } : { invalid: true };
+  }
   const start = time(first(record, startFields));
   const end = time(first(record, endFields));
   const duration = positive([number(first(record, ['durationSec','durationSeconds','activeDurationSeconds','elapsedSeconds','duration_seconds','duration_sec','movingTime'])),
-    number(record.durationMinutes) * 60,
+    number(first(record, ['durationMinutes','durationMin'])) * 60,
     measure(first(record, ['duration','activeDuration','elapsedTime']), first(record, ['durationUnit','durationUnits']) ?? 's', durationUnits), end - start]);
   const { route, distance: gps } = workoutRoute(record);
   const distance = positive([number(first(record, ['distanceM','distanceMeters','totalDistanceMeters','distance_meters','distance_m'])),
@@ -192,13 +196,15 @@ function diagnostic(input, workouts) {
 }
 
 export function normalizeAppleExport(input) {
+  if (object(input) && testMessage(input)) return { test: true, runs: [], skipped: 0, invalid: 0 };
   const workouts = workoutList(input);
-  if (!workouts) return testMessage(input) ? { test: true, runs: [], skipped: 0, invalid: 0 } : { unknown: true, shape: diagnostic(input) };
+  if (!workouts) return { unknown: true, shape: diagnostic(input) };
   requireValue(workouts.length <= 500, 'Выбери меньший период синхронизации', 413);
+  const documentedExport = input.schema === 'open-health-export/v1';
   const runs = [];
   let skipped = 0, invalid = 0;
   for (const raw of workouts) {
-    const result = normalizeWorkout(raw);
+    const result = normalizeWorkout(raw, documentedExport);
     if (result.run) runs.push(result.run);
     else if (result.invalid) invalid++;
     else skipped++;
