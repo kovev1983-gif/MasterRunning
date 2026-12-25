@@ -2,7 +2,7 @@
   "name": "masterrunning",
   "description": "Team running challenges with finish forecasts, map-based group runs and COROS sync.",
   "private": true,
-  "version": "0.23.3",
+  "version": "0.23.4",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5177 --strictPort",

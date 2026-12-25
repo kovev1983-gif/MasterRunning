@@ -44,6 +44,7 @@ import { accessSeconds, accessTokens } from './access.mjs';
 import { isIP } from 'node:net';
 import { digest, HttpError, requireValue } from './validation.mjs';
 import { makeConnections } from './connections.mjs';
+import { appleWatchGuard, appleWatchManage, appleWatchStatus, receiveAppleWatch } from './apple-watch.mjs';
 const release = JSON.parse(await readFile(new URL('./release.json', import.meta.url), 'utf8'));
 
 async function jsonBytes(req, limit) {
@@ -129,6 +130,7 @@ export function makeServer({
   const refreshCookie = (secret, age = sessionSeconds) =>
     cookie('virgin42_session', secret, 'api/auth/', age);
   const attempts = new Map();
+  const appleUploads = new Set();
   const http = createServer(async (req, res) => {
     try {
       res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -145,6 +147,19 @@ export function makeServer({
       if(get&&path==='.well-known/assetlinks.json')return json(res,200,[{relation:['delegate_permission/common.handle_all_urls'],target:{namespace:'android_app',package_name:'ru.vergin42.sport',sha256_cert_fingerprints:['46:7E:0C:B9:A6:20:0F:17:08:6D:D7:B9:65:C3:3E:93:1F:A4:E2:D6:5C:BA:64:7E:20:1E:4D:71:E3:AE:79:58']}}]);
       if (path.startsWith('api/')) {
         const route = path.slice(4);
+        if(post && route==='apple-watch/import') {
+          const access=await appleWatchGuard(db,req.headers.authorization);
+          requireValue(!appleUploads.has(access.owner) && appleUploads.size<3,'Повтори отправку позже',429);
+          appleUploads.add(access.owner);
+          try {
+            let body;
+            try { body=JSON.parse((await jsonBytes(req,8*1024*1024)).toString('utf8')); }
+            catch(error) { if(error instanceof HttpError)throw error; throw new HttpError(400,'Проверь данные запроса'); }
+            requireValue(body && typeof body==='object','Проверь данные запроса');
+            const result=await receiveAppleWatch(db,access,body);
+            return json(res,result.status,result.body);
+          } finally { appleUploads.delete(access.owner); }
+        }
         if(get&&route==='races')return json(res,200,await calendarFeed(db));
         if(get&&route==='sync/strava/availability')return json(res,200,{availability:sync.availability()});
         if(get&&route==='sync/suunto/availability')return json(res,200,{availability:sync.suuntoAvailability()});
@@ -305,6 +320,8 @@ export function makeServer({
         )
           return json(res, 200, null);
         requireValue(owner, 'Войди в свой аккаунт', 401);
+        if (get && route === 'apple-watch') return json(res,200,await appleWatchStatus(db,owner));
+        if (post && route === 'apple-watch') return json(res,200,await appleWatchManage(db,owner,(await jsonBody(req,1024)).action));
         if(get&&route==='auth/password/settings')return json(res,200,await passwordSettings(db,owner,claims.sid));
         if(get&&route==='auth/owner/accounts')return json(res,200,await ownerPanel(db,owner,url.searchParams,deliverMail));
         if(post&&route==='notifications/android'){await jsonBody(req);return json(res,200,await enrollAndroid(db,owner,claims.sid))}

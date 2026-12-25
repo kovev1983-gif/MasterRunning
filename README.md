@@ -56,7 +56,7 @@ With MasterRunning, you can split your club into teams or invite another club to
 | Look around first | [Open the demo](https://master-running.com/?demo=1&lang=en&view=home). It runs with sample data in your browser. No account required. |
 | Save my own workouts | [Open the web app](https://master-running.com/?lang=en) on a phone or computer. Select **Sign up** and create an account, or sign in with your existing one. |
 | Install on Android | Download [MasterRunning.apk](https://github.com/kovev1983-gif/MasterRunning/releases/latest/download/MasterRunning.apk) and open the file on your phone. The [release notes](https://github.com/kovev1983-gif/MasterRunning/releases/latest) include the build number and SHA-256 checksum. |
-| Use an iPhone | Open [MasterRunning in Safari](https://master-running.com/?lang=en). Native Apple Health access requires a signed iOS build with HealthKit enabled. |
+| Use an iPhone | Open [MasterRunning in Safari](https://master-running.com/?lang=en) and add it to the Home Screen. To connect Apple Watch, use the Apple Watch setup in **Profile → Watches and apps**. |
 
 **Already using Virgin42?** Your account and history are available at [master-running.com](https://master-running.com/?lang=en). Save any active run before updating. Install the Android update over your existing app. If prompted, sign in with your original account. Older invitation links remain usable during the [domain transition](docs/domain-transition.md).
 
@@ -188,13 +188,21 @@ The source picker lists the ways to bring in a run. Availability depends on the 
 | Source | How to bring in a workout |
 | --- | --- |
 | Health Connect | On Android, allow your watch app to write workouts and the installed MasterRunning app to read them in the same phone profile. Android may ask separately for a route. |
-| Apple Health | Use a signed iPhone build with HealthKit enabled. In Safari, use file import. |
+| Apple Watch / Apple Health | On iOS 17 or later, install [Health Data Export](https://apps.apple.com/app/health-data-export/id6758620223) and create an HTTPS webhook using the personal connection key in MasterRunning. The iPhone controls actual background delivery timing. Native HealthKit source is also included. |
 | Suunto and Polar | Export FIT from Suunto or a supported workout file from Polar Flow. Account sync requires a configured provider connection. |
 | Strava | Import a supported export. Where account sync is enabled, synced Strava distance and routes stay private and do not count toward team scores. |
 | Huawei Health and Amazfit | Export a recorded workout from Huawei Health or Zepp where supported. A Strava connection depends on provider availability in your region. |
 | Garmin and other watches | Export a timed FIT, GPX or TCX file from the watch app. |
 
 In **Watches & apps**, select **Choose FIT, GPX or TCX**, review the workout and tap **Save to log**. An untimed GPX track can be viewed as a route. Saving it as a workout requires timing information.
+
+### Apple Watch automatic delivery (preview)
+
+1. On your iPhone, sign in to MasterRunning and select **Profile → Watches and apps → Apple Watch → Connect Apple Watch**.
+2. Install Health Data Export, allow it to read workouts and routes in Apple Health, and create an HTTPS webhook automation. Copy the server address and personal Bearer Token from MasterRunning. Select JSON, workouts, available GPS routes and an hourly schedule.
+3. Save and test the automation, then check the connection status in MasterRunning. The personal key can be revoked from the same screen.
+
+The receiving service accepts running workouts into the signed-in account, keeps imported routes private initially and prevents duplicate imports. Actual background delivery is controlled by iOS. The free exporter's live payload still needs first-device verification.
 
 ## The MasterRunning dashboard
 

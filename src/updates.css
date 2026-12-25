@@ -259,6 +259,14 @@
   font-variant-numeric: tabular-nums;
 }
 .phone-health-summary strong { color: var(--accent); }
+.apple-watch-steps { display: grid; gap: 12px; border-radius: 14px; background: var(--soft); padding: 12px; }
+.apple-watch-steps p { margin: 0; }
+.apple-watch-steps p strong { color: var(--accent); }
+.apple-watch-steps small { color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
+.apple-watch-field { display: grid; gap: 5px; font-size: 13px; font-weight: 600; min-width: 0; }
+.apple-watch-field > div { display: grid; grid-template-columns: minmax(0,1fr) 44px; gap: 6px; }
+.apple-watch-field input { min-width: 0; width: 100%; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 12px; padding: 10px; font-size: 16px; }
+.apple-watch-field .button { padding: 0; min-height: 44px; display: grid; place-items: center; }
 @media (max-width: 360px) {
   .source-grid .phone-source { font-size: 12px; padding-inline: 3px; }
   .source-grid .phone-source svg { display: none; }

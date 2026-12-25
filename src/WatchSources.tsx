@@ -31,7 +31,7 @@ export function SourcePicker({ value, choose, disabled }: {
         onClick={() => choose(id)}>
         {id === 'health-connect' && <Activity size={16} aria-hidden/>}
         {id === 'apple-health' && <HeartPulse size={16} aria-hidden/>}
-        {sourceName(id)}
+        {id === 'apple-health' ? 'Apple Watch' : sourceName(id)}
       </button>
     ))}
   </div>;
