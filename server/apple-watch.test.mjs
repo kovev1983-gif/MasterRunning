@@ -13,6 +13,10 @@ const end = '2025-08-08T09:03:00+03:00';
 const workout = { id: '550e8400-e29b-41d4-a716-446655440000', name:'Running', start, end,
   duration: 1900, distance:{qty:3.5,units:'mi'}, route:[{latitude:55.72,longitude:37.61},{latitude:55.73,longitude:37.62}],
   heartRate: {qty:150,units:'bpm'} };
+const documentedWorkout = { id: workout.id, type:'Running', start, end, durationMin:31.5,
+  distanceKm:5.2, source:'Apple Watch', route:[{t:start,lat:55.72,lon:37.61,alt:145},{t:end,lat:55.73,lon:37.62,alt:150}] };
+const documentedPayload = records => ({schema:'open-health-export/v1',app:{name:'Actually Free Health Data',version:'1.0.0'},
+  workouts:records,metrics:[],sleep:[],deleted:[]});
 
 test('maps workout-only exports with actual units and private GPS; ignores non-running activities', () => {
   const sample = normalizeAppleExport({data:{workouts:[workout,{...workout,name:'Cycling'}],metrics:[{name:'sleep',data:[{value:9}]}]}});
@@ -29,6 +33,16 @@ test('maps workout-only exports with actual units and private GPS; ignores non-r
   const unknown = normalizeAppleExport({unexpected:{privateText:'PERSONAL_VALUE'}});
   assert.equal(unknown.unknown,true);
   assert.doesNotMatch(unknown.shape,/PERSONAL_VALUE/);
+});
+
+test('supports the documented open-health-export/v1 workout and empty connection-test envelope', () => {
+  const payload = documentedPayload([documentedWorkout,{...documentedWorkout,type:'HIIT'},{...documentedWorkout,type:'Tennis'}]);
+  const parsed = normalizeAppleExport(payload);
+  assert.equal(parsed.skipped,2);
+  assert.equal(parsed.invalid,0);
+  assert.deepEqual(parsed.runs,[{vendor:'apple-health',healthId:workout.id.toUpperCase(),start:Date.parse(start)/1000,
+    durationSec:1890,distanceM:5200,route:[[[55.72,37.61],[55.73,37.62]]]}]);
+  assert.deepEqual(normalizeAppleExport({...documentedPayload([]),test:true}),{test:true,runs:[],skipped:0,invalid:0});
 });
 
 test('Apple Watch webhook is account bound, revocable, idempotent, and shares only private running metrics', async t => {
@@ -55,20 +69,30 @@ test('Apple Watch webhook is account bound, revocable, idempotent, and shares on
   const linked=await call('apple-watch',{method:'POST',cookie:a.cookie,body:{action:'connect'}});
   assert.equal(linked.linked,true);
   assert.ok(linked.token.startsWith('mr_aw_'));
+  assert.equal(linked.connectionUrl,'http://127.0.0.1/api/apple-watch/import/'+linked.token);
   const credential=(await db.query("SELECT credentials FROM sync_links WHERE owner_id=$1 AND provider='apple-health-export'",[a.owner])).rows[0].credentials;
   assert.equal(credential,digest(linked.token));
   assert.equal((await call('apple-watch',{cookie:b.cookie})).linked,false);
   assert.equal((await call('apple-watch',{cookie:a.cookie})).token,undefined);
+  assert.equal((await call('apple-watch',{cookie:a.cookie})).connectionUrl,undefined);
   const post=(body,token=linked.token,status=200)=>call('apple-watch/import',{method:'POST',token,body},status);
+  const linkPost=(body,token=linked.token,status=200)=>call('apple-watch/import/'+token,{method:'POST',body},status);
   await post({type:'test'},'bad',401);
+  await linkPost({type:'test'},'bad',401);
+  await call('apple-watch/import/'+linked.token,{cookie:a.cookie},404);
+  await call('apple-watch/import?token='+linked.token,{method:'POST',body:{type:'test'}},401);
+  await call('apple-watch/import/bad',{method:'POST',token:linked.token,body:{type:'test'}},401);
   await post({type:'test'});
+  // The companion app can leave its standard Authorization header empty when using the private URL.
+  const tested=await call('apple-watch/import/'+linked.token,{method:'POST',token:' ',body:{...documentedPayload([]),test:true}});
+  assert.equal(tested.test,true);
   assert.ok((await call('apple-watch',{cookie:a.cookie})).receivedAt);
   assert.equal((await call('apple-watch',{cookie:a.cookie})).syncedAt,null);
-  const body={data:{workouts:[{...workout,id:randomUUID(),mapAudience:'all',accountId:b.owner},{...workout,name:'Cycling',id:randomUUID()}],metrics:[{name:'heartRate',data:[{privateReading:123}]}]}};
-  const first=await post(body), repeat=await post(body);
+  const body={...documentedPayload([{...documentedWorkout,id:randomUUID(),mapAudience:'all',accountId:b.owner},{...documentedWorkout,type:'HIIT',id:randomUUID()}]),metrics:[{name:'heart_rate',data:[{privateReading:123}]}]};
+  const first=await linkPost(body), repeat=await post(body);
   assert.equal(first.inserted,1);assert.equal(first.skipped,1);assert.equal(repeat.duplicates,1);
   const rows=(await db.query('SELECT owner_id,import_vendor,distance_m,duration_sec,share_route,public_route,route FROM trainings')).rows;
-  assert.deepEqual(rows,[{owner_id:a.owner,import_vendor:'apple-health',distance_m:5633,duration_sec:1900,share_route:false,public_route:false,route:[[[55.72,37.61],[55.73,37.62]]]}]);
+  assert.deepEqual(rows,[{owner_id:a.owner,import_vendor:'apple-health',distance_m:5200,duration_sec:1890,share_route:false,public_route:false,route:[[[55.72,37.61],[55.73,37.62]]]}]);
   const complete=await call('apple-watch',{cookie:a.cookie});assert.ok(complete.syncedAt);assert.equal(complete.error,null);
   await post({unexpected:'PRIVATE_HEALTH_DATA'},linked.token,422);
   const err=(await db.query("SELECT last_error FROM sync_links WHERE owner_id=$1 AND provider='apple-health-export'",[a.owner])).rows[0].last_error;
@@ -76,8 +100,10 @@ test('Apple Watch webhook is account bound, revocable, idempotent, and shares on
   const renewed=await call('apple-watch',{method:'POST',cookie:a.cookie,body:{action:'connect'}});
   assert.notEqual(renewed.token,linked.token);
   await post(body,linked.token,401);
-  await post(body,renewed.token);
+  await linkPost(body,linked.token,401);
+  await linkPost(body,renewed.token);
   await call('apple-watch',{method:'POST',cookie:a.cookie,body:{action:'disconnect'}});
   await post(body,renewed.token,401);
+  await linkPost(body,renewed.token,401);
   assert.equal(Number((await db.query('SELECT count(*) FROM trainings')).rows[0].count),1);
 });

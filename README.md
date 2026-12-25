@@ -188,7 +188,7 @@ The source picker lists the ways to bring in a run. Availability depends on the 
 | Source | How to bring in a workout |
 | --- | --- |
 | Health Connect | On Android, allow your watch app to write workouts and the installed MasterRunning app to read them in the same phone profile. Android may ask separately for a route. |
-| Apple Watch / Apple Health | On iOS 17 or later, install [Health Data Export](https://apps.apple.com/app/health-data-export/id6758620223) and create an HTTPS webhook using the personal connection key in MasterRunning. The iPhone controls actual background delivery timing. Native HealthKit source is also included. |
+| Apple Watch / Apple Health | On iOS 17 or later, use the free, open-source [Actually Free Health Data](https://apps.apple.com/app/actually-free-health-data/id6847408042) app. Paste your personal MasterRunning connection link once, and workouts arrive automatically. Your iPhone controls background delivery timing. Native HealthKit source is also included. |
 | Suunto and Polar | Export FIT from Suunto or a supported workout file from Polar Flow. Account sync requires a configured provider connection. |
 | Strava | Import a supported export. Where account sync is enabled, synced Strava distance and routes stay private and do not count toward team scores. |
 | Huawei Health and Amazfit | Export a recorded workout from Huawei Health or Zepp where supported. A Strava connection depends on provider availability in your region. |
@@ -198,11 +198,11 @@ In **Watches & apps**, select **Choose FIT, GPX or TCX**, review the workout and
 
 ### Apple Watch automatic delivery (preview)
 
-1. On your iPhone, sign in to MasterRunning and select **Profile → Watches and apps → Apple Watch → Connect Apple Watch**.
-2. Install Health Data Export, allow it to read workouts and routes in Apple Health, and create an HTTPS webhook automation. Copy the server address and personal Bearer Token from MasterRunning. Select JSON, workouts, available GPS routes and an hourly schedule.
-3. Save and test the automation, then check the connection status in MasterRunning. The personal key can be revoked from the same screen.
+1. On your iPhone, sign in to MasterRunning and select **Profile → Watches and apps → Apple Watch → Connect Apple Watch**. Copy the personal connection link.
+2. Install [Actually Free Health Data](https://apps.apple.com/app/actually-free-health-data/id6847408042). Select **Workouts**, optionally enable **Include GPS routes**, and tap **Allow Health access**.
+3. In that app, open **Destinations → Webhook**, paste your link into **URL**, tap **Send test**, then **Save**. Check the connection status in MasterRunning.
 
-The receiving service accepts running workouts into the signed-in account, keeps imported routes private initially and prevents duplicate imports. Actual background delivery is controlled by iOS. The free exporter's live payload still needs first-device verification.
+The [exporter](https://github.com/elijahmurray/actually-free-health-data) is free and sends new workouts automatically when iOS allows. MasterRunning imports running workouts using the documented `open-health-export/v1` schema, deduplicates them and keeps GPS routes private initially. Keep the link private. Disconnect or create a new link from the same screen to revoke it. Health Data Export users can also use the same connection URL or their previously configured bearer credential. Physical iPhone delivery remains to be verified.
 
 ## The MasterRunning dashboard
 
