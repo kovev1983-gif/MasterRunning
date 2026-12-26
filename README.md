@@ -251,7 +251,7 @@ On **Home**, switch between **Week** and **Month**. The bar icon shows each day 
 | --- | --- |
 | [My calendar](https://master-running.com/?demo=1&lang=en&view=calendar) | Tap the calendar icon in the top bar. Swipe between months, select a day and choose **Plan**. Filter personal runs, competitions and group runs. |
 | [Runs](https://master-running.com/?demo=1&lang=en&view=events) | Find a club meetup, check its pace and join. Organizers can also schedule a virtual start. |
-| [Race calendar](https://master-running.com/?lang=en&view=races) | Browse regional or international events. Filter by month, location, organizer and distance. Check the organizer’s page for the current fee and registration. |
+| [Race calendar](https://master-running.com/?lang=en&view=races) | Browse regional and international races from RunList, RunRadar, Mountain Race and other organizers. Filter by month, location, organizer and distance. Published dates, available fees and direct registration links are refreshed weekly. |
 | [Group challenges](https://master-running.com/?demo=1&lang=en&view=competitions) | Compare teams, review the rules and see who is driving the result. |
 
 <p align="center">
