@@ -1,6 +1,6 @@
 import {parseHTML} from 'linkedom';
 import {gatherCatalog,catalogPage,gatherEurope} from './calendar-catalogs.mjs';
-import {readRunlist,gatherRadar,gatherMountain,gatherTrailOne,gatherSportsauce} from './calendar-expanded.mjs';
+import {readRunlist,gatherRadar,gatherMountain,gatherTrailOne,gatherSportsauce,canonicalCalendarRegion,calendarKind} from './calendar-expanded.mjs';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {todayInMoscow,validDate,addDays} from '../src/domain/analytics.ts';
@@ -90,6 +90,8 @@ export async function collectCalendar(db,fetcher=fetch){
 }
 export async function seedCalendar(db){const data=JSON.parse(await readFile(new URL('./calendar-seed.json',import.meta.url),'utf8'));await db.transaction(async tx=>{for(const id of Object.keys(providers)){await tx.query('INSERT INTO race_sources(id) VALUES($1) ON CONFLICT DO NOTHING',[id]);const lock=await tx.query('SELECT last_success FROM race_sources WHERE id=$1 FOR UPDATE',[id]);const stamp=data.checks?.[id]?.at??data.checkedAt;if(!lock.rows.length||!Number.isFinite(Date.parse(stamp))||(lock.rows[0].last_success&&new Date(lock.rows[0].last_success).getTime()>=Date.parse(stamp)))continue;const rows=data.items.filter(r=>r.source===id);if(!rows.length)continue;await saveRows(tx,rows);await tx.query("UPDATE race_sources SET last_success=$2,next_at=greatest(now(),$2::timestamptz+CASE WHEN $3='ok' THEN interval '7 days' ELSE interval '12 hours' END),status=$3 WHERE id=$1",[id,stamp,data.checks?.[id]?.status??'ok']);await tx.query("INSERT INTO race_audit(source,changes,status) VALUES($1,$2,'Первичная загрузка')",[id,rows.length])}})}
 export function verifiedDates(r){
+ if(!r.international&&r.region)r={...r,region:canonicalCalendarRegion(r.region)};
+ if(r.kind==='race'&&calendarKind(r.title??'')==='training')r={...r,kind:'training'};
  const ticket=r.registrationUrl||r.organizerUrl||r.url;
  if(/\/event\/SevanUtraArmeniya\/?$/i.test(ticket??'')&&r.day==='2027-06-12')return {...r,city:'Цовагюх',region:'Гехаркуникская область',country:'Армения',international:true,endDate:'2027-06-14'};
  if(/\/event\/khuvsgul2027\/?$/i.test(ticket??'')&&r.day==='2027-09-01')return {...r,city:'Озеро Хубсугул',country:'Монголия',international:true,endDate:'2027-09-05'};

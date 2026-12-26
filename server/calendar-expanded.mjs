@@ -16,8 +16,14 @@ const cityData = JSON.parse(await readFile(new URL('../public/cities.json', impo
   .catch(error => error.code === 'ENOENT' ? readFile(new URL('../dist/cities.json', import.meta.url), 'utf8') : Promise.reject(error)));
 const regionAliases = new Map(), cityRegions = new Map();
 function canonicalRegion(value) {
+  value = clean(value);
   if (/^Ханты-Мансийский/i.test(value)) return 'ХМАО — Югра';
   if (/^Ямало-Ненецкий/i.test(value)) return 'ЯНАО';
+  if (/^(?:Республика\s+)?Кабардино-Балкарская/i.test(value)) return 'Кабардино-Балкарская Республика';
+  if (/^(?:Республика\s+)?Карачаево-Черкесская/i.test(value)) return 'Карачаево-Черкесская Республика';
+  if (/^(?:Республика\s+)?Удмуртская/i.test(value)) return 'Удмуртская Республика';
+  if (/^(?:Республика\s+)?Чувашская/i.test(value)) return 'Чувашская Республика';
+  if (/^(?:Республика\s+)?Северная Осетия/i.test(value)) return 'Республика Северная Осетия — Алания';
   if (/ Респ$/.test(value)) return 'Республика ' + value.slice(0, -5);
   return value.replace(/ обл$/, ' область').replace(/ АО$/, ' автономный округ');
 }
@@ -33,6 +39,8 @@ for (const [short, cities] of Object.entries(cityData)) {
 for (const [alias, region] of Object.entries({ 'ХМАО': 'ХМАО — Югра', 'Ханты-Мансийский автономный округ': 'ХМАО — Югра',
   'Ямало-Ненецкий автономный округ': 'ЯНАО', 'ЯНАО': 'ЯНАО', 'Крым': 'Республика Крым', 'РСО-Алания': 'Республика Северная Осетия — Алания',
   'Адыгея': 'Республика Адыгея', 'Москва': 'Москва', 'Санкт-Петербург': 'Санкт-Петербург' })) regionAliases.set(fold(alias), region);
+export const canonicalCalendarRegion = value => regionAliases.get(fold(value)) || canonicalRegion(value);
+export const calendarKind = title => /тренировк|беговая экскурсия|бегущий экскурсовод|5\s*в[её]рст|парковая пробежка/i.test(title) ? 'training' : 'race';
 
 const foreignCountries = new Map(Object.entries({ 'армения': 'Армения', 'казахстан': 'Казахстан', 'кыргызстан': 'Кыргызстан', 'киргизия': 'Кыргызстан',
   'республика кыргызстан': 'Кыргызстан', 'беларусь': 'Беларусь', 'сербия': 'Сербия', 'турция': 'Турция', 'египет': 'Египет', 'оаэ': 'ОАЭ',
@@ -63,7 +71,7 @@ export function eventGeography(city, place, address, fallbackRegion = '') {
     town = locality(parts.find(part => cityRegions.has(fold(locality(part)))) || labels.find(part => /^(?:г\.?|г\.?о\.?|с\.|пос\.?|пгт|р\.?\s*п\.?|д\.)\s+/i.test(part)) || labels[0] || '');
   }
   const candidates = cityRegions.get(fold(town));
-  const resolved = region || (candidates?.size === 1 ? [...candidates][0] : '');
+  const resolved = canonicalCalendarRegion(region || (candidates?.size === 1 ? [...candidates][0] : ''));
   if (!resolved || !town) return null;
   return { country: 'Россия', international: false, city: town, region: resolved };
 }
@@ -73,7 +81,7 @@ function raceTitle(title, kit) {
 }
 function newRow(source, url, title, day, geo, distances, today, kit, extra = {}) {
   return { id: kit.rowKey(source, url), source, title: clean(title).slice(0, 220), day, endDate: null, startTime: null, endTime: null,
-    ...geo, kind: 'race', distances: uniq(distances), price: null, currency: null, regStatus: 'unknown', registrationUrl: null,
+    ...geo, kind: calendarKind(title), distances: uniq(distances), price: null, currency: null, regStatus: 'unknown', registrationUrl: null,
     organizerUrl: null, organizers: [], url, checkedAt: today, ...extra };
 }
 
@@ -174,7 +182,7 @@ export function radarRegions(html, origin, kit) {
   const items = structured(doc, 'CollectionPage')?.mainEntity?.itemListElement;
   if (!Array.isArray(items)) throw Error('Не найден каталог регионов RunRadar');
   return items.flatMap(item => {
-    const url = kit.safe(item.url, origin), region = clean(item.name);
+    const url = kit.safe(item.url, origin), region = canonicalCalendarRegion(item.name);
     return url && region && new URL(url).origin === origin && /^\/regions\/[a-z0-9-]+$/.test(new URL(url).pathname) ? [{url, region}] : [];
   });
 }

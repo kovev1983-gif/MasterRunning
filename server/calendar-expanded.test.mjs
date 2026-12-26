@@ -39,6 +39,11 @@ test('individual registration links merge alternative localities, but not a nati
   assert.equal(combine([nationwide,{...nationwide,id:'z',city:'Тюмень'}]).length,2);
 });
 
+test('regional filters use a consistent name and running excursions belong to the training calendar',()=>{
+  const row={id:'excursion',source:'runlist',url:'https://www.runlist.ru/event/excursion',title:'Бегущий экскурсовод: беговая экскурсия',day:'2027-04-18',country:'Россия',city:'Ижевск',region:'Республика Удмуртская',kind:'race',distances:[5000]};
+  const [result]=combine([row]);assert.equal(result.region,'Удмуртская Республика');assert.equal(result.kind,'training');
+});
+
 test('an older cached snapshot cannot replace a fresher race observation',async t=>{
   const db=await openDatabase();t.after(()=>db.close());
   await db.query("INSERT INTO race_sources(id) VALUES('runlist') ON CONFLICT DO NOTHING");
