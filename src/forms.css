@@ -9,7 +9,8 @@
   background: var(--bg);
   color: var(--text);
   box-shadow: 0 25px 100px #0c231d33;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
   overscroll-behavior: contain;
@@ -23,6 +24,8 @@
 }
 .dialog-inner {
   position: relative;
+  width: 100%;
+  min-width: 0;
 }
 .sheet-handle {
   height: 4px;
@@ -43,6 +46,11 @@
   z-index: 3;
   border-bottom: 1px solid var(--line);
 }
+.dialog-header > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .dialog-header h2 {
   font-size: 22px;
   letter-spacing: -0.8px;
@@ -57,13 +65,16 @@
   height: 30px;
   margin-top: -3px;
   color: var(--muted);
+  flex-shrink: 0;
 }
 .dialog-body {
   padding: 22px 23px 25px;
+  min-width: 0;
 }
 .form-stack {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: 19px;
 }
 .form-stack > .intro-text {
@@ -536,7 +547,7 @@
 }
 .gift-picker {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 .gift-picker > button {
@@ -557,6 +568,7 @@
 .gift-picker > button > small {
   font-size: 12px;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 .gift-picker > button > svg {
   position: absolute;

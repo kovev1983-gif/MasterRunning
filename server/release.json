@@ -1,7 +1,7 @@
 {
-  "version": "0.23.5",
-  "androidVersion": "0.23.5",
-  "build": 40,
-  "notesEn": "Simplified, free Apple Watch sync using a single private connection link and Actually Free Health Data.",
-  "notes": "Упрощённая бесплатная синхронизация Apple Watch по одной личной ссылке через Actually Free Health Data."
+  "version": "0.23.6",
+  "androidVersion": "0.23.6",
+  "build": 41,
+  "notesEn": "Fixed the mobile sticker gift dialog and sticker catalog layout. Sticker packs scroll within their own toolbar while the dialog stays within the screen.",
+  "notes": "Исправлена ширина окна подарка и каталога стикеров на телефоне. Прокручивается только полоса наборов, окно остаётся в границах экрана."
 }

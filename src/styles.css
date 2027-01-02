@@ -808,11 +808,14 @@ button.card:hover:not(:disabled) {
   color: var(--muted);
   justify-self: start;
 }
-.dialog-fields {
+.dialog-fields,
+.app-shell .dialog-fields {
   border: 0;
   margin: 0;
   padding: 0;
   min-width: 0;
+  max-width: 100%;
+  width: 100%;
 }
 
 /* Keep the two race destinations adjacent and fully legible on narrow screens. */
